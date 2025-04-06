@@ -6,21 +6,153 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>800</width>
-    <height>600</height>
+    <width>826</width>
+    <height>801</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>MainWindow</string>
   </property>
-  <widget class="QWidget" name="centralwidget"/>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QStackedWidget" name="stackedWidget">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>69</y>
+      <width>811</width>
+      <height>701</height>
+     </rect>
+    </property>
+    <property name="currentIndex">
+     <number>0</number>
+    </property>
+    <widget class="QWidget" name="page">
+     <widget class="QPushButton" name="dbButton">
+      <property name="geometry">
+       <rect>
+        <x>120</x>
+        <y>278</y>
+        <width>271</width>
+        <height>111</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Decimal to Binary</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="bdButton">
+      <property name="geometry">
+       <rect>
+        <x>420</x>
+        <y>278</y>
+        <width>291</width>
+        <height>111</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Binary to Decimal</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="dhButton">
+      <property name="geometry">
+       <rect>
+        <x>120</x>
+        <y>418</y>
+        <width>271</width>
+        <height>111</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Decimal to Hexadecimal</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="hdButton">
+      <property name="geometry">
+       <rect>
+        <x>420</x>
+        <y>418</y>
+        <width>291</width>
+        <height>111</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Hexadecimal to Decimal</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="bhButton">
+      <property name="geometry">
+       <rect>
+        <x>120</x>
+        <y>570</y>
+        <width>271</width>
+        <height>111</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Binary to Hexadecimal</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="hbButton">
+      <property name="geometry">
+       <rect>
+        <x>420</x>
+        <y>570</y>
+        <width>291</width>
+        <height>111</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Hexadecimal to Binary</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="mainLabel">
+      <property name="geometry">
+       <rect>
+        <x>122</x>
+        <y>49</y>
+        <width>581</width>
+        <height>171</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>27</pointsize>
+        <italic>false</italic>
+        <bold>true</bold>
+        <strikeout>false</strikeout>
+       </font>
+      </property>
+      <property name="text">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;Numerical Conversion &lt;/p&gt;&lt;p align=&quot;center&quot;&gt;Educational App&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
+      <property name="textFormat">
+       <enum>Qt::TextFormat::AutoText</enum>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="page_2"/>
+   </widget>
+   <widget class="QProgressBar" name="progressBar">
+    <property name="geometry">
+     <rect>
+      <x>70</x>
+      <y>20</y>
+      <width>731</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="value">
+     <number>24</number>
+    </property>
+   </widget>
+  </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>800</width>
-     <height>21</height>
+     <width>826</width>
+     <height>26</height>
     </rect>
    </property>
   </widget>
