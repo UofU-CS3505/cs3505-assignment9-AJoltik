@@ -3,8 +3,8 @@
 
 MainWindow::MainWindow(Model *model, QWidget *parent)
     : QMainWindow(parent)
-    , model(model)
     , ui(new Ui::MainWindow)
+    , model(model)
 {
     ui->setupUi(this);
 }

@@ -24,6 +24,12 @@ public:
      */
     bool checkAnswer(QString userInput);
 
+    /**
+     * @brief Converts the given number to its binary form.
+     * @param Number to convert from decimal form.
+     * @return The number as binary.
+     */
+    int decimalToBinary(int decimal);
 };
 
 #endif // MODEL_H
