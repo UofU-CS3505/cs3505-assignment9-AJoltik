@@ -1,7 +1,8 @@
 
-#include <_mingw_mac.h>
+//#include <_mingw_mac.h>
 #include <model.h>
 #include <bitset>
+
 
 Model::Model()
 {
@@ -29,3 +30,25 @@ int Model::decimalToBinary(int decimal) {
     // No need to check validity, input string will always be a number.
     return decimalAsBinaryString.toInt(nullptr);
 }
+
+QString Model::decimalToHex(int decimal) {
+    return "0x" + QString::number(decimal, 16).toUpper();
+}
+
+QString Model::binaryToHex(int binary){
+    // int to QString
+    QString binaryString = QString::number(binary);
+
+    // convert from binary string to decimal int
+    bool isValid;
+    int decimal = binaryString.toInt(&isValid, 2);  // base 2
+
+    if (!isValid) {
+        return "Not valid binary input!";
+    }
+
+    // return decimal to hex string adding the 0x prefix
+    return "0x" + QString::number(decimal, 16).toUpper();
+}
+
+
