@@ -51,6 +51,51 @@ QString Model::binaryToHex(int binary){
     return "0x" + QString::number(decimal, 16).toUpper();
 }
 
+int Model::binaryToDecimal(int binary){
+    QString binaryString = QString::number(binary);
+
+    bool isValid;
+    int decimal = binaryString.toInt(&isValid, 2);
+
+    if (!isValid) {
+        return -1;
+    }
+
+    return decimal;
+}
+
+int Model::hexToDecimal(QString hex) {
+    bool isValid;
+
+    if (hex.startsWith("0x") || hex.startsWith("0X")) {
+        hex = hex.mid(2);
+    }
+
+    int decimal = hex.toInt(&isValid, 16);
+
+    if (!isValid) {
+        return -1;
+    }
+
+    return decimal;
+}
+
+int Model::hexToBinary(QString hex) {
+    bool isValid;
+
+    if (hex.startsWith("0x") || hex.startsWith("0X")) {
+        hex = hex.mid(2);
+    }
+
+    int decimal = hex.toInt(&isValid, 16);
+    if (!isValid) {
+        return -1;
+    }
+
+    QString binaryString = QString::number(decimal, 2);
+    return binaryString.toInt();
+}
+
 int Model::generateDecimalNumber()
 {
     int decimalNumber = rand() % 256;
