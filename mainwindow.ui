@@ -130,6 +130,12 @@
       </property>
      </widget>
     </widget>
+    <widget class="QWidget" name="decToBinExplanationPage"/>
+    <widget class="QWidget" name="binToDecExplanationPage"/>
+    <widget class="QWidget" name="decToHexExplanationPage"/>
+    <widget class="QWidget" name="hexToDecExplanationPage"/>
+    <widget class="QWidget" name="binToHexExplanationPage"/>
+    <widget class="QWidget" name="hexToBinExplanationPage"/>
     <widget class="QWidget" name="decToBinPage"/>
     <widget class="QWidget" name="binToDecPage"/>
     <widget class="QWidget" name="decToHexPage"/>
