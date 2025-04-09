@@ -51,4 +51,26 @@ QString Model::binaryToHex(int binary){
     return "0x" + QString::number(decimal, 16).toUpper();
 }
 
+int Model::generateDecimalNumber()
+{
+    int decimalNumber = rand() % 256;
+    answer = decimalNumber;
+    return decimalNumber;
+}
+
+int Model::generateBinaryNumber()
+{
+    int binaryNumber = decimalToBinary(generateDecimalNumber());
+    answer = binaryNumber;
+    return binaryNumber;
+}
+
+QString Model::generateHexNumber()
+{
+    QString hexStringNumber = decimalToHex(generateDecimalNumber());
+    int hexNumber = hexStringNumber.toInt();
+    answer = hexNumber;
+    return hexStringNumber;
+}
+
 
