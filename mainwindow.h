@@ -23,18 +23,29 @@ public:
 private:
     Ui::MainWindow *ui;
     Model* model;
-    b2World world;
-    b2Body* progressBarBody;
-    b2Body* minBody;
-    b2Body* maxBody;
-    QTimer timer;
-    bool gravityDown = true;
+    b2World progressBarWorld; // World where simulated falling for the progress bar is performed.
+    b2Body* progressBarBody; // dynamic box whose y position from simulated falling is used as the progress bar value.
+    b2Body* progressBarBarrierBody; // static box used as a barrier stopping the dynamic body at the right spot.
+    QTimer progressBarWorldUpdateTimer;
+    int currentProgressBarValue = 0; // Value out of 400 which represents the value the QProgressBar widget should have.
 
-    void updateProgressBar(int value, int max);
-
-    void test();
+    /**
+     * @brief Helper method handling the creation of the world which the progress bar's simulation works in.
+     */
+    void setupProgressBarWorld();
 
 public slots:
-    void updateWorld();
+    /**
+     * @brief Sets the new position the progress bar should stop at and starts the simulation letting the progress bar fall to its new position.
+     * @param Percentage the progress bar should be set to.
+     */
+    void updateProgressBar(double newProgressPercentage);
+private slots:
+    /**
+     * @brief Stimulate the progress bar world by a few steps.
+     */
+    void updateProgressBarWorld();
+
 };
+
 #endif // MAINWINDOW_H
