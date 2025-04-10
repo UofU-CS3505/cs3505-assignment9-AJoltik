@@ -14,7 +14,7 @@
    <string>MainWindow</string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <widget class="QStackedWidget" name="stackedWidget">
+   <widget class="QStackedWidget" name="pages">
     <property name="geometry">
      <rect>
       <x>0</x>
@@ -24,9 +24,9 @@
      </rect>
     </property>
     <property name="currentIndex">
-     <number>0</number>
+     <number>6</number>
     </property>
-    <widget class="QWidget" name="page">
+    <widget class="QWidget" name="mainMenuPage">
      <widget class="QPushButton" name="dbButton">
       <property name="geometry">
        <rect>
@@ -130,7 +130,18 @@
       </property>
      </widget>
     </widget>
-    <widget class="QWidget" name="page_2"/>
+    <widget class="QWidget" name="decToBinExplanationPage"/>
+    <widget class="QWidget" name="binToDecExplanationPage"/>
+    <widget class="QWidget" name="decToHexExplanationPage"/>
+    <widget class="QWidget" name="hexToDecExplanationPage"/>
+    <widget class="QWidget" name="binToHexExplanationPage"/>
+    <widget class="QWidget" name="hexToBinExplanationPage"/>
+    <widget class="QWidget" name="decToBinPage"/>
+    <widget class="QWidget" name="binToDecPage"/>
+    <widget class="QWidget" name="decToHexPage"/>
+    <widget class="QWidget" name="hexToDecPage"/>
+    <widget class="QWidget" name="binToHexPage"/>
+    <widget class="QWidget" name="hexToBinPage"/>
    </widget>
    <widget class="QProgressBar" name="progressBar">
     <property name="geometry">
@@ -158,7 +169,7 @@
      <x>0</x>
      <y>0</y>
      <width>826</width>
-     <height>17</height>
+     <height>26</height>
     </rect>
    </property>
   </widget>

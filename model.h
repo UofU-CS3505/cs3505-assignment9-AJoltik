@@ -45,6 +45,46 @@ public:
      * @return The binary number in hexadecimal representation.
      */
     QString binaryToHex(int binary);
+
+    /**
+     * @brief Converts the given binary number to its decimal form.
+     * @param Number to convert from binary form.
+     * @return The binary number in decimal.
+     */
+    int binaryToDecimal(int binary);
+
+    /**
+     * @brief Converts the given hexadecimal number to decimal.
+     * @param Number to convert from hexadecimal form.
+     * @return The hexadecimal number in decimal.
+     */
+    int hexToDecimal(QString hex);
+
+    /**
+     * @brief Converts the given hexadecimal number to binary form.
+     * @param Number to convert from hexadecimal form.
+     * @return The hexadecimal number in binary.
+     */
+    int hexToBinary(QString hex);
+
+    /**
+     * @brief Generates a random decimal number between 0 - 255.
+     * @return The generated number
+     */
+    int generateDecimalNumber();
+
+    /**
+     * @brief Generates a random binary number between 0000 0000
+     * - 1111 1111
+     * @return The generated number
+     */
+    int generateBinaryNumber();
+
+    /**
+     * @brief Generates a random hexadecimal number between 0x0 - 0xFF
+     * @return The generated number
+     */
+    QString generateHexNumber();
 };
 
 #endif // MODEL_H
