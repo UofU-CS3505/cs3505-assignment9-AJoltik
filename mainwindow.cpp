@@ -2,14 +2,121 @@
 #include "ui_mainwindow.h"
 
 MainWindow::MainWindow(Model *model, QWidget *parent)
-    : QMainWindow(parent)
-    , ui(new Ui::MainWindow)
-    , model(model)
-{
+    : QMainWindow(parent), ui(new Ui::MainWindow), model(model),
+    progressBarWorld(b2Vec2(0.0f, -10.0f)), progressBarWorldUpdateTimer() {
     ui->setupUi(this);
+
+    // Set progress bar to a certain style with no animation.
+    ui->progressBar->setStyleSheet("QProgressBar{border: 2px solid grey; border-radius: 0px; text-align: center; } QProgressBar::chunk {background-color: #3add36; width: 1px;}");
+
+    setupProgressBarWorld();
+
+    connect(&progressBarWorldUpdateTimer, &QTimer::timeout, this, &MainWindow::updateProgressBarWorld);
 }
 
-MainWindow::~MainWindow()
-{
-    delete ui;
+MainWindow::~MainWindow() { delete ui; }
+
+void MainWindow::updateProgressBar(double newProgressPercentage) {
+
+    double oldProgressPercentage = ui->progressBar->value() / (double)ui->progressBar->maximum();
+
+    currentProgressBarValue = newProgressPercentage * 400;
+
+    if (oldProgressPercentage == newProgressPercentage) {
+        // percentage is being set to the same thing, don't calculate anything.
+        return;
+    }
+
+    progressBarWorldUpdateTimer.stop();
+
+    progressBarWorld.DestroyBody(progressBarBarrierBody);
+
+    // Body should travel between positions 0.0 and 4.0.
+    double newBodyPosition = newProgressPercentage * 4.0;
+
+    if (oldProgressPercentage > newProgressPercentage) {
+        // New percentage is less than current percentage, object should fall down.
+        progressBarWorld.SetGravity(b2Vec2(0.0, -10.0));
+        // Offset the position because of the height of the static box.
+        newBodyPosition -= 1.0;
+        progressBarBody->SetLinearVelocity(progressBarBody->GetLinearVelocity() + b2Vec2(0.0, 0.01));
+
+    } else {
+        // New percentage is greater than current percentage, object should fall up.
+        progressBarWorld.SetGravity(b2Vec2(0.0, 10.0));
+        // Offset the position because of the height of the static box.
+        newBodyPosition += 1.0;
+        progressBarBody->SetLinearVelocity(progressBarBody->GetLinearVelocity() + b2Vec2(0.0, -0.01));
+    }
+
+    b2BodyDef progressBarBarrierBodyDef;
+    progressBarBarrierBodyDef.position.Set(0.0f, newBodyPosition);
+    progressBarBarrierBody = progressBarWorld.CreateBody(&progressBarBarrierBodyDef);
+
+    b2PolygonShape progressBarBarrierBox;
+    progressBarBarrierBox.SetAsBox(50.0f, 0.0f);
+    progressBarBarrierBody->CreateFixture(&progressBarBarrierBox, 0.0f);
+
+    progressBarWorldUpdateTimer.start();
+}
+
+void MainWindow::updateProgressBarWorld() {
+    float32 timeStep = 1.0f / 60.0f;
+    int32 velocityIterations = 6;
+    int32 positionIterations = 2;
+
+    // Advance the world a few steps.
+    progressBarWorld.Step(timeStep, velocityIterations, positionIterations);
+
+    // Get the new position of the body.
+    b2Vec2 position = progressBarBody->GetPosition();
+
+    if (progressBarBody->GetLinearVelocity().y == 0) {
+        ui->progressBar->setValue(currentProgressBarValue);
+        progressBarWorldUpdateTimer.stop();
+    } else {
+        ui->progressBar->setValue((int)(position.y * 100));
+        progressBarWorldUpdateTimer.start();
+    }
+}
+
+void MainWindow::setupProgressBarWorld() {
+    // Define the min body.
+    b2BodyDef progressBarBarrierBodyDef;
+    progressBarBarrierBodyDef.position.Set(0.0f, -1.00f);
+    progressBarBarrierBody = progressBarWorld.CreateBody(&progressBarBarrierBodyDef);
+
+    // Define the minimum box shape.
+    b2PolygonShape progressBarBarrierBox;
+    progressBarBarrierBox.SetAsBox(50.0f, 0.0f);
+
+    // Add the ground fixture to the ground body.
+    progressBarBarrierBody->CreateFixture(&progressBarBarrierBox, 0.0f);
+
+    // Define the dynamic body. We set its position and call the body factory.
+    b2BodyDef bodyDef;
+    bodyDef.type = b2_dynamicBody;
+    bodyDef.position.Set(0.0f, 0.0f);
+    progressBarBody = progressBarWorld.CreateBody(&bodyDef);
+
+    // Define another box shape for our dynamic body.
+    b2PolygonShape dynamicBox;
+    dynamicBox.SetAsBox(1.0f, 1.0f);
+
+    // Define the dynamic body fixture.
+    b2FixtureDef fixtureDef;
+    fixtureDef.shape = &dynamicBox;
+
+    // Set the box density to be non-zero, so it will be dynamic.
+    fixtureDef.density = 1.0f;
+
+    // Override the default friction.
+    fixtureDef.friction = 0.3f;
+
+    fixtureDef.restitution = 0.5f;
+
+    // Add the shape to the body.
+    progressBarBody->CreateFixture(&fixtureDef);
+
+    progressBarWorldUpdateTimer.setInterval(10);
 }
