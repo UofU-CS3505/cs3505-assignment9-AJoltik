@@ -6,12 +6,42 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     progressBarWorld(b2Vec2(0.0f, -10.0f)), progressBarWorldUpdateTimer() {
     ui->setupUi(this);
 
+    ui->pages->setCurrentWidget(ui->mainMenuPage);
+
     // Set progress bar to a certain style with no animation.
     ui->progressBar->setStyleSheet("QProgressBar{border: 2px solid grey; border-radius: 0px; text-align: center; } QProgressBar::chunk {background-color: #3add36; width: 1px;}");
 
     setupProgressBarWorld();
 
     connect(&progressBarWorldUpdateTimer, &QTimer::timeout, this, &MainWindow::updateProgressBarWorld);
+
+    // Binary to Hex
+    connect(ui->bhButton, &QPushButton::clicked, this, [=]() {
+        ui->pages->setCurrentWidget(ui->binToHexPage);
+    });
+
+    // Binary to Decimal
+    connect(ui->bdButton, &QPushButton::clicked, this, [=]() {
+        ui->pages->setCurrentWidget(ui->binToDecPage);
+    });
+
+    // Decimal to Binary
+    connect(ui->dbButton, &QPushButton::clicked, this, [=]() {
+        ui->pages->setCurrentWidget(ui->decToBinExplanationPage);
+    });
+
+    connect(ui->hbButton, &QPushButton::clicked, this, [=]() {
+        ui->pages->setCurrentWidget(ui->hexToBinPage);
+    });
+
+    connect(ui->hdButton, &QPushButton::clicked, this, [=]() {
+        ui->pages->setCurrentWidget(ui->hexToDecPage);
+    });
+
+    connect(ui->dhButton, &QPushButton::clicked, this, [=]() {
+        ui->pages->setCurrentWidget(ui->decToHexPage);
+    });
+
 }
 
 MainWindow::~MainWindow() { delete ui; }
