@@ -30,7 +30,7 @@
      <string notr="true"/>
     </property>
     <property name="currentIndex">
-     <number>0</number>
+     <number>4</number>
     </property>
     <widget class="QWidget" name="mainMenuPage">
      <widget class="QPushButton" name="dbButton">
@@ -411,11 +411,176 @@ QTableWidget::item:!selected:hover {
       </property>
      </widget>
     </widget>
-    <widget class="QWidget" name="binToDecExplanationPage"/>
-    <widget class="QWidget" name="decToHexExplanationPage"/>
-    <widget class="QWidget" name="hexToDecExplanationPage"/>
-    <widget class="QWidget" name="binToHexExplanationPage"/>
-    <widget class="QWidget" name="hexToBinExplanationPage"/>
+    <widget class="QWidget" name="binToDecExplanationPage">
+     <widget class="QPushButton" name="binToDecToPracticeButton">
+      <property name="geometry">
+       <rect>
+        <x>570</x>
+        <y>440</y>
+        <width>201</width>
+        <height>181</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">
+    QPushButton {
+        background-color: #4CAF50;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 10px 20px;
+        border: none;
+    }
+    QPushButton:hover {
+        background-color: #45A049;
+    }
+    QPushButton:pressed {
+        background-color: #3e8e41;
+    }
+</string>
+      </property>
+      <property name="text">
+       <string>Got it! Lets Practice! </string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="decToHexExplanationPage">
+     <widget class="QPushButton" name="decToHexToPracticeButton">
+      <property name="geometry">
+       <rect>
+        <x>570</x>
+        <y>440</y>
+        <width>201</width>
+        <height>181</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">
+    QPushButton {
+        background-color: #4CAF50;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 10px 20px;
+        border: none;
+    }
+    QPushButton:hover {
+        background-color: #45A049;
+    }
+    QPushButton:pressed {
+        background-color: #3e8e41;
+    }
+</string>
+      </property>
+      <property name="text">
+       <string>Got it! Lets Practice! </string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="hexToDecExplanationPage">
+     <widget class="QPushButton" name="hexToDecToPracticeButton">
+      <property name="geometry">
+       <rect>
+        <x>570</x>
+        <y>440</y>
+        <width>201</width>
+        <height>181</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">
+    QPushButton {
+        background-color: #4CAF50;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 10px 20px;
+        border: none;
+    }
+    QPushButton:hover {
+        background-color: #45A049;
+    }
+    QPushButton:pressed {
+        background-color: #3e8e41;
+    }
+</string>
+      </property>
+      <property name="text">
+       <string>Got it! Lets Practice! </string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="binToHexExplanationPage">
+     <widget class="QPushButton" name="binToHexToPracticeButton">
+      <property name="geometry">
+       <rect>
+        <x>570</x>
+        <y>440</y>
+        <width>201</width>
+        <height>181</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">
+    QPushButton {
+        background-color: #4CAF50;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 10px 20px;
+        border: none;
+    }
+    QPushButton:hover {
+        background-color: #45A049;
+    }
+    QPushButton:pressed {
+        background-color: #3e8e41;
+    }
+</string>
+      </property>
+      <property name="text">
+       <string>Got it! Lets Practice! </string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="hexToBinExplanationPage">
+     <widget class="QPushButton" name="hexToBinToPracticeButton">
+      <property name="geometry">
+       <rect>
+        <x>570</x>
+        <y>440</y>
+        <width>201</width>
+        <height>181</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">
+    QPushButton {
+        background-color: #4CAF50;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 10px 20px;
+        border: none;
+    }
+    QPushButton:hover {
+        background-color: #45A049;
+    }
+    QPushButton:pressed {
+        background-color: #3e8e41;
+    }
+</string>
+      </property>
+      <property name="text">
+       <string>Got it! Lets Practice! </string>
+      </property>
+     </widget>
+    </widget>
     <widget class="QWidget" name="decToBinExplanationPage">
      <property name="styleSheet">
       <string notr="true">background-color: white;</string>
@@ -524,12 +689,12 @@ li.checked::marker { content: &quot;\2612&quot;; }
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; color:#ffa500;&quot;&gt;18&lt;/span&gt; = &lt;span style=&quot; color:#008000;&quot;&gt;1 &lt;/span&gt;&lt;span style=&quot; color:#ff0000;&quot;&gt;0 &lt;/span&gt;&lt;span style=&quot; color:#ff0000;&quot;&gt;0&lt;/span&gt; &lt;span style=&quot; color:#008000;&quot;&gt;1&lt;/span&gt; &lt;span style=&quot; color:#ff0000;&quot;&gt;0&lt;/span&gt; &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
       </property>
      </widget>
-     <widget class="QPushButton" name="toPracticeButton">
+     <widget class="QPushButton" name="decToBinToPracticeButton">
       <property name="geometry">
        <rect>
-        <x>580</x>
+        <x>570</x>
         <y>440</y>
-        <width>191</width>
+        <width>201</width>
         <height>181</height>
        </rect>
       </property>
