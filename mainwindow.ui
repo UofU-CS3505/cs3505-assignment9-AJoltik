@@ -416,7 +416,7 @@ QTableWidget::item:!selected:hover {
     <widget class="QWidget" name="hexToDecExplanationPage"/>
     <widget class="QWidget" name="binToHexExplanationPage"/>
     <widget class="QWidget" name="hexToBinExplanationPage"/>
-    <widget class="QWidget" name="decToBinExplainationPage">
+    <widget class="QWidget" name="decToBinExplanationPage">
      <property name="styleSheet">
       <string notr="true">background-color: white;</string>
      </property>
@@ -488,7 +488,7 @@ QTableWidget::item:!selected:hover {
 &lt;/table&gt;</string>
       </property>
      </widget>
-     <widget class="QLabel" name="ExplainationLabel">
+     <widget class="QLabel" name="ExplanationLabel">
       <property name="geometry">
        <rect>
         <x>40</x>
@@ -589,7 +589,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <x>0</x>
      <y>0</y>
      <width>826</width>
-     <height>37</height>
+     <height>21</height>
     </rect>
    </property>
   </widget>
