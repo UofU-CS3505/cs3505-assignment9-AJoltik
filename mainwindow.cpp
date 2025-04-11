@@ -15,32 +15,23 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
 
     connect(&progressBarWorldUpdateTimer, &QTimer::timeout, this, &MainWindow::updateProgressBarWorld);
 
-    // Binary to Hex
-    connect(ui->bhButton, &QPushButton::clicked, this, [=]() {
-        ui->pages->setCurrentWidget(ui->binToHexPage);
-    });
+    // Decimal to Binary
+    connect(ui->dbButton, &QPushButton::clicked, this, &MainWindow::switchPageDBExplanation);
 
     // Binary to Decimal
-    connect(ui->bdButton, &QPushButton::clicked, this, [=]() {
-        ui->pages->setCurrentWidget(ui->binToDecPage);
-    });
+    connect(ui->bdButton, &QPushButton::clicked, this, &MainWindow::switchPageBDExplanation);
 
-    // Decimal to Binary
-    connect(ui->dbButton, &QPushButton::clicked, this, [=]() {
-        ui->pages->setCurrentWidget(ui->decToBinExplanationPage);
-    });
+    // Decimal to Hexadecimal
+    connect(ui->dhButton, &QPushButton::clicked, this, &MainWindow::switchPageDHExplanation);
 
-    connect(ui->hbButton, &QPushButton::clicked, this, [=]() {
-        ui->pages->setCurrentWidget(ui->hexToBinPage);
-    });
+    // Hexadecimal to Decimal
+    connect(ui->hdButton, &QPushButton::clicked, this, &MainWindow::switchPageHDExplanation);
 
-    connect(ui->hdButton, &QPushButton::clicked, this, [=]() {
-        ui->pages->setCurrentWidget(ui->hexToDecPage);
-    });
+    // Binary to Hexadecimal
+    connect(ui->bhButton, &QPushButton::clicked, this, &MainWindow::switchPageBHExplanation);
 
-    connect(ui->dhButton, &QPushButton::clicked, this, [=]() {
-        ui->pages->setCurrentWidget(ui->decToHexPage);
-    });
+    // Hexadecimal to Binary
+    connect(ui->hbButton, &QPushButton::clicked, this, &MainWindow::switchPageHBExplanation);
 
 }
 
@@ -149,4 +140,62 @@ void MainWindow::setupProgressBarWorld() {
     progressBarBody->CreateFixture(&fixtureDef);
 
     progressBarWorldUpdateTimer.setInterval(10);
+}
+
+void MainWindow::switchPageMainMenu() {
+    ui->pages->setCurrentWidget(ui->mainMenuPage);
+}
+
+// Decimal to Binary
+void MainWindow::switchPageDBExplanation() {
+    ui->pages->setCurrentWidget(ui->decToBinExplanationPage);
+}
+
+void MainWindow::switchPageDBProblems() {
+    ui->pages->setCurrentWidget(ui->decToBinProblemsPage);
+}
+
+// Binary to Decimal
+void MainWindow::switchPageBDExplanation() {
+    ui->pages->setCurrentWidget(ui->binToDecExplanationPage);
+}
+
+void MainWindow::switchPageBDProblems() {
+    ui->pages->setCurrentWidget(ui->binToDecProblemsPage);
+}
+
+// Decimal to Hexadecimal
+void MainWindow::switchPageDHExplanation() {
+    ui->pages->setCurrentWidget(ui->decToHexExplanationPage);
+}
+
+void MainWindow::switchPageDHProblems() {
+    ui->pages->setCurrentWidget(ui->decToHexProblemsPage);
+}
+
+// Hexadecimal to Decimal
+void MainWindow::switchPageHDExplanation() {
+    ui->pages->setCurrentWidget(ui->hexToDecExplanationPage);
+}
+
+void MainWindow::switchPageHDProblems() {
+    ui->pages->setCurrentWidget(ui->hexToDecProblemsPage);
+}
+
+// Binary to Hexadecimal
+void MainWindow::switchPageBHExplanation() {
+    ui->pages->setCurrentWidget(ui->binToHexExplanationPage);
+}
+
+void MainWindow::switchPageBHProblems() {
+    ui->pages->setCurrentWidget(ui->binToHexProblemsPage);
+}
+
+// Hexadecimal to Binary
+void MainWindow::switchPageHBExplanation() {
+    ui->pages->setCurrentWidget(ui->hexToBinExplanationPage);
+}
+
+void MainWindow::switchPageHBProblems() {
+    ui->pages->setCurrentWidget(ui->hexToBinProblemsPage);
 }

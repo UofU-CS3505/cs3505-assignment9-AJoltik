@@ -30,7 +30,7 @@
      <string notr="true"/>
     </property>
     <property name="currentIndex">
-     <number>7</number>
+     <number>0</number>
     </property>
     <widget class="QWidget" name="mainMenuPage">
      <widget class="QPushButton" name="dbButton">
@@ -136,7 +136,7 @@
       </property>
      </widget>
     </widget>
-    <widget class="QWidget" name="decToBinProblems">
+    <widget class="QWidget" name="decToBinProblemsPage">
      <property name="styleSheet">
       <string notr="true"/>
      </property>
@@ -557,11 +557,11 @@ li.checked::marker { content: &quot;\2612&quot;; }
       </property>
      </widget>
     </widget>
-    <widget class="QWidget" name="binToDecPage"/>
-    <widget class="QWidget" name="decToHexPage"/>
-    <widget class="QWidget" name="hexToDecPage"/>
-    <widget class="QWidget" name="binToHexPage"/>
-    <widget class="QWidget" name="hexToBinPage"/>
+    <widget class="QWidget" name="binToDecProblemsPage"/>
+    <widget class="QWidget" name="decToHexProblemsPage"/>
+    <widget class="QWidget" name="hexToDecProblemsPage"/>
+    <widget class="QWidget" name="binToHexProblemsPage"/>
+    <widget class="QWidget" name="hexToBinProblemsPage"/>
    </widget>
    <widget class="QProgressBar" name="progressBar">
     <property name="geometry">
