@@ -92,6 +92,7 @@ void MainWindow::checkAnswerButtonClicked(){
         ui->decToBinToExplainButton->setEnabled(false);
         ui->toMenuButton->setVisible(true);
         ui->toMenuButton->setEnabled(true);
+        updateProgressBar(0.16);
     }
     else {
         ui->feedbackLabel->setText("Not Quite!");
