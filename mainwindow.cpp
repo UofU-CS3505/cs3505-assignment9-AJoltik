@@ -182,7 +182,7 @@ void MainWindow::switchPageDHExplanation() {
 }
 
 void MainWindow::switchPageDHProblems() {
-    ui->pages->setCurrentWidget(ui->decToHexProblemsPage);
+    ui->checkAnswersButton->setParent(ui->decToHexProblemsPage);
 
     ui->pages->setCurrentWidget(ui->decToHexProblemsPage);
 }
@@ -193,7 +193,7 @@ void MainWindow::switchPageHDExplanation() {
 }
 
 void MainWindow::switchPageHDProblems() {
-    ui->pages->setCurrentWidget(ui->hexToDecProblemsPage);
+    ui->checkAnswersButton->setParent(ui->hexToDecProblemsPage);
 
     ui->pages->setCurrentWidget(ui->hexToDecProblemsPage);
 }
@@ -204,7 +204,7 @@ void MainWindow::switchPageBHExplanation() {
 }
 
 void MainWindow::switchPageBHProblems() {
-    ui->pages->setCurrentWidget(ui->binToHexProblemsPage);
+    ui->checkAnswersButton->setParent(ui->binToHexProblemsPage);
 
     ui->pages->setCurrentWidget(ui->binToHexProblemsPage);
 }
@@ -215,7 +215,7 @@ void MainWindow::switchPageHBExplanation() {
 }
 
 void MainWindow::switchPageHBProblems() {
-    ui->pages->setCurrentWidget(ui->hexToBinProblemsPage);
+    ui->checkAnswersButton->setParent(ui->hexToBinProblemsPage);
 
     ui->pages->setCurrentWidget(ui->hexToBinProblemsPage);
 }
