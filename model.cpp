@@ -9,7 +9,7 @@ Model::Model()
 
 }
 
-bool Model::checkAnswer(QString userInput)
+bool Model::checkDecimalAnswer(QString userInput)
 {
     bool isInt;
     int userNumber = userInput.toInt(&isInt);
@@ -17,7 +17,31 @@ bool Model::checkAnswer(QString userInput)
     {
         return false;
     }
-    else if (userNumber != answer)
+    else if (userNumber != decimalAnswer)
+    {
+        return false;
+    }
+    return true;
+}
+
+bool Model::checkBinaryAnswer(QString userInput)
+{
+    bool isInt;
+    int userNumber = userInput.toInt(&isInt);
+    if (!isInt)
+    {
+        return false;
+    }
+    else if (userNumber != binaryAnswer)
+    {
+        return false;
+    }
+    return true;
+}
+
+bool Model::checkHexAnswer(QString userInput)
+{
+    if (userInput != hexAnswer)
     {
         return false;
     }
@@ -99,22 +123,27 @@ int Model::hexToBinary(QString hex) {
 int Model::generateDecimalNumber()
 {
     int decimalNumber = rand() % 256;
-    answer = decimalNumber;
+    decimalAnswer = decimalNumber;
+    binaryAnswer = decimalToBinary(decimalNumber);
+    hexAnswer = decimalToHex(decimalNumber);
     return decimalNumber;
 }
 
 int Model::generateBinaryNumber()
 {
     int binaryNumber = decimalToBinary(generateDecimalNumber());
-    answer = binaryNumber;
+    binaryAnswer = binaryNumber;
+    decimalAnswer = binaryToDecimal(binaryNumber);
+    hexAnswer = binaryToHex(binaryNumber);
     return binaryNumber;
 }
 
 QString Model::generateHexNumber()
 {
     QString hexStringNumber = decimalToHex(generateDecimalNumber());
-    int hexNumber = hexStringNumber.toInt();
-    answer = hexNumber;
+    hexAnswer = hexStringNumber;
+    binaryAnswer = hexToBinary(hexStringNumber);
+    decimalAnswer = hexToDecimal(hexStringNumber);
     return hexStringNumber;
 }
 
