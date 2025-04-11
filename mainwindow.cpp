@@ -17,34 +17,6 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
 
     connect(ui->checkAnswersButton, &QPushButton::clicked, this, &MainWindow::checkAnswerButtonClicked);
 
-    connect(ui->decToBinToPracticeButton, &QPushButton::clicked, this, [=]() {
-        ui->pages->setCurrentWidget(ui->decToBinProblems);
-    });
-
-    connect(ui->decToBinToExplainButton, &QPushButton::clicked, this, [=]() {
-        ui->pages->setCurrentWidget(ui->decToBinExplanationPage);
-    });
-
-    connect(ui->toMenuButton, &QPushButton::clicked, this, [=]() {
-        ui->pages->setCurrentWidget(ui->mainMenuPage);
-        ui->toMenuButton->setVisible(false);
-        ui->toMenuButton->setEnabled(false);
-        ui->checkAnswersButton->setEnabled(true);
-        ui->decToBinToExplainButton->setEnabled(true);
-        ui->feedbackLabel->setText("");
-        ui->finalAnswerLine->setText("");
-        ui->dbButton->setEnabled(false);
-    });
-
-    // Binary to Hex
-    connect(ui->bhButton, &QPushButton::clicked, this, [=]() {
-        ui->pages->setCurrentWidget(ui->binToHexPage);
-    });
-
-    // Binary to Decimal
-    connect(ui->bdButton, &QPushButton::clicked, this, [=]() {
-        ui->pages->setCurrentWidget(ui->binToDecPage);
-    });
     connect(ui->toMenuButton, &QPushButton::clicked, this, &MainWindow::switchPageMainMenu);
 
     // Decimal to Binary
@@ -211,6 +183,13 @@ void MainWindow::setupProgressBarWorld() {
 
 void MainWindow::switchPageMainMenu() {
     ui->pages->setCurrentWidget(ui->mainMenuPage);
+    ui->toMenuButton->setVisible(false);
+    ui->toMenuButton->setEnabled(false);
+    ui->checkAnswersButton->setEnabled(true);
+    ui->decToBinToExplainButton->setEnabled(true);
+    ui->feedbackLabel->setText("");
+    ui->finalAnswerLine->setText("");
+    ui->dbButton->setEnabled(false);
 }
 
 // Decimal to Binary
