@@ -2,6 +2,7 @@
 #define MODEL_H
 
 #include <QWidget>
+#include "modulenameenum.h"
 
 
 class Model : public QWidget
@@ -9,6 +10,24 @@ class Model : public QWidget
     Q_OBJECT
 
 private:
+    int dbProblem;
+    int dbProblemsSolved = 0;
+
+    int bdProblem;
+    int bdProblemsSolved = 0;
+
+    int dhProblem;
+    int dhProblemsSolved = 0;
+
+    int hdProblem;
+    int hdProblemsSolved = 0;
+
+    int bhProblem;
+    int bhProblemsSolved = 0;
+
+    int hbProblem;
+    int hbProblemsSolved = 0;
+
     int decimalAnswer;
     int binaryAnswer;
     QString hexAnswer;
@@ -106,7 +125,7 @@ public:
      * @param String indicating the conversion type (e.g., "decToBin", "hexToDec", etc.).
      * @return String containing the practice problem prompt to display.
      */
-    QString generatePracticePrompt(QString mode);
+    QString generatePracticePrompt(Module currentModule);
 };
 
 #endif // MODEL_H

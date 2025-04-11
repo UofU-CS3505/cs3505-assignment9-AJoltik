@@ -5,6 +5,7 @@
 #include <model.h>
 #include "Box2D/Box2D.h"
 #include <QTimer>
+#include "modulenameenum.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -28,6 +29,8 @@ private:
     b2Body* progressBarBarrierBody; // static box used as a barrier stopping the dynamic body at the right spot.
     QTimer progressBarWorldUpdateTimer;
     int currentProgressBarValue = 0; // Value out of 400 which represents the value the QProgressBar widget should have.
+
+    Module currentModule;
 
     /**
      * @brief Helper method handling the creation of the world which the progress bar's simulation works in.

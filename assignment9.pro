@@ -108,7 +108,8 @@ HEADERS += \
     Box2D/Dynamics/b2WorldCallbacks.h \
     Box2D/Rope/b2Rope.h \
     mainwindow.h \
-    model.h
+    model.h \
+    modulenameenum.h
 
 FORMS += \
     mainwindow.ui

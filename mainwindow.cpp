@@ -64,8 +64,7 @@ void MainWindow::checkAnswerButtonClicked(){
         ui->decToBinToExplainButton->setEnabled(false);
         ui->toMenuButton->setVisible(true);
         ui->toMenuButton->setEnabled(true);
-        updateProgressBar(0.16);
-    }
+        updateProgressBar(0.16);    }
     else {
         ui->feedbackLabel->setText("Not Quite!");
     }
@@ -199,7 +198,8 @@ void MainWindow::switchPageDBExplanation() {
 
 void MainWindow::switchPageDBProblems() {
     ui->pages->setCurrentWidget(ui->decToBinProblems);
-    QString prompt = model->generatePracticePrompt("decToBin");
+    currentModule = Module::DECTOBIN;
+    QString prompt = model->generatePracticePrompt(currentModule);
     ui->practiceProblemLabel->setText(prompt);
 }
 
@@ -210,7 +210,8 @@ void MainWindow::switchPageBDExplanation() {
 
 void MainWindow::switchPageBDProblems() {
     // ui->pages->setCurrentWidget(ui->binToDecProblems);
-    // QString prompt = model->generatePracticePrompt("binToDec");
+    // currentModule = Module::BINTODEC;
+    // QString prompt = model->generatePracticePrompt(currentModule);
     // ui->practiceProblemLabel->setText(prompt);
     }
 
@@ -223,7 +224,8 @@ void MainWindow::switchPageDHExplanation() {
 
 void MainWindow::switchPageDHProblems() {
     // ui->pages->setCurrentWidget(ui->decToHexProblems);
-    // QString prompt = model->generatePracticePrompt("decToHex");
+    // currentModule = Module::DECTOHEX;
+    // QString prompt = model->generatePracticePrompt(currentModule);
     // ui->practiceProblemLabel->setText(prompt);
 }
 
@@ -234,7 +236,8 @@ void MainWindow::switchPageHDExplanation() {
 
 void MainWindow::switchPageHDProblems() {
     // ui->pages->setCurrentWidget(ui->hexToDecProblems);
-    // QString prompt = model->generatePracticePrompt("hexToDec");
+    // currentModule = Module::HEXTODEC;
+    // QString prompt = model->generatePracticePrompt(currentModule);
     // ui->practiceProblemLabel->setText(prompt);
 }
 
@@ -245,7 +248,8 @@ void MainWindow::switchPageBHExplanation() {
 
 void MainWindow::switchPageBHProblems() {
     // ui->pages->setCurrentWidget(ui->binToHexProblems);
-    // QString prompt = model->generatePracticePrompt("binToHex");
+    // currentModule = Module::BINTOHEX;
+    // QString prompt = model->generatePracticePrompt(currentModule);
     // ui->practiceProblemLabel->setText(prompt);
 }
 
@@ -256,6 +260,7 @@ void MainWindow::switchPageHBExplanation() {
 
 void MainWindow::switchPageHBProblems() {
     // ui->pages->setCurrentWidget(ui->hexToBinProblems);
-    // QString prompt = model->generatePracticePrompt("hexToBin");
+    // currentModule = Module::HEXTOBIN;
+    // QString prompt = model->generatePracticePrompt(currentModule);
     // ui->practiceProblemLabel->setText(prompt);
 }

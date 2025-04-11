@@ -1,0 +1,13 @@
+#ifndef MODULENAMEENUM_H
+#define MODULENAMEENUM_H
+
+enum Module {
+    DECTOBIN,
+    BINTODEC,
+    DECTOHEX,
+    HEXTODEC,
+    BINTOHEX,
+    HEXTOBIN
+};
+
+#endif // MODULENAMEENUM_H

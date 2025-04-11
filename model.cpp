@@ -148,33 +148,33 @@ QString Model::generateHexNumber()
     return hexStringNumber;
 }
 
-QString Model::generatePracticePrompt(QString module) {
-    if (module == "decToBin") {
+QString Model::generatePracticePrompt(Module currentModule) {
+    if (currentModule == Module::DECTOBIN) {
         int decimal = generateDecimalNumber();
         return QString("What is %1 in binary?").arg(decimal);
     }
-    else if (module == "binToDec") {
+    else if (currentModule == Module::BINTODEC) {
         int binary = generateBinaryNumber();
         return QString("What is %1 in decimal?").arg(binary);
     }
-    else if (module == "decToHex") {
+    else if (currentModule == Module::DECTOHEX) {
         int decimal = generateDecimalNumber();
         return QString("What is %1 in hexadecimal?").arg(decimal);
     }
-    else if (module == "hexToDec") {
+    else if (currentModule == Module::HEXTODEC) {
         QString hex = generateHexNumber();
         return QString("What is %1 in decimal?").arg(hex);
     }
-    else if (module == "binToHex") {
+    else if (currentModule == Module::BINTOHEX) {
         int binary = generateBinaryNumber();
         return QString("What is %1 in hexadecimal?").arg(binary);
     }
-    else if (module == "hexToBin") {
+    else if (currentModule == Module::HEXTOBIN) {
         QString hex = generateHexNumber();
         return QString("What is %1 in binary?").arg(hex);
     }
 
-    return "Invalid module inputt.";
+    return "Invalid module input.";
 }
 
 
