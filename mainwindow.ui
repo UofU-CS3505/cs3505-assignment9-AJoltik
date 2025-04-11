@@ -30,7 +30,7 @@
      <string notr="true"/>
     </property>
     <property name="currentIndex">
-     <number>4</number>
+     <number>7</number>
     </property>
     <widget class="QWidget" name="mainMenuPage">
      <widget class="QPushButton" name="dbButton">
@@ -375,7 +375,7 @@ QTableWidget::item:!selected:hover {
 </string>
       </property>
       <property name="text">
-       <string>Back to Explaination!</string>
+       <string>Back to Explanation!</string>
       </property>
      </widget>
      <widget class="QPushButton" name="checkAnswersButton">
@@ -598,7 +598,7 @@ QTableWidget::item:!selected:hover {
        <string notr="true"/>
       </property>
       <property name="text">
-       <string>Decimal To Binary Explaination</string>
+       <string>Decimal To Binary Explanation</string>
       </property>
      </widget>
      <widget class="QLabel" name="ExampleChart">
