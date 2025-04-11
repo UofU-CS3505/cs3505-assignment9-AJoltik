@@ -31,6 +31,7 @@ private:
     int decimalAnswer;
     int binaryAnswer;
     QString hexAnswer;
+    double progress;
 
 public:
 
@@ -126,6 +127,12 @@ public:
      * @return String containing the practice problem prompt to display.
      */
     QString generatePracticePrompt(Module currentModule);
+
+    /**
+     * @brief Gets the current progress for the progress bar.
+     * @return The progress.
+     */
+    double getProgress();
 };
 
 #endif // MODEL_H

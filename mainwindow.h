@@ -44,7 +44,8 @@ public slots:
      */
     void updateProgressBar(double newProgressPercentage);
 
-    void checkAnswerButtonClicked();
+    void checkDecToBinaryAnswerButtonClicked();
+    void checkDecToHexAnswerButtonClicked();
     void toExplainButtonClicked();
     /**
      * @brief Switches the shown page to the main menu.
@@ -110,6 +111,16 @@ public slots:
      * @brief Switches the shown page to the hexadecimal to binary practice page.
      */
     void switchPageHBProblems();
+
+    /**
+     * @brief Goes back to the menu when the dec -> bin back to menu button is pressed.
+     */
+    void decToBinGoBackToMenu();
+
+    /**
+     * @brief Goes back to the menu when the dec -> hex back to menu button is pressed.
+     */
+    void decToHexGoBackToMenu();
 
 private slots:
     /**

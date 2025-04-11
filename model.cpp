@@ -3,11 +3,15 @@
 #include <model.h>
 #include <bitset>
 
-
 Model::Model()
 {
 
     binaryAnswer = 10011;
+}
+
+double Model::getProgress()
+{
+    return progress;
 }
 
 bool Model::checkDecimalAnswer(QString userInput)
@@ -22,6 +26,7 @@ bool Model::checkDecimalAnswer(QString userInput)
     {
         return false;
     }
+    progress += 0.16;
     return true;
 }
 
@@ -37,6 +42,7 @@ bool Model::checkBinaryAnswer(QString userInput)
     {
         return false;
     }
+    progress += 0.16;
     return true;
 }
 
@@ -46,6 +52,7 @@ bool Model::checkHexAnswer(QString userInput)
     {
         return false;
     }
+    progress += 0.16;
     return true;
 }
 

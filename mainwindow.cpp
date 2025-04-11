@@ -6,6 +6,7 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     progressBarWorld(b2Vec2(0.0f, -10.0f)), progressBarWorldUpdateTimer() {
     ui->setupUi(this);
     ui->toMenuButton->setVisible(false);
+    ui->decToHexToMenuButton->setVisible(false);
     ui->pages->setCurrentWidget(ui->mainMenuPage);
 
     // Set progress bar to a certain style with no animation.
@@ -15,8 +16,35 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
 
     connect(&progressBarWorldUpdateTimer, &QTimer::timeout, this, &MainWindow::updateProgressBarWorld);
 
-    connect(ui->checkAnswersButton, &QPushButton::clicked, this, &MainWindow::checkAnswerButtonClicked);
+    connect(ui->checkAnswersButton, &QPushButton::clicked, this, &MainWindow::checkDecToBinaryAnswerButtonClicked);
 
+    connect(ui->decToHexCheckAnswerButton, &QPushButton::clicked, this, &MainWindow::checkDecToHexAnswerButtonClicked);
+
+    connect(ui->decToBinToPracticeButton, &QPushButton::clicked, this, [=]() {
+        ui->pages->setCurrentWidget(ui->decToBinProblems);
+    });
+
+    connect(ui->decToHexToPracticeButton, &QPushButton::clicked, this, [=]() {
+        ui->pages->setCurrentWidget(ui->decToHexProblems);
+    });
+
+    connect(ui->toMenuButton, &QPushButton::clicked, this, [=]() {
+        decToBinGoBackToMenu();
+    });
+
+    connect(ui->decToHexToMenuButton, &QPushButton::clicked, this, [=]() {
+        decToHexGoBackToMenu();
+    });
+
+    // Binary to Hex
+    connect(ui->bhButton, &QPushButton::clicked, this, [=]() {
+        ui->pages->setCurrentWidget(ui->binToHexPage);
+    });
+
+    // Binary to Decimal
+    connect(ui->bdButton, &QPushButton::clicked, this, [=]() {
+        ui->pages->setCurrentWidget(ui->binToDecPage);
+    });
     connect(ui->toMenuButton, &QPushButton::clicked, this, &MainWindow::switchPageMainMenu);
 
     // Decimal to Binary
@@ -31,8 +59,8 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
 
     // Decimal to Hexadecimal
     connect(ui->dhButton, &QPushButton::clicked, this, &MainWindow::switchPageDHExplanation);
-    // connect(ui->decToHexToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageDHExplanation);
-    // connect(ui->decToHexToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageBHProblems);
+    connect(ui->decToHexToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageDHExplanation);
+    connect(ui->decToHexToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageDHProblems);
 
     // Hexadecimal to Decimal
     connect(ui->hdButton, &QPushButton::clicked, this, &MainWindow::switchPageHDExplanation);
@@ -55,7 +83,7 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
 MainWindow::~MainWindow() { delete ui; }
 
 
-void MainWindow::checkAnswerButtonClicked(){
+void MainWindow::checkDecToBinaryAnswerButtonClicked(){
     QString userAnswer = ui->finalAnswerLine->text();
 
     if(model->checkBinaryAnswer(userAnswer)) {
@@ -64,15 +92,54 @@ void MainWindow::checkAnswerButtonClicked(){
         ui->decToBinToExplainButton->setEnabled(false);
         ui->toMenuButton->setVisible(true);
         ui->toMenuButton->setEnabled(true);
-        updateProgressBar(0.16);    }
+        updateProgressBar(model->getProgress());
+    }
     else {
         ui->feedbackLabel->setText("Not Quite!");
+    }
+}
+
+void MainWindow::checkDecToHexAnswerButtonClicked(){
+    QString userAnswer = ui->decToHexFinalAnswerLine->text();
+
+    if(model->checkHexAnswer(userAnswer)) {
+        ui->decToHexFeedbackLabel->setText("Correct!");
+        ui->decToHexCheckAnswerButton->setEnabled(false);
+        ui->decToHexToExplainButton->setEnabled(false);
+        ui->decToHexToMenuButton->setVisible(true);
+        ui->decToHexToMenuButton->setEnabled(true);
+        updateProgressBar(model->getProgress());
+    }
+    else {
+        ui->decToHexFeedbackLabel->setText("Not Quite!");
     }
 }
 
 void MainWindow::toExplainButtonClicked() {
     ui->pages->setCurrentWidget(ui->decToBinExplanationPage);
 
+}
+
+void MainWindow::decToBinGoBackToMenu() {
+    ui->pages->setCurrentWidget(ui->mainMenuPage);
+    ui->toMenuButton->setVisible(false);
+    ui->toMenuButton->setEnabled(false);
+    ui->checkAnswersButton->setEnabled(true);
+    ui->decToBinToExplainButton->setEnabled(true);
+    ui->feedbackLabel->setText("");
+    ui->finalAnswerLine->setText("");
+    ui->dbButton->setEnabled(false);
+}
+
+void MainWindow::decToHexGoBackToMenu() {
+    ui->pages->setCurrentWidget(ui->mainMenuPage);
+    ui->decToHexToMenuButton->setVisible(false);
+    ui->decToHexToMenuButton->setEnabled(false);
+    ui->decToHexCheckAnswerButton->setEnabled(true);
+    ui->decToHexToExplainButton->setEnabled(true);
+    ui->decToHexFeedbackLabel->setText("");
+    ui->decToHexFinalAnswerLine->setText("");
+    ui->dhButton->setEnabled(false);
 }
 
 void MainWindow::updateProgressBar(double newProgressPercentage) {
@@ -223,10 +290,10 @@ void MainWindow::switchPageDHExplanation() {
 }
 
 void MainWindow::switchPageDHProblems() {
-    // ui->pages->setCurrentWidget(ui->decToHexProblems);
-    // currentModule = Module::DECTOHEX;
-    // QString prompt = model->generatePracticePrompt(currentModule);
-    // ui->practiceProblemLabel->setText(prompt);
+    ui->pages->setCurrentWidget(ui->decToHexProblems);
+    currentModule = Module::DECTOHEX;
+    QString prompt = model->generatePracticePrompt(currentModule);
+    ui->decToHexProblemLabel->setText(prompt);
 }
 
 // Hexadecimal to Decimal
