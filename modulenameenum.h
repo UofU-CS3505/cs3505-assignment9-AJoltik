@@ -7,7 +7,8 @@ enum Module {
     DECTOHEX,
     HEXTODEC,
     BINTOHEX,
-    HEXTOBIN
+    HEXTOBIN,
+    NONE
 };
 
 #endif // MODULENAMEENUM_H

@@ -40,9 +40,10 @@ private:
 public slots:
     /**
      * @brief Sets the new position the progress bar should stop at and starts the simulation letting the progress bar fall to its new position.
-     * @param Percentage the progress bar should be set to.
+     * @param Value out of the max the progress bar should be set to.
+     * @param Maximum value the progress bar should represent.
      */
-    void updateProgressBar(double newProgressPercentage);
+    void updateProgressBar(int value, int max);
 
     void checkAnswerButtonClicked();
     void toExplainButtonClicked();

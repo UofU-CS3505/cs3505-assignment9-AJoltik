@@ -64,7 +64,7 @@ void MainWindow::checkAnswerButtonClicked(){
         ui->decToBinToExplainButton->setEnabled(false);
         ui->toMenuButton->setVisible(true);
         ui->toMenuButton->setEnabled(true);
-        updateProgressBar(0.16);    }
+        updateProgressBar(3, 18);    }
     else {
         ui->feedbackLabel->setText("Not Quite!");
     }
@@ -75,9 +75,9 @@ void MainWindow::toExplainButtonClicked() {
 
 }
 
-void MainWindow::updateProgressBar(double newProgressPercentage) {
-
+void MainWindow::updateProgressBar(int value, int max) {
     double oldProgressPercentage = ui->progressBar->value() / (double)ui->progressBar->maximum();
+    double newProgressPercentage = value / (double)max;
 
     currentProgressBarValue = newProgressPercentage * 400;
 
