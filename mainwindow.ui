@@ -30,7 +30,7 @@
      <string notr="true"/>
     </property>
     <property name="currentIndex">
-     <number>7</number>
+     <number>1</number>
     </property>
     <widget class="QWidget" name="mainMenuPage">
      <widget class="QPushButton" name="dbButton">
@@ -346,7 +346,7 @@ QTableWidget::item:!selected:hover {
        </rect>
       </property>
      </widget>
-     <widget class="QPushButton" name="toExplainButton">
+     <widget class="QPushButton" name="decToBinToExplainButton">
       <property name="geometry">
        <rect>
         <x>20</x>
@@ -408,6 +408,38 @@ QTableWidget::item:!selected:hover {
       </property>
       <property name="text">
        <string>Check My Answers!</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="toMainMenuButton">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>170</y>
+        <width>191</width>
+        <height>61</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">
+    QPushButton {
+        background-color: #4CAF50;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 10px 20px;
+        border: none;
+    }
+    QPushButton:hover {
+        background-color: #45A049;
+    }
+    QPushButton:pressed {
+        background-color: #3e8e41;
+    }
+</string>
+      </property>
+      <property name="text">
+       <string>Back to Main Menu</string>
       </property>
      </widget>
     </widget>
@@ -722,11 +754,176 @@ li.checked::marker { content: &quot;\2612&quot;; }
       </property>
      </widget>
     </widget>
-    <widget class="QWidget" name="binToDecProblemsPage"/>
-    <widget class="QWidget" name="decToHexProblemsPage"/>
-    <widget class="QWidget" name="hexToDecProblemsPage"/>
-    <widget class="QWidget" name="binToHexProblemsPage"/>
-    <widget class="QWidget" name="hexToBinProblemsPage"/>
+    <widget class="QWidget" name="binToDecProblemsPage">
+     <widget class="QPushButton" name="binToDecToExplainButton">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>520</y>
+        <width>201</width>
+        <height>131</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">
+    QPushButton {
+        background-color: #4CAF50;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 10px 20px;
+        border: none;
+    }
+    QPushButton:hover {
+        background-color: #45A049;
+    }
+    QPushButton:pressed {
+        background-color: #3e8e41;
+    }
+</string>
+      </property>
+      <property name="text">
+       <string>Back to Explanation!</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="decToHexProblemsPage">
+     <widget class="QPushButton" name="decToHexToExplainButton">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>520</y>
+        <width>201</width>
+        <height>131</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">
+    QPushButton {
+        background-color: #4CAF50;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 10px 20px;
+        border: none;
+    }
+    QPushButton:hover {
+        background-color: #45A049;
+    }
+    QPushButton:pressed {
+        background-color: #3e8e41;
+    }
+</string>
+      </property>
+      <property name="text">
+       <string>Back to Explanation!</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="hexToDecProblemsPage">
+     <widget class="QPushButton" name="hexToDecToExplainButton">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>520</y>
+        <width>201</width>
+        <height>131</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">
+    QPushButton {
+        background-color: #4CAF50;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 10px 20px;
+        border: none;
+    }
+    QPushButton:hover {
+        background-color: #45A049;
+    }
+    QPushButton:pressed {
+        background-color: #3e8e41;
+    }
+</string>
+      </property>
+      <property name="text">
+       <string>Back to Explanation!</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="binToHexProblemsPage">
+     <widget class="QPushButton" name="binToHexToExplainButton">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>520</y>
+        <width>201</width>
+        <height>131</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">
+    QPushButton {
+        background-color: #4CAF50;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 10px 20px;
+        border: none;
+    }
+    QPushButton:hover {
+        background-color: #45A049;
+    }
+    QPushButton:pressed {
+        background-color: #3e8e41;
+    }
+</string>
+      </property>
+      <property name="text">
+       <string>Back to Explanation!</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="hexToBinProblemsPage">
+     <widget class="QPushButton" name="hexToBinToExplainButton">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>520</y>
+        <width>201</width>
+        <height>131</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">
+    QPushButton {
+        background-color: #4CAF50;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 10px 20px;
+        border: none;
+    }
+    QPushButton:hover {
+        background-color: #45A049;
+    }
+    QPushButton:pressed {
+        background-color: #3e8e41;
+    }
+</string>
+      </property>
+      <property name="text">
+       <string>Back to Explanation!</string>
+      </property>
+     </widget>
+    </widget>
    </widget>
    <widget class="QProgressBar" name="progressBar">
     <property name="geometry">
