@@ -43,6 +43,70 @@ public slots:
 
     void checkAnswerButtonClicked();
     void toExplainButtonClicked();
+    /**
+     * @brief Switches the shown page to the main menu.
+     */
+    void switchPageMainMenu();
+
+    /**
+     * @brief Switches the shown page to the decimal to binary explanation page.
+     */
+    void switchPageDBExplanation();
+
+    /**
+     * @brief Switches the shown page to the decimal to binary practice page.
+     */
+    void switchPageDBProblems();
+
+    /**
+     * @brief Switches the shown page to the binary to decimal explanation page.
+     */
+    void switchPageBDExplanation();
+
+    /**
+     * @brief Switches the shown page to the binary to decimal practice page.
+     */
+    void switchPageBDProblems();
+
+    /**
+     * @brief Switches the shown page to the decimal to hexadecimal explanation page.
+     */
+    void switchPageDHExplanation();
+
+    /**
+     * @brief Switches the shown page to the decimal to hexadecimal practice page.
+     */
+    void switchPageDHProblems();
+
+    /**
+     * @brief Switches the shown page to the hexadecimal to decimal explanation page.
+     */
+    void switchPageHDExplanation();
+
+    /**
+     * @brief Switches the shown page to the hexadecimal to decimal practice page.
+     */
+    void switchPageHDProblems();
+
+    /**
+     * @brief Switches the shown page to the binary to hexadecimal explanation page.
+     */
+    void switchPageBHExplanation();
+
+    /**
+     * @brief Switches the shown page to the binary to hexadecimal practice page.
+     */
+    void switchPageBHProblems();
+
+    /**
+     * @brief Switches the shown page to the hexadecimal to binary explanation page.
+     */
+    void switchPageHBExplanation();
+
+    /**
+     * @brief Switches the shown page to the hexadecimal to binary practice page.
+     */
+    void switchPageHBProblems();
 
 private slots:
     /**

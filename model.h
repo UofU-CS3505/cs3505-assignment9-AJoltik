@@ -9,7 +9,9 @@ class Model : public QWidget
     Q_OBJECT
 
 private:
-    int answer;
+    int decimalAnswer;
+    int binaryAnswer;
+    QString hexAnswer;
 
 public:
 
@@ -19,12 +21,25 @@ public:
     Model();
 
     /**
-     * @brief checks user input if it is correct.
+     * @brief checks user input if it is correct for a decimal number.
+     * @param userInput - the input from the user.
+     * @return true if correct, false otherwise.
+     */
+    bool checkDecimalAnswer(QString userInput);
+
+    /**
+     * @brief checks user input if it is correct for a binary number.
      * @param userInput - the input from the user.
      * @return true if correct, false otherwise.
      */
     bool checkBinaryAnswer(QString userInput);
 
+    /**
+     * @brief checks user input if it is correct for a hex number.
+     * @param userInput - the input from the user.
+     * @return true if correct, false otherwise.
+     */
+    bool checkHexAnswer(QString userInput);
     /**
      * @brief Converts the given number to its binary form.
      * @param Number to convert from decimal form.

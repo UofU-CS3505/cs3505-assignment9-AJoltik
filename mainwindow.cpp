@@ -17,11 +17,11 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
 
     connect(ui->checkAnswersButton, &QPushButton::clicked, this, &MainWindow::checkAnswerButtonClicked);
 
-    connect(ui->toPracticeButton, &QPushButton::clicked, this, [=]() {
+    connect(ui->decToBinToPracticeButton, &QPushButton::clicked, this, [=]() {
         ui->pages->setCurrentWidget(ui->decToBinProblems);
     });
 
-    connect(ui->toExplainButton, &QPushButton::clicked, this, [=]() {
+    connect(ui->decToBinToExplainButton, &QPushButton::clicked, this, [=]() {
         ui->pages->setCurrentWidget(ui->decToBinExplanationPage);
     });
 
@@ -30,7 +30,7 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
         ui->toMenuButton->setVisible(false);
         ui->toMenuButton->setEnabled(false);
         ui->checkAnswersButton->setEnabled(true);
-        ui->toExplainButton->setEnabled(true);
+        ui->decToBinToExplainButton->setEnabled(true);
         ui->feedbackLabel->setText("");
         ui->finalAnswerLine->setText("");
         ui->dbButton->setEnabled(false);
@@ -45,23 +45,38 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     connect(ui->bdButton, &QPushButton::clicked, this, [=]() {
         ui->pages->setCurrentWidget(ui->binToDecPage);
     });
+    connect(ui->toMenuButton, &QPushButton::clicked, this, &MainWindow::switchPageMainMenu);
 
     // Decimal to Binary
-    connect(ui->dbButton, &QPushButton::clicked, this, [=]() {
-        ui->pages->setCurrentWidget(ui->decToBinExplanationPage);
-    });
+    connect(ui->dbButton, &QPushButton::clicked, this, &MainWindow::switchPageDBExplanation);
+    connect(ui->decToBinToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageDBExplanation);
+    connect(ui->decToBinToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageDBProblems);
 
-    connect(ui->hbButton, &QPushButton::clicked, this, [=]() {
-        ui->pages->setCurrentWidget(ui->hexToBinPage);
-    });
+    // Binary to Decimal
+    connect(ui->bdButton, &QPushButton::clicked, this, &MainWindow::switchPageBDExplanation);
+    // connect(ui->binToDecToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageBDExplanation);
+    // connect(ui->binToDecToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageBDProblems);
 
-    connect(ui->hdButton, &QPushButton::clicked, this, [=]() {
-        ui->pages->setCurrentWidget(ui->hexToDecPage);
-    });
+    // Decimal to Hexadecimal
+    connect(ui->dhButton, &QPushButton::clicked, this, &MainWindow::switchPageDHExplanation);
+    // connect(ui->decToHexToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageDHExplanation);
+    // connect(ui->decToHexToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageBHProblems);
 
-    connect(ui->dhButton, &QPushButton::clicked, this, [=]() {
-        ui->pages->setCurrentWidget(ui->decToHexPage);
-    });
+    // Hexadecimal to Decimal
+    connect(ui->hdButton, &QPushButton::clicked, this, &MainWindow::switchPageHDExplanation);
+    // connect(ui->hexToDecToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageHDExplanation);
+    // connect(ui->hexToDecToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageHDProblems);
+
+    // Binary to Hexadecimal
+    connect(ui->bhButton, &QPushButton::clicked, this, &MainWindow::switchPageBHExplanation);
+    // connect(ui->binToHexToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageBHExplanation);
+    // connect(ui->binToHexToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageBHProblems);
+
+    // Hexadecimal to Binary
+    connect(ui->hbButton, &QPushButton::clicked, this, &MainWindow::switchPageHBExplanation);
+    // connect(ui->hexToBinToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageHBExplanation);
+    // connect(ui->hexToBinToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageHBProblems);
+
 
 }
 
@@ -74,7 +89,7 @@ void MainWindow::checkAnswerButtonClicked(){
     if(model->checkBinaryAnswer(userAnswer)) {
         ui->feedbackLabel->setText("Correct!");
         ui->checkAnswersButton->setEnabled(false);
-        ui->toExplainButton->setEnabled(false);
+        ui->decToBinToExplainButton->setEnabled(false);
         ui->toMenuButton->setVisible(true);
         ui->toMenuButton->setEnabled(true);
     }
@@ -191,4 +206,80 @@ void MainWindow::setupProgressBarWorld() {
     progressBarBody->CreateFixture(&fixtureDef);
 
     progressBarWorldUpdateTimer.setInterval(10);
+}
+
+void MainWindow::switchPageMainMenu() {
+    ui->pages->setCurrentWidget(ui->mainMenuPage);
+}
+
+// Decimal to Binary
+void MainWindow::switchPageDBExplanation() {
+    ui->pages->setCurrentWidget(ui->decToBinExplanationPage);
+}
+
+void MainWindow::switchPageDBProblems() {
+    // ui->checkAnswersButton->setParent(ui->decToBinProblemsPage);
+    // ui->toMainMenuButton->setParent(ui->decToBinProblemsPage);
+
+    // ui->pages->setCurrentWidget(ui->decToBinProblemsPage);
+}
+
+// Binary to Decimal
+void MainWindow::switchPageBDExplanation() {
+    ui->pages->setCurrentWidget(ui->binToDecExplanationPage);
+}
+
+void MainWindow::switchPageBDProblems() {
+    // ui->checkAnswersButton->setParent(ui->binToDecProblemsPage);
+    // ui->toMainMenuButton->setParent(ui->binToDecProblemsPage);
+
+    // ui->pages->setCurrentWidget(ui->binToDecProblemsPage);
+}
+
+// Decimal to Hexadecimal
+void MainWindow::switchPageDHExplanation() {
+    ui->pages->setCurrentWidget(ui->decToHexExplanationPage);
+}
+
+void MainWindow::switchPageDHProblems() {
+    // ui->checkAnswersButton->setParent(ui->decToHexProblemsPage);
+    // ui->toMainMenuButton->setParent(ui->decToHexProblemsPage);
+
+    // ui->pages->setCurrentWidget(ui->decToHexProblemsPage);
+}
+
+// Hexadecimal to Decimal
+void MainWindow::switchPageHDExplanation() {
+    ui->pages->setCurrentWidget(ui->hexToDecExplanationPage);
+}
+
+void MainWindow::switchPageHDProblems() {
+    // ui->checkAnswersButton->setParent(ui->hexToDecProblemsPage);
+    // ui->toMainMenuButton->setParent(ui->hexToDecProblemsPage);
+
+    // ui->pages->setCurrentWidget(ui->hexToDecProblemsPage);
+}
+
+// Binary to Hexadecimal
+void MainWindow::switchPageBHExplanation() {
+    ui->pages->setCurrentWidget(ui->binToHexExplanationPage);
+}
+
+void MainWindow::switchPageBHProblems() {
+    // ui->checkAnswersButton->setParent(ui->binToHexProblemsPage);
+    // ui->toMainMenuButton->setParent(ui->binToHexProblemsPage);
+
+    // ui->pages->setCurrentWidget(ui->binToHexProblemsPage);
+}
+
+// Hexadecimal to Binary
+void MainWindow::switchPageHBExplanation() {
+    ui->pages->setCurrentWidget(ui->hexToBinExplanationPage);
+}
+
+void MainWindow::switchPageHBProblems() {
+    // ui->checkAnswersButton->setParent(ui->hexToBinProblemsPage);
+    // ui->toMainMenuButton->setParent(ui->hexToBinProblemsPage);
+
+    // ui->pages->setCurrentWidget(ui->hexToBinProblemsPage);
 }
