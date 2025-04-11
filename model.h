@@ -23,7 +23,7 @@ public:
      * @param userInput - the input from the user.
      * @return true if correct, false otherwise.
      */
-    bool checkAnswer(QString userInput);
+    bool checkBinaryAnswer(QString userInput);
 
     /**
      * @brief Converts the given number to its binary form.

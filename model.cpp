@@ -6,10 +6,10 @@
 
 Model::Model()
 {
-
+    answer = 10011;
 }
 
-bool Model::checkAnswer(QString userInput)
+bool Model::checkBinaryAnswer(QString userInput)
 {
     bool isInt;
     int userNumber = userInput.toInt(&isInt);

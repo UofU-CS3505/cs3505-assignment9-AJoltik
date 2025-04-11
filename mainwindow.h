@@ -40,6 +40,10 @@ public slots:
      * @param Percentage the progress bar should be set to.
      */
     void updateProgressBar(double newProgressPercentage);
+
+    void checkAnswerButtonClicked();
+    void toExplainButtonClicked();
+
 private slots:
     /**
      * @brief Stimulate the progress bar world by a few steps.

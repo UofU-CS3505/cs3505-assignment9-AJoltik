@@ -5,7 +5,7 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     : QMainWindow(parent), ui(new Ui::MainWindow), model(model),
     progressBarWorld(b2Vec2(0.0f, -10.0f)), progressBarWorldUpdateTimer() {
     ui->setupUi(this);
-
+    ui->toMenuButton->setVisible(false);
     ui->pages->setCurrentWidget(ui->mainMenuPage);
 
     // Set progress bar to a certain style with no animation.
@@ -14,6 +14,27 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     setupProgressBarWorld();
 
     connect(&progressBarWorldUpdateTimer, &QTimer::timeout, this, &MainWindow::updateProgressBarWorld);
+
+    connect(ui->checkAnswersButton, &QPushButton::clicked, this, &MainWindow::checkAnswerButtonClicked);
+
+    connect(ui->toPracticeButton, &QPushButton::clicked, this, [=]() {
+        ui->pages->setCurrentWidget(ui->decToBinProblems);
+    });
+
+    connect(ui->toExplainButton, &QPushButton::clicked, this, [=]() {
+        ui->pages->setCurrentWidget(ui->decToBinExplanationPage);
+    });
+
+    connect(ui->toMenuButton, &QPushButton::clicked, this, [=]() {
+        ui->pages->setCurrentWidget(ui->mainMenuPage);
+        ui->toMenuButton->setVisible(false);
+        ui->toMenuButton->setEnabled(false);
+        ui->checkAnswersButton->setEnabled(true);
+        ui->toExplainButton->setEnabled(true);
+        ui->feedbackLabel->setText("");
+        ui->finalAnswerLine->setText("");
+        ui->dbButton->setEnabled(false);
+    });
 
     // Binary to Hex
     connect(ui->bhButton, &QPushButton::clicked, this, [=]() {
@@ -45,6 +66,27 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
 }
 
 MainWindow::~MainWindow() { delete ui; }
+
+
+void MainWindow::checkAnswerButtonClicked(){
+    QString userAnswer = ui->finalAnswerLine->text();
+
+    if(model->checkBinaryAnswer(userAnswer)) {
+        ui->feedbackLabel->setText("Correct!");
+        ui->checkAnswersButton->setEnabled(false);
+        ui->toExplainButton->setEnabled(false);
+        ui->toMenuButton->setVisible(true);
+        ui->toMenuButton->setEnabled(true);
+    }
+    else {
+        ui->feedbackLabel->setText("Not Quite!");
+    }
+}
+
+void MainWindow::toExplainButtonClicked() {
+    ui->pages->setCurrentWidget(ui->decToBinExplanationPage);
+
+}
 
 void MainWindow::updateProgressBar(double newProgressPercentage) {
 
