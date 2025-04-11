@@ -10,37 +10,36 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
 
     // Set progress bar to a certain style with no animation.
     ui->progressBar->setStyleSheet("QProgressBar{border: 2px solid grey; border-radius: 0px; text-align: center; } QProgressBar::chunk {background-color: #3add36; width: 1px;}");
+    //ui->checkAnswersButton->setParent(ui->decToBinExplanationPage);
 
     setupProgressBarWorld();
 
     connect(&progressBarWorldUpdateTimer, &QTimer::timeout, this, &MainWindow::updateProgressBarWorld);
 
-    // Binary to Hex
-    connect(ui->bhButton, &QPushButton::clicked, this, [=]() {
-        ui->pages->setCurrentWidget(ui->binToHexPage);
-    });
+    // Decimal to Binary
+    connect(ui->dbButton, &QPushButton::clicked, this, &MainWindow::switchPageDBExplanation);
+    connect(ui->decToBinToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageDBProblems);
 
     // Binary to Decimal
-    connect(ui->bdButton, &QPushButton::clicked, this, [=]() {
-        ui->pages->setCurrentWidget(ui->binToDecPage);
-    });
+    connect(ui->bdButton, &QPushButton::clicked, this, &MainWindow::switchPageBDExplanation);
+    connect(ui->binToDecToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageBDProblems);
 
-    // Decimal to Binary
-    connect(ui->dbButton, &QPushButton::clicked, this, [=]() {
-        ui->pages->setCurrentWidget(ui->decToBinExplanationPage);
-    });
+    // Decimal to Hexadecimal
+    connect(ui->dhButton, &QPushButton::clicked, this, &MainWindow::switchPageDHExplanation);
+    connect(ui->decToHexToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageBHProblems);
 
-    connect(ui->hbButton, &QPushButton::clicked, this, [=]() {
-        ui->pages->setCurrentWidget(ui->hexToBinPage);
-    });
+    // Hexadecimal to Decimal
+    connect(ui->hdButton, &QPushButton::clicked, this, &MainWindow::switchPageHDExplanation);
+    connect(ui->hexToDecToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageHDProblems);
 
-    connect(ui->hdButton, &QPushButton::clicked, this, [=]() {
-        ui->pages->setCurrentWidget(ui->hexToDecPage);
-    });
+    // Binary to Hexadecimal
+    connect(ui->bhButton, &QPushButton::clicked, this, &MainWindow::switchPageBHExplanation);
+    connect(ui->binToHexToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageBHProblems);
 
-    connect(ui->dhButton, &QPushButton::clicked, this, [=]() {
-        ui->pages->setCurrentWidget(ui->decToHexPage);
-    });
+    // Hexadecimal to Binary
+    connect(ui->hbButton, &QPushButton::clicked, this, &MainWindow::switchPageHBExplanation);
+    connect(ui->hexToBinToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageHBProblems);
+
 
 }
 
@@ -149,4 +148,74 @@ void MainWindow::setupProgressBarWorld() {
     progressBarBody->CreateFixture(&fixtureDef);
 
     progressBarWorldUpdateTimer.setInterval(10);
+}
+
+void MainWindow::switchPageMainMenu() {
+    ui->pages->setCurrentWidget(ui->mainMenuPage);
+}
+
+// Decimal to Binary
+void MainWindow::switchPageDBExplanation() {
+    ui->pages->setCurrentWidget(ui->decToBinExplanationPage);
+}
+
+void MainWindow::switchPageDBProblems() {
+    ui->checkAnswersButton->setParent(ui->decToBinProblemsPage);
+
+    ui->pages->setCurrentWidget(ui->decToBinProblemsPage);
+}
+
+// Binary to Decimal
+void MainWindow::switchPageBDExplanation() {
+    ui->pages->setCurrentWidget(ui->binToDecExplanationPage);
+}
+
+void MainWindow::switchPageBDProblems() {
+    ui->checkAnswersButton->setParent(ui->binToDecProblemsPage);
+
+    ui->pages->setCurrentWidget(ui->binToDecProblemsPage);
+}
+
+// Decimal to Hexadecimal
+void MainWindow::switchPageDHExplanation() {
+    ui->pages->setCurrentWidget(ui->decToHexExplanationPage);
+}
+
+void MainWindow::switchPageDHProblems() {
+    ui->checkAnswersButton->setParent(ui->decToHexProblemsPage);
+
+    ui->pages->setCurrentWidget(ui->decToHexProblemsPage);
+}
+
+// Hexadecimal to Decimal
+void MainWindow::switchPageHDExplanation() {
+    ui->pages->setCurrentWidget(ui->hexToDecExplanationPage);
+}
+
+void MainWindow::switchPageHDProblems() {
+    ui->checkAnswersButton->setParent(ui->hexToDecProblemsPage);
+
+    ui->pages->setCurrentWidget(ui->hexToDecProblemsPage);
+}
+
+// Binary to Hexadecimal
+void MainWindow::switchPageBHExplanation() {
+    ui->pages->setCurrentWidget(ui->binToHexExplanationPage);
+}
+
+void MainWindow::switchPageBHProblems() {
+    ui->checkAnswersButton->setParent(ui->binToHexProblemsPage);
+
+    ui->pages->setCurrentWidget(ui->binToHexProblemsPage);
+}
+
+// Hexadecimal to Binary
+void MainWindow::switchPageHBExplanation() {
+    ui->pages->setCurrentWidget(ui->hexToBinExplanationPage);
+}
+
+void MainWindow::switchPageHBProblems() {
+    ui->checkAnswersButton->setParent(ui->hexToBinProblemsPage);
+
+    ui->pages->setCurrentWidget(ui->hexToBinProblemsPage);
 }
