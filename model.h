@@ -100,6 +100,13 @@ public:
      * @return The generated number
      */
     QString generateHexNumber();
+
+    /**
+     * @brief Generates a practice problem prompt based on the specified module.
+     * @param String indicating the conversion type (e.g., "decToBin", "hexToDec", etc.).
+     * @return String containing the practice problem prompt to display.
+     */
+    QString generatePracticePrompt(QString mode);
 };
 
 #endif // MODEL_H

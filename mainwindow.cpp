@@ -219,10 +219,9 @@ void MainWindow::switchPageDBExplanation() {
 }
 
 void MainWindow::switchPageDBProblems() {
-    // ui->checkAnswersButton->setParent(ui->decToBinProblemsPage);
-    // ui->toMainMenuButton->setParent(ui->decToBinProblemsPage);
-
-    // ui->pages->setCurrentWidget(ui->decToBinProblemsPage);
+    ui->pages->setCurrentWidget(ui->decToBinProblems);
+    QString prompt = model->generatePracticePrompt("decToBin");
+    ui->practiceProblemLabel->setText(prompt);
 }
 
 // Binary to Decimal
@@ -231,11 +230,12 @@ void MainWindow::switchPageBDExplanation() {
 }
 
 void MainWindow::switchPageBDProblems() {
-    // ui->checkAnswersButton->setParent(ui->binToDecProblemsPage);
-    // ui->toMainMenuButton->setParent(ui->binToDecProblemsPage);
+    // ui->pages->setCurrentWidget(ui->binToDecProblems);
+    // QString prompt = model->generatePracticePrompt("binToDec");
+    // ui->practiceProblemLabel->setText(prompt);
+    }
 
-    // ui->pages->setCurrentWidget(ui->binToDecProblemsPage);
-}
+
 
 // Decimal to Hexadecimal
 void MainWindow::switchPageDHExplanation() {
@@ -243,10 +243,9 @@ void MainWindow::switchPageDHExplanation() {
 }
 
 void MainWindow::switchPageDHProblems() {
-    // ui->checkAnswersButton->setParent(ui->decToHexProblemsPage);
-    // ui->toMainMenuButton->setParent(ui->decToHexProblemsPage);
-
-    // ui->pages->setCurrentWidget(ui->decToHexProblemsPage);
+    // ui->pages->setCurrentWidget(ui->decToHexProblems);
+    // QString prompt = model->generatePracticePrompt("decToHex");
+    // ui->practiceProblemLabel->setText(prompt);
 }
 
 // Hexadecimal to Decimal
@@ -255,10 +254,9 @@ void MainWindow::switchPageHDExplanation() {
 }
 
 void MainWindow::switchPageHDProblems() {
-    // ui->checkAnswersButton->setParent(ui->hexToDecProblemsPage);
-    // ui->toMainMenuButton->setParent(ui->hexToDecProblemsPage);
-
-    // ui->pages->setCurrentWidget(ui->hexToDecProblemsPage);
+    // ui->pages->setCurrentWidget(ui->hexToDecProblems);
+    // QString prompt = model->generatePracticePrompt("hexToDec");
+    // ui->practiceProblemLabel->setText(prompt);
 }
 
 // Binary to Hexadecimal
@@ -267,10 +265,9 @@ void MainWindow::switchPageBHExplanation() {
 }
 
 void MainWindow::switchPageBHProblems() {
-    // ui->checkAnswersButton->setParent(ui->binToHexProblemsPage);
-    // ui->toMainMenuButton->setParent(ui->binToHexProblemsPage);
-
-    // ui->pages->setCurrentWidget(ui->binToHexProblemsPage);
+    // ui->pages->setCurrentWidget(ui->binToHexProblems);
+    // QString prompt = model->generatePracticePrompt("binToHex");
+    // ui->practiceProblemLabel->setText(prompt);
 }
 
 // Hexadecimal to Binary
@@ -279,8 +276,7 @@ void MainWindow::switchPageHBExplanation() {
 }
 
 void MainWindow::switchPageHBProblems() {
-    // ui->checkAnswersButton->setParent(ui->hexToBinProblemsPage);
-    // ui->toMainMenuButton->setParent(ui->hexToBinProblemsPage);
-
-    // ui->pages->setCurrentWidget(ui->hexToBinProblemsPage);
+    // ui->pages->setCurrentWidget(ui->hexToBinProblems);
+    // QString prompt = model->generatePracticePrompt("hexToBin");
+    // ui->practiceProblemLabel->setText(prompt);
 }
