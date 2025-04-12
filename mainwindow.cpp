@@ -5,7 +5,7 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     : QMainWindow(parent), ui(new Ui::MainWindow), model(model),
     progressBarWorld(b2Vec2(0.0f, -10.0f)), progressBarWorldUpdateTimer() {
     ui->setupUi(this);
-    ui->toMenuButton->setVisible(false);
+    ui->toMainMenuButton->setVisible(false);
     ui->pages->setCurrentWidget(ui->mainMenuPage);
 
     // Set progress bar to a certain style with no animation.
@@ -21,7 +21,7 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
 
     connect(ui->checkAnswersButton, &QPushButton::clicked, this, &MainWindow::checkAnswerButtonClicked);
 
-    connect(ui->toMenuButton, &QPushButton::clicked, this, &MainWindow::switchPageMainMenu);
+    connect(ui->toMainMenuButton, &QPushButton::clicked, this, &MainWindow::switchPageMainMenu);
 
     // Decimal to Binary
     connect(ui->dbButton, &QPushButton::clicked, this, &MainWindow::switchPageDBExplanation);
@@ -30,8 +30,8 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
 
     // Binary to Decimal
     connect(ui->bdButton, &QPushButton::clicked, this, &MainWindow::switchPageBDExplanation);
-    // connect(ui->binToDecToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageBDExplanation);
-    // connect(ui->binToDecToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageBDProblems);
+    connect(ui->binToDecToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageBDExplanation);
+    connect(ui->binToDecToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageBDProblems);
 
     // Decimal to Hexadecimal
     connect(ui->dhButton, &QPushButton::clicked, this, &MainWindow::switchPageDHExplanation);
@@ -40,18 +40,18 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
 
     // Hexadecimal to Decimal
     connect(ui->hdButton, &QPushButton::clicked, this, &MainWindow::switchPageHDExplanation);
-    // connect(ui->hexToDecToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageHDExplanation);
-    // connect(ui->hexToDecToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageHDProblems);
+    connect(ui->hexToDecToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageHDExplanation);
+    connect(ui->hexToDecToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageHDProblems);
 
     // Binary to Hexadecimal
     connect(ui->bhButton, &QPushButton::clicked, this, &MainWindow::switchPageBHExplanation);
-    // connect(ui->binToHexToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageBHExplanation);
-    // connect(ui->binToHexToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageBHProblems);
+    connect(ui->binToHexToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageBHExplanation);
+    connect(ui->binToHexToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageBHProblems);
 
     // Hexadecimal to Binary
     connect(ui->hbButton, &QPushButton::clicked, this, &MainWindow::switchPageHBExplanation);
-    // connect(ui->hexToBinToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageHBExplanation);
-    // connect(ui->hexToBinToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageHBProblems);
+    connect(ui->hexToBinToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageHBExplanation);
+    connect(ui->hexToBinToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageHBProblems);
 
 
 }
@@ -66,8 +66,8 @@ void MainWindow::checkAnswerButtonClicked(){
         ui->feedbackLabel->setText("Correct!");
         ui->checkAnswersButton->setEnabled(false);
         ui->decToBinToExplainButton->setEnabled(false);
-        ui->toMenuButton->setVisible(true);
-        ui->toMenuButton->setEnabled(true);
+        ui->toMainMenuButton->setVisible(true);
+        ui->toMainMenuButton->setEnabled(true);
     } else {
         ui->feedbackLabel->setText("Not Quite!");
     }
@@ -180,8 +180,8 @@ void MainWindow::setupProgressBarWorld() {
 
 void MainWindow::switchPageMainMenu() {
     currentModule = NONE;
-    ui->toMenuButton->setVisible(false);
-    ui->toMenuButton->setEnabled(false);
+    ui->toMainMenuButton->setVisible(false);
+    ui->toMainMenuButton->setEnabled(false);
     ui->checkAnswersButton->setEnabled(true);
     ui->decToBinToExplainButton->setEnabled(true);
     ui->feedbackLabel->setText("");
@@ -205,6 +205,7 @@ void MainWindow::switchPageDBProblems() {
     ui->practiceProblemLabel->setText(prompt);
     ui->checkAnswersButton->setParent(ui->decToBinProblems);
     ui->finalAnswerLine->setParent(ui->decToBinProblems);
+    ui->toMainMenuButton->setParent(ui->decToBinProblems);
 
     ui->pages->setCurrentWidget(ui->decToBinProblems);
 }
@@ -222,6 +223,7 @@ void MainWindow::switchPageBDProblems() {
     ui->practiceProblemLabel->setText(prompt);
     ui->checkAnswersButton->setParent(ui->binToDecProblems);
     ui->finalAnswerLine->setParent(ui->binToDecProblems);
+    ui->toMainMenuButton->setParent(ui->binToDecProblems);
 
     ui->pages->setCurrentWidget(ui->binToDecProblems);
 }
@@ -239,6 +241,7 @@ void MainWindow::switchPageDHProblems() {
     ui->decToHexProblemLabel->setText(prompt);
     ui->checkAnswersButton->setParent(ui->decToHexProblems);
     ui->finalAnswerLine->setParent(ui->decToHexProblems);
+    ui->toMainMenuButton->setParent(ui->decToHexProblems);
 
     ui->pages->setCurrentWidget(ui->decToHexProblems);
 }
@@ -256,6 +259,7 @@ void MainWindow::switchPageHDProblems() {
     ui->practiceProblemLabel->setText(prompt);
     ui->checkAnswersButton->setParent(ui->hexToDecProblems);
     ui->finalAnswerLine->setParent(ui->hexToDecProblems);
+    ui->toMainMenuButton->setParent(ui->hexToDecProblems);
 
     ui->pages->setCurrentWidget(ui->hexToDecProblems);
 }
@@ -273,6 +277,7 @@ void MainWindow::switchPageBHProblems() {
     ui->practiceProblemLabel->setText(prompt);
     ui->checkAnswersButton->setParent(ui->binToHexProblems);
     ui->finalAnswerLine->setParent(ui->binToHexProblems);
+    ui->toMainMenuButton->setParent(ui->binToHexProblems);
 
     ui->pages->setCurrentWidget(ui->binToHexProblems);
 }
@@ -290,6 +295,7 @@ void MainWindow::switchPageHBProblems() {
     ui->practiceProblemLabel->setText(prompt);
     ui->checkAnswersButton->setParent(ui->hexToBinProblems);
     ui->finalAnswerLine->setParent(ui->hexToBinProblems);
+    ui->toMainMenuButton->setParent(ui->hexToBinProblems);
 
     ui->pages->setCurrentWidget(ui->hexToBinProblems);
 }
