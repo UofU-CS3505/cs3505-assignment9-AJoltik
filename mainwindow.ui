@@ -30,7 +30,7 @@
      <string notr="true"/>
     </property>
     <property name="currentIndex">
-     <number>1</number>
+     <number>4</number>
     </property>
     <widget class="QWidget" name="mainMenuPage">
      <widget class="QPushButton" name="dbButton">
@@ -646,6 +646,90 @@ li.checked::marker { content: &quot;\2612&quot;; }
       </property>
       <property name="text">
        <string>Got it! Lets Practice! </string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="decToHexTitleLabel_2">
+      <property name="geometry">
+       <rect>
+        <x>130</x>
+        <y>-20</y>
+        <width>591</width>
+        <height>121</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true"/>
+      </property>
+      <property name="text">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:20pt; font-weight:700;&quot;&gt;Hexadecimal To Decimal Explanation&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_2">
+      <property name="geometry">
+       <rect>
+        <x>30</x>
+        <y>30</y>
+        <width>781</width>
+        <height>501</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;To convert hexadecimal to decimal&lt;/span&gt;, you’ll need to understand the positional values of each digit in the hex number.&lt;/p&gt;&lt;p&gt;Each digit in a hex number represents a power of &lt;span style=&quot; font-weight:700;&quot;&gt;16&lt;/span&gt;. Starting from the &lt;span style=&quot; font-weight:700;&quot;&gt;rightmost digit&lt;/span&gt;:&lt;/p&gt;&lt;p&gt;The rightmost digit is multiplied by &lt;span style=&quot; font-weight:700;&quot;&gt;16^0&lt;/span&gt; (which equals 1).&lt;/p&gt;&lt;p&gt;The next digit to the left is multiplied by &lt;span style=&quot; font-weight:700;&quot;&gt;16^1&lt;/span&gt; (which equals 16), and so on.&lt;/p&gt;&lt;p&gt;Note that hexadecimal uses digits &lt;span style=&quot; font-weight:700;&quot;&gt;0-9&lt;/span&gt; and letters &lt;span style=&quot; font-weight:700;&quot;&gt;A-F&lt;/span&gt; (where A = 10, B = 11, ..., F = 15)&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Conversion Process:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;1. &lt;/span&gt;Write down the hex number.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;2. &lt;/span&gt;Assign the positional values starting from the rightmost digit.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;3.&lt;/span&gt; Multiply each hex digit by its corresponding positional value.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;4. &lt;/span&gt;Sum these products to get the decimal equivalent.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
+      <property name="textFormat">
+       <enum>Qt::TextFormat::AutoText</enum>
+      </property>
+      <property name="scaledContents">
+       <bool>true</bool>
+      </property>
+     </widget>
+     <widget class="QLabel" name="decToHexExplanationChart_2">
+      <property name="geometry">
+       <rect>
+        <x>70</x>
+        <y>440</y>
+        <width>341</width>
+        <height>211</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: black; 
+</string>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::Shape::NoFrame</enum>
+      </property>
+      <property name="lineWidth">
+       <number>1</number>
+      </property>
+      <property name="text">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;table border=&quot;1&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;0&quot; cellpadding=&quot;8&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Hex Number&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Power of 16&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Result to Add&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;7&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;16^1&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;7X16 = 112&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;C (12)&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;16^0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;12X1 = 12&lt;/p&gt;&lt;/td&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_3">
+      <property name="geometry">
+       <rect>
+        <x>100</x>
+        <y>420</y>
+        <width>171</width>
+        <height>51</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:14pt; font-weight:700;&quot;&gt;Example: 7C&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_4">
+      <property name="geometry">
+       <rect>
+        <x>420</x>
+        <y>450</y>
+        <width>131</width>
+        <height>251</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a name=&quot;docs-internal-guid-fe714fec-7fff-c5b7-f2d3-6573c5eb23ff&quot;/&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:16pt; font-weight:700; color:#0000ff; background-color:transparent;&quot;&gt;7&lt;/span&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:16pt; font-weight:700; color:#0000ff; background-color:transparent;&quot;&gt;C&lt;/span&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:16pt; font-weight:700; color:#000000; background-color:transparent;&quot;&gt; =&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:16pt; font-weight:700; color:#cc0000; background-color:transparent;&quot;&gt;112 + 12&lt;/span&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:16pt; font-weight:700; color:#000000; background-color:transparent;&quot;&gt; =&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:16pt; font-weight:700; color:#70bd23; background-color:transparent;&quot;&gt;124&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
       </property>
      </widget>
     </widget>
@@ -1283,7 +1367,7 @@ QTableWidget::item:!selected:hover {
      <x>0</x>
      <y>0</y>
      <width>826</width>
-     <height>21</height>
+     <height>26</height>
     </rect>
    </property>
   </widget>
