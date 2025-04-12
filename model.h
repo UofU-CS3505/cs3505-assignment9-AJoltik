@@ -2,6 +2,9 @@
 #define MODEL_H
 
 #include <QWidget>
+#include <QObject>
+#include <QMediaPlayer>
+#include <QAudioOutput>
 #include "modulenameenum.h"
 
 
@@ -27,6 +30,14 @@ private:
 
     QString hbProblem;
     int hbProblemsSolved = 0;
+
+    QMediaPlayer *incorrectAnswerPlayer;
+    QAudioOutput *incorrectAnswerOutput;
+
+    QMediaPlayer *correctAnswerPlayer;
+    QAudioOutput *correctAnswerOutput;
+
+    bool switchAudio;
 
 public:
 
@@ -117,6 +128,16 @@ public:
      * @param The module currently displayed.
      */
     void updateProgressBarFor(Module currentModule);
+
+    /**
+     * @brief plays the sound effects for when they get the question wrong.
+     */
+    void playIncorrectAudio();
+
+    /**
+     * @brief plays the sound effects for when they get the question right.
+     */
+    void playCorrectAudio();
 
 private:
     /**

@@ -5,7 +5,15 @@
 
 Model::Model()
 {
+    incorrectAnswerPlayer = new QMediaPlayer;
+    incorrectAnswerOutput = new QAudioOutput;
+    incorrectAnswerOutput->setVolume(1.0);
+    incorrectAnswerPlayer->setAudioOutput(incorrectAnswerOutput);
 
+    correctAnswerPlayer = new QMediaPlayer;
+    correctAnswerOutput = new QAudioOutput;
+    correctAnswerOutput->setVolume(1.0);
+    correctAnswerPlayer->setAudioOutput(correctAnswerOutput);
 }
 
 bool Model::checkAnswer(QString userInput, Module currentModule) {
@@ -15,9 +23,11 @@ bool Model::checkAnswer(QString userInput, Module currentModule) {
             if (bdProblemsSolved < 3) {
                 bdProblemsSolved++;
             }
+            playCorrectAudio();
             updateProgressBarFor(currentModule);
             return true;
         }
+        playIncorrectAudio();
         return false;
 
     case DECTOBIN:
@@ -25,9 +35,11 @@ bool Model::checkAnswer(QString userInput, Module currentModule) {
             if (dbProblemsSolved < 3) {
                 dbProblemsSolved++;
             }
+            playCorrectAudio();
             updateProgressBarFor(currentModule);
             return true;
         }
+        playIncorrectAudio();
         return false;
 
     case DECTOHEX:
@@ -35,9 +47,11 @@ bool Model::checkAnswer(QString userInput, Module currentModule) {
             if (dhProblemsSolved < 3) {
                 dhProblemsSolved++;
             }
+            playCorrectAudio();
             updateProgressBarFor(currentModule);
             return true;
         }
+        playIncorrectAudio();
         return false;
 
     case HEXTODEC:
@@ -45,9 +59,11 @@ bool Model::checkAnswer(QString userInput, Module currentModule) {
             if (hdProblemsSolved < 3) {
                 hdProblemsSolved++;
             }
+            playCorrectAudio();
             updateProgressBarFor(currentModule);
             return true;
         }
+        playIncorrectAudio();
         return false;
 
     case BINTOHEX:
@@ -55,9 +71,11 @@ bool Model::checkAnswer(QString userInput, Module currentModule) {
             if (bhProblemsSolved < 3) {
                 bhProblemsSolved++;
             }
+            playCorrectAudio();
             updateProgressBarFor(currentModule);
             return true;
         }
+        playIncorrectAudio();
         return false;
 
     case HEXTOBIN:
@@ -65,15 +83,45 @@ bool Model::checkAnswer(QString userInput, Module currentModule) {
             if (hbProblemsSolved < 3) {
                 hbProblemsSolved++;
             }
+            playCorrectAudio();
             updateProgressBarFor(currentModule);
             return true;
         }
+        playIncorrectAudio();
         return false;
 
     case NONE:
         return false;
     }
     return false;
+}
+
+void Model::playIncorrectAudio()
+{
+    if (switchAudio) {
+        switchAudio = false;
+        incorrectAnswerPlayer->setSource(QUrl("qrc:/incorrectAudio/oh-brother-this-guy-stinks.mp3"));
+        incorrectAnswerPlayer->play();
+    }
+    else {
+        switchAudio = true;
+        incorrectAnswerPlayer->setSource(QUrl("qrc:/incorrectAudio/y2mate_zqHtjzb.mp3"));
+        incorrectAnswerPlayer->play();
+    }
+}
+
+void Model::playCorrectAudio()
+{
+    if (!switchAudio) {
+        switchAudio = true;
+        correctAnswerPlayer->setSource(QUrl("qrc:/correctAudio/good-job.mp3"));
+        correctAnswerPlayer->play();
+    }
+    else {
+        switchAudio = false;
+        correctAnswerPlayer->setSource(QUrl("qrc:/correctAudio/i-like-what-you-got-good-job-r-m.mp3"));
+        correctAnswerPlayer->play();
+    }
 }
 
 bool Model::checkDecimalAnswer(QString userInput, int correctAnswer)

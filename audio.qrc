@@ -1,0 +1,10 @@
+<RCC>
+    <qresource prefix="/incorrectAudio">
+        <file>oh-brother-this-guy-stinks.mp3</file>
+        <file>y2mate_zqHtjzb.mp3</file>
+    </qresource>
+    <qresource prefix="/correctAudio">
+        <file>i-like-what-you-got-good-job-r-m.mp3</file>
+        <file>good-job.mp3</file>
+    </qresource>
+</RCC>
