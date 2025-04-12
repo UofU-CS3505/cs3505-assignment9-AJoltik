@@ -39,6 +39,13 @@ private:
 
     bool switchAudio;
 
+public slots:
+
+    /**
+     * @brief plays the audio when the player clicks the certificate button.
+     */
+    void playCompletedAudio();
+
 public:
 
     /**

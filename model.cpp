@@ -331,4 +331,10 @@ bool Model::checkAllModulesComplete()
     return false;
 }
 
+void Model::playCompletedAudio()
+{
+    correctAnswerPlayer->setSource(QUrl("qrc:/correctAudio/congratulations-soldier-it-is-my-honor-to-bestow-upon-you-the-medal-of-heroes.mp3"));
+    correctAnswerPlayer->play();
+}
+
 

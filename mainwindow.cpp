@@ -64,6 +64,7 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     connect(ui->hexToBinToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageHBProblems);
 
     connect(ui->cpButton, &QPushButton::clicked, this, &MainWindow::switchPageCP);
+    connect(ui->cpButton, &QPushButton::clicked, model, &Model::playCompletedAudio);
 
     connect(model, &Model::allComplete, this, &MainWindow::enableCP);
     connect(ui->saveButton, &QPushButton::clicked, this, &MainWindow::saveCertificateImage);
