@@ -35,8 +35,8 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
 
     // Decimal to Hexadecimal
     connect(ui->dhButton, &QPushButton::clicked, this, &MainWindow::switchPageDHExplanation);
-    // connect(ui->decToHexToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageDHExplanation);
-    // connect(ui->decToHexToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageBHProblems);
+    connect(ui->decToHexToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageDHExplanation);
+    connect(ui->decToHexToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageDHProblems);
 
     // Hexadecimal to Decimal
     connect(ui->hdButton, &QPushButton::clicked, this, &MainWindow::switchPageHDExplanation);
@@ -71,11 +71,6 @@ void MainWindow::checkAnswerButtonClicked(){
     } else {
         ui->feedbackLabel->setText("Not Quite!");
     }
-}
-
-void MainWindow::toExplainButtonClicked() {
-    ui->pages->setCurrentWidget(ui->decToBinExplanationPage);
-
 }
 
 void MainWindow::updateProgressBar(int value, int max) {
@@ -184,7 +179,6 @@ void MainWindow::setupProgressBarWorld() {
 }
 
 void MainWindow::switchPageMainMenu() {
-    ui->pages->setCurrentWidget(ui->mainMenuPage);
     currentModule = NONE;
     ui->toMenuButton->setVisible(false);
     ui->toMenuButton->setEnabled(false);
@@ -194,84 +188,108 @@ void MainWindow::switchPageMainMenu() {
     ui->finalAnswerLine->setText("");
     ui->dbButton->setEnabled(false);
     emit updateProgressBarFor(currentModule);
+
+    ui->pages->setCurrentWidget(ui->mainMenuPage);
 }
 
 // Decimal to Binary
 void MainWindow::switchPageDBExplanation() {
-    ui->pages->setCurrentWidget(ui->decToBinExplanationPage);
     currentModule = DECTOBIN;
     emit updateProgressBarFor(currentModule);
+
+    ui->pages->setCurrentWidget(ui->decToBinExplanationPage);
 }
 
 void MainWindow::switchPageDBProblems() {
-    ui->pages->setCurrentWidget(ui->decToBinProblems);
     QString prompt = model->generatePracticePrompt(currentModule);
     ui->practiceProblemLabel->setText(prompt);
+    ui->checkAnswersButton->setParent(ui->decToBinProblems);
+    ui->finalAnswerLine->setParent(ui->decToBinProblems);
+
+    ui->pages->setCurrentWidget(ui->decToBinProblems);
 }
 
 // Binary to Decimal
 void MainWindow::switchPageBDExplanation() {
-    ui->pages->setCurrentWidget(ui->binToDecExplanationPage);
     currentModule = BINTODEC;
     emit updateProgressBarFor(currentModule);
+
+    ui->pages->setCurrentWidget(ui->binToDecExplanationPage);
 }
 
 void MainWindow::switchPageBDProblems() {
-    ui->pages->setCurrentWidget(ui->binToDecProblems);
     QString prompt = model->generatePracticePrompt(currentModule);
     ui->practiceProblemLabel->setText(prompt);
-    }
+    ui->checkAnswersButton->setParent(ui->binToDecProblems);
+    ui->finalAnswerLine->setParent(ui->binToDecProblems);
 
-
+    ui->pages->setCurrentWidget(ui->binToDecProblems);
+}
 
 // Decimal to Hexadecimal
 void MainWindow::switchPageDHExplanation() {
-    ui->pages->setCurrentWidget(ui->decToHexExplanationPage);
     currentModule = DECTOHEX;
     emit updateProgressBarFor(currentModule);
+
+    ui->pages->setCurrentWidget(ui->decToHexExplanationPage);
 }
 
 void MainWindow::switchPageDHProblems() {
-    ui->pages->setCurrentWidget(ui->decToHexProblems);
     QString prompt = model->generatePracticePrompt(currentModule);
-    ui->practiceProblemLabel->setText(prompt);
+    ui->decToHexProblemLabel->setText(prompt);
+    ui->checkAnswersButton->setParent(ui->decToHexProblems);
+    ui->finalAnswerLine->setParent(ui->decToHexProblems);
+
+    ui->pages->setCurrentWidget(ui->decToHexProblems);
 }
 
 // Hexadecimal to Decimal
 void MainWindow::switchPageHDExplanation() {
-    ui->pages->setCurrentWidget(ui->hexToDecExplanationPage);
     currentModule = HEXTODEC;
     emit updateProgressBarFor(currentModule);
+
+    ui->pages->setCurrentWidget(ui->hexToDecExplanationPage);
 }
 
 void MainWindow::switchPageHDProblems() {
-    ui->pages->setCurrentWidget(ui->hexToDecProblems);
     QString prompt = model->generatePracticePrompt(currentModule);
     ui->practiceProblemLabel->setText(prompt);
+    ui->checkAnswersButton->setParent(ui->hexToDecProblems);
+    ui->finalAnswerLine->setParent(ui->hexToDecProblems);
+
+    ui->pages->setCurrentWidget(ui->hexToDecProblems);
 }
 
 // Binary to Hexadecimal
 void MainWindow::switchPageBHExplanation() {
-    ui->pages->setCurrentWidget(ui->binToHexExplanationPage);
     currentModule = BINTOHEX;
-    emit updateProgressBarFor(currentModule);
+    emit updateProgressBarFor(currentModule);\
+
+    ui->pages->setCurrentWidget(ui->binToHexExplanationPage);
 }
 
 void MainWindow::switchPageBHProblems() {
-    ui->pages->setCurrentWidget(ui->binToHexProblems);
     QString prompt = model->generatePracticePrompt(currentModule);
     ui->practiceProblemLabel->setText(prompt);
+    ui->checkAnswersButton->setParent(ui->binToHexProblems);
+    ui->finalAnswerLine->setParent(ui->binToHexProblems);
+
+    ui->pages->setCurrentWidget(ui->binToHexProblems);
 }
 
 // Hexadecimal to Binary
 void MainWindow::switchPageHBExplanation() {
-    ui->pages->setCurrentWidget(ui->hexToBinExplanationPage);
     currentModule = HEXTOBIN;
     emit updateProgressBarFor(currentModule);
+
+    ui->pages->setCurrentWidget(ui->hexToBinExplanationPage);
 }
 
 void MainWindow::switchPageHBProblems() {
-    ui->pages->setCurrentWidget(ui->hexToBinProblems);
     QString prompt = model->generatePracticePrompt(currentModule);
     ui->practiceProblemLabel->setText(prompt);
+    ui->checkAnswersButton->setParent(ui->hexToBinProblems);
+    ui->finalAnswerLine->setParent(ui->hexToBinProblems);
+
+    ui->pages->setCurrentWidget(ui->hexToBinProblems);
 }

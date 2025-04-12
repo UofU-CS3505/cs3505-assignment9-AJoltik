@@ -3,7 +3,6 @@
 #include <model.h>
 #include <bitset>
 
-
 Model::Model()
 {
 

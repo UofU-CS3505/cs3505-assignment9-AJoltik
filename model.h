@@ -112,6 +112,7 @@ public:
     QString generatePracticePrompt(Module currentModule);
 
     /**
+<<<<<<< HEAD
      * @brief Tells the view to update the progress bar depending on which module is currently displayed.
      * @param The module currently displayed.
      */

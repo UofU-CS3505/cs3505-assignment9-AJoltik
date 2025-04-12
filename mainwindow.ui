@@ -30,7 +30,7 @@
      <string notr="true"/>
     </property>
     <property name="currentIndex">
-     <number>10</number>
+     <number>13</number>
     </property>
     <widget class="QWidget" name="mainMenuPage">
      <widget class="QPushButton" name="dbButton">
@@ -473,7 +473,115 @@ QTableWidget::item:!selected:hover {
      </widget>
     </widget>
     <widget class="QWidget" name="binToDecExplanationPage"/>
-    <widget class="QWidget" name="decToHexExplanationPage"/>
+    <widget class="QWidget" name="decToHexExplanationPage">
+     <widget class="QLabel" name="decToHexTitleLabel">
+      <property name="geometry">
+       <rect>
+        <x>290</x>
+        <y>20</y>
+        <width>281</width>
+        <height>121</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true"/>
+      </property>
+      <property name="text">
+       <string>Decimal To Hexadecimal Explanation</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="decToHexExplanationLabel">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>90</y>
+        <width>691</width>
+        <height>271</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: rgb(0, 0, 0);</string>
+      </property>
+      <property name="text">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;To convert a decimal number to hexadecimal&lt;/span&gt;, we use a method called &lt;span style=&quot; font-weight:700;&quot;&gt;successive division, &lt;/span&gt;similar to binary conversion.&lt;br/&gt;&lt;br/&gt;We repeatedly divide the number by &lt;span style=&quot; font-weight:700;&quot;&gt;16&lt;/span&gt; and record the &lt;span style=&quot; font-weight:700;&quot;&gt;quotient &lt;/span&gt;and&lt;span style=&quot; font-weight:700;&quot;&gt; remainders&lt;/span&gt; at each step. &lt;/p&gt;&lt;p&gt;If the &lt;span style=&quot; font-weight:700;&quot;&gt;remainder&lt;/span&gt; is any number from &lt;span style=&quot; font-weight:700;&quot;&gt;0-9&lt;/span&gt;, the representation is just the remainder number. &lt;/p&gt;&lt;p&gt;If the &lt;span style=&quot; font-weight:700;&quot;&gt;remainder&lt;/span&gt; is between &lt;span style=&quot; font-weight:700;&quot;&gt;10-15, &lt;/span&gt;the representation is &lt;span style=&quot; font-weight:700;&quot;&gt;A-F&lt;/span&gt;, where &lt;span style=&quot; font-weight:700;&quot;&gt;10: A, 11: B, 12: C, 13: D, 14: E, &amp;amp; 15: F &lt;/span&gt;&lt;br/&gt;&lt;br/&gt;The first division starts with the original decimal number. Each &lt;span style=&quot; font-weight:700;&quot;&gt;successive division&lt;/span&gt; uses the &lt;span style=&quot; font-weight:700;&quot;&gt;quotient&lt;/span&gt; from the previous step.&lt;br/&gt;&lt;br/&gt;This continues until the quotient becomes &lt;span style=&quot; font-weight:700;&quot;&gt;0&lt;/span&gt;.&lt;br/&gt;&lt;br/&gt;Finally, we read the remainders from &lt;span style=&quot; font-weight:700;&quot;&gt;bottom to top&lt;/span&gt; to get the hexadecimal equivalent of the original decimal number.&lt;/p&gt;&lt;p&gt;We also add &lt;span style=&quot; font-weight:700;&quot;&gt;0x&lt;/span&gt; to the start of the number for the correct hexadecimal representation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="decToHexExplanationChart">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>410</y>
+        <width>291</width>
+        <height>211</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: black; 
+</string>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::Shape::NoFrame</enum>
+      </property>
+      <property name="lineWidth">
+       <number>1</number>
+      </property>
+      <property name="text">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;table border=&quot;1&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;0&quot; cellpadding=&quot;8&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Division Step&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Quotient&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Remainder&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;1002 &lt;span style=&quot; color:#808080;&quot;&gt;÷ 16&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;62&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;10 : A&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;62 &lt;span style=&quot; color:#808080;&quot;&gt;÷ 16&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;3&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;&lt;span style=&quot; color:#008000;&quot;&gt;14 : E&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;3 &lt;span style=&quot; color:#808080;&quot;&gt;÷ 16&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;3&lt;/p&gt;&lt;/td&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="decToHexExplanationAnswer">
+      <property name="geometry">
+       <rect>
+        <x>350</x>
+        <y>460</y>
+        <width>131</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;meta charset=&quot;utf-8&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+hr { height: 1px; border-width: 0; }
+li.unchecked::marker { content: &quot;\2610&quot;; }
+li.checked::marker { content: &quot;\2612&quot;; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:14pt; color:#ffaaff;&quot;&gt;1002&lt;/span&gt;&lt;span style=&quot; font-size:14pt;&quot;&gt; = &lt;/span&gt;&lt;span style=&quot; font-size:14pt; color:#ff5500;&quot;&gt;0x&lt;/span&gt;&lt;span style=&quot; font-size:14pt; color:#ff0000;&quot;&gt;3EA&lt;/span&gt;&lt;span style=&quot; font-size:14pt;&quot;&gt; &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="decToHexToPracticeButton">
+      <property name="geometry">
+       <rect>
+        <x>570</x>
+        <y>440</y>
+        <width>201</width>
+        <height>181</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">
+    QPushButton {
+        background-color: #4CAF50;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 10px 20px;
+        border: none;
+    }
+    QPushButton:hover {
+        background-color: #45A049;
+    }
+    QPushButton:pressed {
+        background-color: #3e8e41;
+    }
+</string>
+      </property>
+      <property name="text">
+       <string>Got it! Lets Practice! </string>
+      </property>
+     </widget>
+    </widget>
     <widget class="QWidget" name="hexToDecExplanationPage"/>
     <widget class="QWidget" name="binToHexExplanationPage"/>
     <widget class="QWidget" name="hexToBinExplanationPage"/>
@@ -625,10 +733,269 @@ li.checked::marker { content: &quot;\2612&quot;; }
      </widget>
     </widget>
     <widget class="QWidget" name="binToDecProblems"/>
-    <widget class="QWidget" name="decToHexProblems"/>
     <widget class="QWidget" name="hexToDecProblems"/>
     <widget class="QWidget" name="binToHexProblems"/>
     <widget class="QWidget" name="hexToBinProblems"/>
+    <widget class="QWidget" name="binToDecPage"/>
+    <widget class="QWidget" name="decToHexProblems">
+     <widget class="QLabel" name="decToHexProblemLabel">
+      <property name="geometry">
+       <rect>
+        <x>100</x>
+        <y>50</y>
+        <width>611</width>
+        <height>101</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel {
+    background-color: black;
+    color: white;
+    font-size: 20px;
+    font-family: Courier, monospace;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: none;
+    text-align: center;
+    width: auto;
+}</string>
+      </property>
+      <property name="text">
+       <string>Practice Problem 1: What is 19 in hexadecimal?</string>
+      </property>
+     </widget>
+     <widget class="QTableWidget" name="decToHexAnswerTable">
+      <property name="geometry">
+       <rect>
+        <x>200</x>
+        <y>250</y>
+        <width>401</width>
+        <height>191</height>
+       </rect>
+      </property>
+      <property name="layoutDirection">
+       <enum>Qt::LayoutDirection::LeftToRight</enum>
+      </property>
+      <property name="autoFillBackground">
+       <bool>false</bool>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QTableWidget {
+    background-color: transparent;
+    color: black;
+    font-size: 18px;
+    font-family: Courier, monospace;
+    font-weight: bold;
+    gridline-color: black;
+    selection-background-color: #cccccc;
+    selection-color: black;
+    border: none;
+}
+QHeaderView::section {
+    background-color: black;
+    color: white;
+    font-size: 15px;
+    font-family: Courier, monospace;
+    font-weight: bold;
+    padding: 5px;
+    border: 1px solid black;
+}
+
+QTableWidget::item {
+    border: 1px solid black;
+    padding: 5px;
+}
+
+QTableWidget::item:!selected:hover {
+    background-color: #f2f2f2;
+}
+</string>
+      </property>
+      <property name="verticalScrollBarPolicy">
+       <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum>
+      </property>
+      <property name="horizontalScrollBarPolicy">
+       <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum>
+      </property>
+      <property name="showGrid">
+       <bool>true</bool>
+      </property>
+      <property name="gridStyle">
+       <enum>Qt::PenStyle::SolidLine</enum>
+      </property>
+      <attribute name="horizontalHeaderVisible">
+       <bool>true</bool>
+      </attribute>
+      <attribute name="horizontalHeaderCascadingSectionResizes">
+       <bool>false</bool>
+      </attribute>
+      <attribute name="horizontalHeaderShowSortIndicator" stdset="0">
+       <bool>false</bool>
+      </attribute>
+      <attribute name="verticalHeaderVisible">
+       <bool>false</bool>
+      </attribute>
+      <row>
+       <property name="text">
+        <string>New Row</string>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string>New Row</string>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string>New Row</string>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string>New Row</string>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string>New Row</string>
+       </property>
+      </row>
+      <column>
+       <property name="text">
+        <string>Number</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string/>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Quotient</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Remainder</string>
+       </property>
+       <property name="font">
+        <font>
+         <pointsize>9</pointsize>
+        </font>
+       </property>
+      </column>
+      <item row="0" column="1">
+       <property name="text">
+        <string>÷ 16 = </string>
+       </property>
+      </item>
+      <item row="0" column="3">
+       <property name="text">
+        <string/>
+       </property>
+       <property name="font">
+        <font>
+         <pointsize>5</pointsize>
+        </font>
+       </property>
+      </item>
+      <item row="1" column="1">
+       <property name="text">
+        <string>÷ 16 = </string>
+       </property>
+      </item>
+      <item row="2" column="1">
+       <property name="text">
+        <string>÷ 16 = </string>
+       </property>
+      </item>
+      <item row="3" column="1">
+       <property name="text">
+        <string>÷ 16 = </string>
+       </property>
+      </item>
+      <item row="4" column="1">
+       <property name="text">
+        <string>÷ 16 = </string>
+       </property>
+      </item>
+     </widget>
+     <widget class="QLabel" name="decToHexFinalAnswerLabel">
+      <property name="geometry">
+       <rect>
+        <x>175</x>
+        <y>440</y>
+        <width>151</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Final Hexadecimal Number:</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="decToHexToExplainButton">
+      <property name="geometry">
+       <rect>
+        <x>30</x>
+        <y>510</y>
+        <width>201</width>
+        <height>131</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">
+    QPushButton {
+        background-color: #4CAF50;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 10px 20px;
+        border: none;
+    }
+    QPushButton:hover {
+        background-color: #45A049;
+    }
+    QPushButton:pressed {
+        background-color: #3e8e41;
+    }
+</string>
+      </property>
+      <property name="text">
+       <string>Back to Explanation!</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="decToHexFeedbackLabel">
+      <property name="geometry">
+       <rect>
+        <x>320</x>
+        <y>190</y>
+        <width>161</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QLabel" name="decToHexHintLabel">
+      <property name="geometry">
+       <rect>
+        <x>530</x>
+        <y>450</y>
+        <width>261</width>
+        <height>21</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>* Make sure to add 0x before your answer!</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="hexToDecPage"/>
+    <widget class="QWidget" name="binToHexPage"/>
+    <widget class="QWidget" name="hexToBinPage"/>
    </widget>
    <widget class="QProgressBar" name="progressBar">
     <property name="geometry">

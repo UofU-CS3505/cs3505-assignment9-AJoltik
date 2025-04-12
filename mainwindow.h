@@ -45,8 +45,10 @@ public slots:
      */
     void updateProgressBar(int value, int max);
 
+    /**
+     * @brief Checks if the answer provided was correct for the current module.
+     */
     void checkAnswerButtonClicked();
-    void toExplainButtonClicked();
     /**
      * @brief Switches the shown page to the main menu.
      */
