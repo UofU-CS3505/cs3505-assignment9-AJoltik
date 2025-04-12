@@ -1,5 +1,9 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include <QDate>
+#include <QPalette>
+#include <QPixmap>
+#include <QFileDialog>
 
 MainWindow::MainWindow(Model *model, QWidget *parent)
     : QMainWindow(parent), ui(new Ui::MainWindow), model(model),
@@ -7,6 +11,12 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     ui->setupUi(this);
     ui->toMainMenuButton->setVisible(false);
     ui->pages->setCurrentWidget(ui->mainMenuPage);
+
+    originalX = ui->toMainMenuButton->x();
+    originalY = ui->toMainMenuButton->y();
+
+    ui->cpButton->setVisible(false);
+    ui->cpButton->setDisabled(true);
 
     // Set progress bar to a certain style with no animation.
     ui->progressBar->setStyleSheet("QProgressBar{border: 2px solid grey; border-radius: 0px; text-align: center; } QProgressBar::chunk {background-color: #3add36; width: 1px;}");
@@ -53,7 +63,10 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     connect(ui->hexToBinToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageHBExplanation);
     connect(ui->hexToBinToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageHBProblems);
 
+    connect(ui->cpButton, &QPushButton::clicked, this, &MainWindow::switchPageCP);
 
+    connect(model, &Model::allComplete, this, &MainWindow::enableCP);
+    connect(ui->saveButton, &QPushButton::clicked, this, &MainWindow::saveCertificateImage);
 }
 
 MainWindow::~MainWindow() { delete ui; }
@@ -182,6 +195,8 @@ void MainWindow::switchPageMainMenu() {
     currentModule = NONE;
     ui->toMainMenuButton->setVisible(false);
     ui->toMainMenuButton->setEnabled(false);
+    ui->toMainMenuButton->move(originalX, originalY);
+    ui->progressBar->setVisible(true);
     ui->checkAnswersButton->setEnabled(true);
     ui->decToBinToExplainButton->setEnabled(true);
     ui->feedbackLabel->setText("");
@@ -298,4 +313,58 @@ void MainWindow::switchPageHBProblems() {
     ui->toMainMenuButton->setParent(ui->hexToBinProblems);
 
     ui->pages->setCurrentWidget(ui->hexToBinProblems);
+}
+
+void MainWindow::switchPageCP() {
+    ui->toMainMenuButton->setParent(ui->certificatePage);
+    ui->toMainMenuButton->move(ui->toMainMenuButton->x(), ui->toMainMenuButton->y() + 120);
+    ui->pages->setCurrentWidget(ui->certificatePage);
+    ui->progressBar->setVisible(false);
+    ui->toMainMenuButton->setVisible(true);
+    ui->toMainMenuButton->setEnabled(true);
+}
+
+void MainWindow::styleCertificatePage(){
+    QPalette pal = QPalette();
+
+    pal.setColor(QPalette::Window, "#F0E68C");
+
+    ui->certificatePage->setAutoFillBackground(true);
+    ui->certificatePage->setPalette(pal);
+
+    ui->certificatePage->setStyleSheet("QWidget { color: black; }");
+    ui->certificateLabel->setStyleSheet("QLabel { color : #005B96; }");
+    ui->presentLabel->setStyleSheet("QLabel {color : orange;} ");
+    ui->nameLineEdit->setStyleSheet("QLineEdit {background-color : #F0E68C;}");
+    ui->onLabel->setStyleSheet("QLabel {color : #097054;} ");
+    ui->dateLabel->setText(QDate::currentDate().toString("MM-dd-yyyy"));
+    ui->thanksLabel->setStyleSheet("QLabel {color : #005B96;} ");
+    ui->reasonLabel->setStyleSheet("QLabel {color : #00A3E0;} ");
+    ui->creatorsLabel->setStyleSheet("QLabel {color : #F6A600;} ");
+    ui->saveButton->setStyleSheet("QPushButton {background-color : lightblue;}");
+}
+
+void MainWindow::enableCP(){
+    ui->cpButton->setVisible(true);
+    ui->cpButton->setEnabled(true);
+    styleCertificatePage();
+    ui->cpButton->setStyleSheet("QPushButton {background-color : red;}");
+}
+
+void MainWindow::saveCertificateImage()
+{
+    QString fileName = QFileDialog::getSaveFileName(nullptr,
+        "Save Certificate as Image", "",
+        "PNG Image (*.png);;JPEG Image (*.jpg)");
+
+    if (!fileName.isEmpty())
+    {
+        ui->saveButton->setVisible(false);
+        ui->toMainMenuButton->setVisible(false);
+        QPixmap pixmap(ui->certificatePage->size());
+        ui->certificatePage->render(&pixmap);
+        pixmap.save(fileName);
+    }
+    ui->saveButton->setVisible(true);
+    ui->toMainMenuButton->setVisible(true);
 }

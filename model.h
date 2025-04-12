@@ -139,6 +139,11 @@ public:
      */
     void playCorrectAudio();
 
+    /**
+     * @brief checks to see if all modules are complete
+     */
+    bool checkAllModulesComplete();
+
 private:
     /**
      * @brief checks user input if it is correct for a decimal number.
@@ -168,6 +173,11 @@ signals:
      * @param Maximum value the progress bar should represent.
      */
     void updateProgressBar(int value, int max);
+
+    /**
+     * @brief signal for when all modules are complete.
+     */
+    void allComplete();
 };
 
 #endif // MODEL_H
