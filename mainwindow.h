@@ -118,6 +118,12 @@ private slots:
      */
     void updateProgressBarWorld();
 
+signals:
+    /**
+     * @brief Tells the view to update the progress bar depending on which module is currently displayed.
+     * @param The module currently displayed.
+     */
+    void updateProgressBarFor(Module currentModule);
 };
 
 #endif // MAINWINDOW_H

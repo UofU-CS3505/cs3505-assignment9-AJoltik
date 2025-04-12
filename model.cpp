@@ -7,10 +7,77 @@
 Model::Model()
 {
 
-    binaryAnswer = 10011;
 }
 
-bool Model::checkDecimalAnswer(QString userInput)
+bool Model::checkAnswer(QString userInput, Module currentModule) {
+    switch (currentModule) {
+    case BINTODEC:
+        if (checkDecimalAnswer(userInput, binaryToDecimal(bdProblem))) {
+            if (bdProblemsSolved < 3) {
+                bdProblemsSolved++;
+            }
+            updateProgressBarFor(currentModule);
+            return true;
+        }
+        return false;
+
+    case DECTOBIN:
+        if (checkBinaryAnswer(userInput, decimalToBinary(dbProblem))) {
+            if (dbProblemsSolved < 3) {
+                dbProblemsSolved++;
+            }
+            updateProgressBarFor(currentModule);
+            return true;
+        }
+        return false;
+
+    case DECTOHEX:
+        if (checkHexAnswer(userInput, decimalToHex(dhProblem))) {
+            if (dhProblemsSolved < 3) {
+                dhProblemsSolved++;
+            }
+            updateProgressBarFor(currentModule);
+            return true;
+        }
+        return false;
+
+    case HEXTODEC:
+        if (checkDecimalAnswer(userInput, hexToDecimal(hdProblem))) {
+            if (hdProblemsSolved < 3) {
+                hdProblemsSolved++;
+            }
+            updateProgressBarFor(currentModule);
+            return true;
+        }
+        return false;
+
+    case BINTOHEX:
+        if (checkHexAnswer(userInput, binaryToHex(bhProblem))) {
+            if (bhProblemsSolved < 3) {
+                bhProblemsSolved++;
+            }
+            updateProgressBarFor(currentModule);
+            return true;
+        }
+        return false;
+
+    case HEXTOBIN:
+        if (checkBinaryAnswer(userInput, hexToBinary(hbProblem))) {
+            if (hbProblemsSolved < 3) {
+                hbProblemsSolved++;
+            }
+            updateProgressBarFor(currentModule);
+            return true;
+        }
+        return false;
+
+    case NONE:
+        return false;
+    }
+    return false;
+}
+
+bool Model::checkDecimalAnswer(QString userInput, int correctAnswer)
 {
     bool isInt;
     int userNumber = userInput.toInt(&isInt);
@@ -18,14 +85,14 @@ bool Model::checkDecimalAnswer(QString userInput)
     {
         return false;
     }
-    else if (userNumber != decimalAnswer)
+    else if (userNumber != correctAnswer)
     {
         return false;
     }
     return true;
 }
 
-bool Model::checkBinaryAnswer(QString userInput)
+bool Model::checkBinaryAnswer(QString userInput, int correctAnswer)
 {
     bool isInt;
     int userNumber = userInput.toInt(&isInt);
@@ -33,16 +100,16 @@ bool Model::checkBinaryAnswer(QString userInput)
     {
         return false;
     }
-    else if (userNumber != binaryAnswer)
+    else if (userNumber != correctAnswer)
     {
         return false;
     }
     return true;
 }
 
-bool Model::checkHexAnswer(QString userInput)
+bool Model::checkHexAnswer(QString userInput, QString correctAnswer)
 {
-    if (userInput != hexAnswer)
+    if (userInput != correctAnswer)
     {
         return false;
     }
@@ -124,58 +191,74 @@ int Model::hexToBinary(QString hex) {
 int Model::generateDecimalNumber()
 {
     int decimalNumber = rand() % 256;
-    decimalAnswer = decimalNumber;
-    binaryAnswer = decimalToBinary(decimalNumber);
-    hexAnswer = decimalToHex(decimalNumber);
     return decimalNumber;
 }
 
 int Model::generateBinaryNumber()
 {
     int binaryNumber = decimalToBinary(generateDecimalNumber());
-    binaryAnswer = binaryNumber;
-    decimalAnswer = binaryToDecimal(binaryNumber);
-    hexAnswer = binaryToHex(binaryNumber);
     return binaryNumber;
 }
 
 QString Model::generateHexNumber()
 {
     QString hexStringNumber = decimalToHex(generateDecimalNumber());
-    hexAnswer = hexStringNumber;
-    binaryAnswer = hexToBinary(hexStringNumber);
-    decimalAnswer = hexToDecimal(hexStringNumber);
     return hexStringNumber;
 }
 
 QString Model::generatePracticePrompt(Module currentModule) {
     if (currentModule == Module::DECTOBIN) {
-        int decimal = generateDecimalNumber();
-        return QString("What is %1 in binary?").arg(decimal);
+        dbProblem = generateDecimalNumber();
+        return QString("What is %1 in binary?").arg(dbProblem);
     }
     else if (currentModule == Module::BINTODEC) {
-        int binary = generateBinaryNumber();
-        return QString("What is %1 in decimal?").arg(binary);
+        bdProblem = generateBinaryNumber();
+        return QString("What is %1 in decimal?").arg(bdProblem);
     }
     else if (currentModule == Module::DECTOHEX) {
-        int decimal = generateDecimalNumber();
-        return QString("What is %1 in hexadecimal?").arg(decimal);
+        dhProblem = generateDecimalNumber();
+        return QString("What is %1 in hexadecimal?").arg(dhProblem);
     }
     else if (currentModule == Module::HEXTODEC) {
-        QString hex = generateHexNumber();
-        return QString("What is %1 in decimal?").arg(hex);
+        hdProblem = generateHexNumber();
+        return QString("What is %1 in decimal?").arg(hdProblem);
     }
     else if (currentModule == Module::BINTOHEX) {
-        int binary = generateBinaryNumber();
-        return QString("What is %1 in hexadecimal?").arg(binary);
+        bhProblem = generateBinaryNumber();
+        return QString("What is %1 in hexadecimal?").arg(bhProblem);
     }
     else if (currentModule == Module::HEXTOBIN) {
-        QString hex = generateHexNumber();
-        return QString("What is %1 in binary?").arg(hex);
+        hbProblem = generateHexNumber();
+        return QString("What is %1 in binary?").arg(hbProblem);
     }
 
     return "Invalid module input.";
 }
 
+void Model::updateProgressBarFor(Module currentModule) {
+    switch (currentModule) {
+    case DECTOBIN:
+        emit updateProgressBar(dbProblemsSolved, 3);
+        break;
+    case BINTODEC:
+        emit updateProgressBar(bdProblemsSolved, 3);
+        break;
+    case DECTOHEX:
+        emit updateProgressBar(dhProblemsSolved, 3);
+        break;
+    case HEXTODEC:
+        emit updateProgressBar(hdProblemsSolved, 3);
+        break;
+    case BINTOHEX:
+        emit updateProgressBar(bhProblemsSolved, 3);
+        break;
+    case HEXTOBIN:
+        emit updateProgressBar(hbProblemsSolved, 3);
+        break;
+    case NONE:
+        emit updateProgressBar(dbProblemsSolved + bdProblemsSolved + dhProblemsSolved + hdProblemsSolved + bhProblemsSolved + hbProblemsSolved, 18);
+        break;
+    }
+}
 
 

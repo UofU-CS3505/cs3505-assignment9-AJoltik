@@ -19,18 +19,14 @@ private:
     int dhProblem;
     int dhProblemsSolved = 0;
 
-    int hdProblem;
+    QString hdProblem;
     int hdProblemsSolved = 0;
 
     int bhProblem;
     int bhProblemsSolved = 0;
 
-    int hbProblem;
+    QString hbProblem;
     int hbProblemsSolved = 0;
-
-    int decimalAnswer;
-    int binaryAnswer;
-    QString hexAnswer;
 
 public:
 
@@ -40,25 +36,13 @@ public:
     Model();
 
     /**
-     * @brief checks user input if it is correct for a decimal number.
-     * @param userInput - the input from the user.
-     * @return true if correct, false otherwise.
+     * @brief Checks the given answer with the generated solution for the current module.
+     * @param Users answer as a QString.
+     * @param The module the user is currently practicing.
+     * @return
      */
-    bool checkDecimalAnswer(QString userInput);
+    bool checkAnswer(QString userInput, Module currentModule);
 
-    /**
-     * @brief checks user input if it is correct for a binary number.
-     * @param userInput - the input from the user.
-     * @return true if correct, false otherwise.
-     */
-    bool checkBinaryAnswer(QString userInput);
-
-    /**
-     * @brief checks user input if it is correct for a hex number.
-     * @param userInput - the input from the user.
-     * @return true if correct, false otherwise.
-     */
-    bool checkHexAnswer(QString userInput);
     /**
      * @brief Converts the given number to its binary form.
      * @param Number to convert from decimal form.
@@ -126,6 +110,42 @@ public:
      * @return String containing the practice problem prompt to display.
      */
     QString generatePracticePrompt(Module currentModule);
+
+    /**
+     * @brief Tells the view to update the progress bar depending on which module is currently displayed.
+     * @param The module currently displayed.
+     */
+    void updateProgressBarFor(Module currentModule);
+
+private:
+    /**
+     * @brief checks user input if it is correct for a decimal number.
+     * @param userInput - the input from the user.
+     * @return true if correct, false otherwise.
+     */
+    bool checkDecimalAnswer(QString userInput, int correctAnswer);
+
+    /**
+     * @brief checks user input if it is correct for a binary number.
+     * @param userInput - the input from the user.
+     * @return true if correct, false otherwise.
+     */
+    bool checkBinaryAnswer(QString userInput, int correctAnswer);
+
+    /**
+     * @brief checks user input if it is correct for a hex number.
+     * @param userInput - the input from the user.
+     * @return true if correct, false otherwise.
+     */
+    bool checkHexAnswer(QString userInput, QString correctAnswer);
+
+signals:
+    /**
+     * @brief Sets the new position the progress bar should stop at and starts the simulation letting the progress bar fall to its new position.
+     * @param Value out of the max the progress bar should be set to.
+     * @param Maximum value the progress bar should represent.
+     */
+    void updateProgressBar(int value, int max);
 };
 
 #endif // MODEL_H
