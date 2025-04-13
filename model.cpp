@@ -24,6 +24,7 @@ bool Model::checkAnswer(QString userInput, Module currentModule) {
                 bdProblemsSolved++;
             }
             playCorrectAudio();
+            checkAllModulesComplete();
             updateProgressBarFor(currentModule);
             return true;
         }
@@ -36,6 +37,7 @@ bool Model::checkAnswer(QString userInput, Module currentModule) {
                 dbProblemsSolved++;
             }
             playCorrectAudio();
+            checkAllModulesComplete();
             updateProgressBarFor(currentModule);
             return true;
         }
@@ -48,6 +50,7 @@ bool Model::checkAnswer(QString userInput, Module currentModule) {
                 dhProblemsSolved++;
             }
             playCorrectAudio();
+            checkAllModulesComplete();
             updateProgressBarFor(currentModule);
             return true;
         }
@@ -60,6 +63,7 @@ bool Model::checkAnswer(QString userInput, Module currentModule) {
                 hdProblemsSolved++;
             }
             playCorrectAudio();
+            checkAllModulesComplete();
             updateProgressBarFor(currentModule);
             return true;
         }
@@ -72,6 +76,7 @@ bool Model::checkAnswer(QString userInput, Module currentModule) {
                 bhProblemsSolved++;
             }
             playCorrectAudio();
+            checkAllModulesComplete();
             updateProgressBarFor(currentModule);
             return true;
         }
@@ -84,6 +89,7 @@ bool Model::checkAnswer(QString userInput, Module currentModule) {
                 hbProblemsSolved++;
             }
             playCorrectAudio();
+            checkAllModulesComplete();
             updateProgressBarFor(currentModule);
             return true;
         }
@@ -306,6 +312,29 @@ void Model::updateProgressBarFor(Module currentModule) {
         emit updateProgressBar(dbProblemsSolved + bdProblemsSolved + dhProblemsSolved + hdProblemsSolved + bhProblemsSolved + hbProblemsSolved, 18);
         break;
     }
+}
+
+bool Model::checkAllModulesComplete()
+{
+    bool decToBinComplete = (dbProblemsSolved == 3);
+    bool binToDecComplete = (bdProblemsSolved == 3);
+    bool decToHexComplete = (dhProblemsSolved == 3);
+    bool hexToDecComplete = (hdProblemsSolved == 3);
+    bool binToHexComplete = (bhProblemsSolved == 3);
+    bool hexToBinComplete = (hbProblemsSolved == 3);
+    bool allModulesComplete = decToBinComplete && binToDecComplete && decToHexComplete && hexToDecComplete && binToHexComplete && hexToBinComplete;
+    if (allModulesComplete)
+    {
+        emit allComplete();
+        return true;
+    }
+    return false;
+}
+
+void Model::playCompletedAudio()
+{
+    correctAnswerPlayer->setSource(QUrl("qrc:/correctAudio/congratulations-soldier-it-is-my-honor-to-bestow-upon-you-the-medal-of-heroes.mp3"));
+    correctAnswerPlayer->play();
 }
 
 

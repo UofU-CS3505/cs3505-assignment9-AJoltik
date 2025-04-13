@@ -6,5 +6,6 @@
     <qresource prefix="/correctAudio">
         <file>i-like-what-you-got-good-job-r-m.mp3</file>
         <file>good-job.mp3</file>
+        <file>congratulations-soldier-it-is-my-honor-to-bestow-upon-you-the-medal-of-heroes.mp3</file>
     </qresource>
 </RCC>

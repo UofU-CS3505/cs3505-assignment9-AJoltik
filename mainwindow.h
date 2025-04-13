@@ -21,6 +21,16 @@ public:
     MainWindow(Model* model, QWidget *parent = nullptr);
     ~MainWindow();
 
+    /**
+     * @brief styles the widgets on the certificate page.
+     */
+    void styleCertificatePage();
+
+    /**
+     * @brief brings up a file dialog where you can save the certificate.
+     */
+    void saveCertificateImage();
+
 private:
     Ui::MainWindow *ui;
     Model* model;
@@ -31,6 +41,9 @@ private:
     int currentProgressBarValue = 0; // Value out of 400 which represents the value the QProgressBar widget should have.
 
     Module currentModule;
+
+    int originalX;
+    int originalY;
 
     /**
      * @brief Helper method handling the creation of the world which the progress bar's simulation works in.
@@ -113,6 +126,16 @@ public slots:
      * @brief Switches the shown page to the hexadecimal to binary practice page.
      */
     void switchPageHBProblems();
+
+    /**
+     * @brief Switches the shown page to the certificate page.
+     */
+    void switchPageCP();
+
+    /**
+     * @brief enables the certificate page.
+     */
+    void enableCP();
 
 private slots:
     /**
