@@ -271,14 +271,18 @@ void MainWindow::switchPageHDExplanation() {
 }
 
 void MainWindow::switchPageHDProblems() {
+    currentModule = HEXTODEC;
+
     QString prompt = model->generatePracticePrompt(currentModule);
-    ui->practiceProblemLabel->setText(prompt);
+
+    ui->hexToDecProblemLabel->setText(prompt); // ✅ FIXED LINE
     ui->checkAnswersButton->setParent(ui->hexToDecProblems);
     ui->finalAnswerLine->setParent(ui->hexToDecProblems);
     ui->toMainMenuButton->setParent(ui->hexToDecProblems);
 
     ui->pages->setCurrentWidget(ui->hexToDecProblems);
 }
+
 
 // Binary to Hexadecimal
 void MainWindow::switchPageBHExplanation() {
