@@ -38,6 +38,8 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
 
     connect(model, &Model::updateProblemLabel, this, &MainWindow::updateProblemLabel);
 
+    connect(model, &Model::moduleComplete, this, &MainWindow::moduleComplete);
+
     // Decimal to Binary
     connect(ui->dbButton, &QPushButton::clicked, this, &MainWindow::switchPageDBExplanation);
     connect(ui->decToBinToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageDBExplanation);
@@ -398,4 +400,30 @@ void MainWindow::updateProblemLabel(Module advancingModule, QString problem) {
     }
 
     ui->practiceProblemLabel->setText(prompt);
+}
+
+void MainWindow::moduleComplete(Module module)
+{
+    switch (module) {
+    case DECTOBIN:
+        ui->dbButton->setStyleSheet("QPushButton {background-color : green;}");
+        break;
+    case BINTODEC:
+        ui->bdButton->setStyleSheet("QPushButton {background-color : green;}");
+        break;
+    case DECTOHEX:
+        ui->dhButton->setStyleSheet("QPushButton {background-color : green;}");
+        break;
+    case HEXTODEC:
+        ui->hdButton->setStyleSheet("QPushButton {background-color : green;}");
+        break;
+    case BINTOHEX:
+        ui->bhButton->setStyleSheet("QPushButton {background-color : green;}");
+        break;
+    case HEXTOBIN:
+        ui->hbButton->setStyleSheet("QPushButton {background-color : green;}");
+        break;
+    case NONE:
+        break;
+    }
 }

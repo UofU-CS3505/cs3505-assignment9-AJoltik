@@ -198,6 +198,11 @@ signals:
     void allComplete();
 
     /**
+     * @brief signal for when a user completes a module.
+     */
+    void moduleComplete(Module module);
+
+    /**
      * @brief Tells the view to change the problem for the given module to the provided value.
      * @param Module whose label needs to change.
      * @param Problem to update the label with.

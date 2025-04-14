@@ -137,6 +137,11 @@ public slots:
      */
     void enableCP();
 
+    /**
+     * @brief styles the button green when a module is complete.
+     */
+    void moduleComplete(Module module);
+
 private slots:
     /**
      * @brief Stimulate the progress bar world by a few steps.

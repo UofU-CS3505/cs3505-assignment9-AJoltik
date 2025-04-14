@@ -31,6 +31,9 @@ bool Model::checkAnswer(QString userInput, Module currentModule) {
             if (bdProblemsSolved < 3) {
                 bdProblemsSolved++;
             }
+            if (bdProblemsSolved == 3) {
+                emit moduleComplete(currentModule);
+            }
             playCorrectAudio();
             checkAllModulesComplete();
             updateProgressBarFor(currentModule);
@@ -43,6 +46,9 @@ bool Model::checkAnswer(QString userInput, Module currentModule) {
         if (checkBinaryAnswer(userInput, decimalToBinary(dbProblem))) {
             if (dbProblemsSolved < 3) {
                 dbProblemsSolved++;
+            }
+            if (dbProblemsSolved == 3) {
+                emit moduleComplete(currentModule);
             }
             playCorrectAudio();
             checkAllModulesComplete();
@@ -57,6 +63,9 @@ bool Model::checkAnswer(QString userInput, Module currentModule) {
             if (dhProblemsSolved < 3) {
                 dhProblemsSolved++;
             }
+            if (dhProblemsSolved == 3) {
+                emit moduleComplete(currentModule);
+            }
             playCorrectAudio();
             checkAllModulesComplete();
             updateProgressBarFor(currentModule);
@@ -69,6 +78,9 @@ bool Model::checkAnswer(QString userInput, Module currentModule) {
         if (checkDecimalAnswer(userInput, hexToDecimal(hdProblem))) {
             if (hdProblemsSolved < 3) {
                 hdProblemsSolved++;
+            }
+            if (hdProblemsSolved == 3) {
+                emit moduleComplete(currentModule);
             }
             playCorrectAudio();
             checkAllModulesComplete();
@@ -83,6 +95,9 @@ bool Model::checkAnswer(QString userInput, Module currentModule) {
             if (bhProblemsSolved < 3) {
                 bhProblemsSolved++;
             }
+            if (bhProblemsSolved == 3) {
+                emit moduleComplete(currentModule);
+            }
             playCorrectAudio();
             checkAllModulesComplete();
             updateProgressBarFor(currentModule);
@@ -95,6 +110,9 @@ bool Model::checkAnswer(QString userInput, Module currentModule) {
         if (checkBinaryAnswer(userInput, hexToBinary(hbProblem))) {
             if (hbProblemsSolved < 3) {
                 hbProblemsSolved++;
+            }
+            if (hbProblemsSolved == 3) {
+                emit moduleComplete(currentModule);
             }
             playCorrectAudio();
             checkAllModulesComplete();
