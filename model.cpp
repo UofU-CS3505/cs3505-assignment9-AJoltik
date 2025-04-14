@@ -14,6 +14,14 @@ Model::Model()
     correctAnswerOutput = new QAudioOutput;
     correctAnswerOutput->setVolume(1.0);
     correctAnswerPlayer->setAudioOutput(correctAnswerOutput);
+
+    // Generate initial problems for each module.
+    generateProblem(DECTOBIN);
+    generateProblem(BINTODEC);
+    generateProblem(DECTOHEX);
+    generateProblem(HEXTODEC);
+    generateProblem(BINTOHEX);
+    generateProblem(HEXTOBIN);
 }
 
 bool Model::checkAnswer(QString userInput, Module currentModule) {
@@ -259,33 +267,29 @@ QString Model::generateHexNumber()
     return hexStringNumber;
 }
 
-QString Model::generatePracticePrompt(Module currentModule) {
-    if (currentModule == Module::DECTOBIN) {
+QString Model::generateProblem(Module currentModule) {
+    switch (currentModule) {
+    case DECTOBIN:
         dbProblem = generateDecimalNumber();
-        return QString("What is %1 in binary?").arg(dbProblem);
-    }
-    else if (currentModule == Module::BINTODEC) {
+        return QString::number(dbProblem);
+    case BINTODEC:
         bdProblem = generateBinaryNumber();
-        return QString("What is %1 in decimal?").arg(bdProblem);
-    }
-    else if (currentModule == Module::DECTOHEX) {
+        return QString::number(bdProblem);
+    case DECTOHEX:
         dhProblem = generateDecimalNumber();
-        return QString("What is %1 in hexadecimal?").arg(dhProblem);
-    }
-    else if (currentModule == Module::HEXTODEC) {
+        return QString::number(dhProblem);
+    case HEXTODEC:
         hdProblem = generateHexNumber();
-        return QString("What is %1 in decimal?").arg(hdProblem);
-    }
-    else if (currentModule == Module::BINTOHEX) {
+        return hdProblem;
+    case BINTOHEX:
         bhProblem = generateBinaryNumber();
-        return QString("What is %1 in hexadecimal?").arg(bhProblem);
-    }
-    else if (currentModule == Module::HEXTOBIN) {
+        return QString::number(bhProblem);
+    case HEXTOBIN:
         hbProblem = generateHexNumber();
-        return QString("What is %1 in binary?").arg(hbProblem);
+        return hbProblem;
+    case NONE:
+        return "Invalid module input.";
     }
-
-    return "Invalid module input.";
 }
 
 void Model::updateProgressBarFor(Module currentModule) {
@@ -335,6 +339,36 @@ void Model::playCompletedAudio()
 {
     correctAnswerPlayer->setSource(QUrl("qrc:/correctAudio/congratulations-soldier-it-is-my-honor-to-bestow-upon-you-the-medal-of-heroes.mp3"));
     correctAnswerPlayer->play();
+}
+
+void Model::nextProblem(Module currentModule) {
+    QString newValue = generateProblem(currentModule);
+    emit updateProblemLabel(currentModule, newValue);
+}
+
+void Model::switchToPage(Module currentModule) {
+    switch (currentModule) {
+    case DECTOBIN:
+        emit updateProblemLabel(currentModule, QString::number(dbProblem));
+        break;
+    case BINTODEC:
+        emit updateProblemLabel(currentModule, QString::number(bdProblem));
+        break;
+    case DECTOHEX:
+        emit updateProblemLabel(currentModule, QString::number(dhProblem));
+        break;
+    case HEXTODEC:
+        emit updateProblemLabel(currentModule, hdProblem);
+        break;
+    case BINTOHEX:
+        emit updateProblemLabel(currentModule, QString::number(bhProblem));
+        break;
+    case HEXTOBIN:
+        emit updateProblemLabel(currentModule, hbProblem);
+        break;
+    case NONE:
+        break;
+    }
 }
 
 

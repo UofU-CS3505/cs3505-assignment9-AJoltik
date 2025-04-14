@@ -631,7 +631,7 @@ QTableWidget::item:!selected:hover {
      </widget>
      <widget class="QPushButton" name="toMainMenuButton">
       <property name="enabled">
-       <bool>false</bool>
+       <bool>true</bool>
       </property>
       <property name="geometry">
        <rect>
@@ -938,8 +938,8 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QLabel" name="decToHexTitleLabel_2">
       <property name="geometry">
        <rect>
-        <x>130</x>
-        <y>-20</y>
+        <x>170</x>
+        <y>20</y>
         <width>591</width>
         <height>121</height>
        </rect>
@@ -955,9 +955,9 @@ li.checked::marker { content: &quot;\2612&quot;; }
       <property name="geometry">
        <rect>
         <x>30</x>
-        <y>30</y>
+        <y>120</y>
         <width>781</width>
-        <height>501</height>
+        <height>281</height>
        </rect>
       </property>
       <property name="text">
@@ -1498,99 +1498,6 @@ QTableWidget::item:!selected:hover {
        <string>delete? </string>
       </property>
      </widget>
-     <widget class="QLabel" name="hexToDecProblemLabel">
-      <property name="geometry">
-       <rect>
-        <x>140</x>
-        <y>60</y>
-        <width>611</width>
-        <height>101</height>
-       </rect>
-      </property>
-      <property name="styleSheet">
-       <string notr="true">QLabel {
-    background-color: black;
-    color: white;
-    font-size: 20px;
-    font-family: Courier, monospace;
-    font-weight: bold;
-    padding: 10px 20px;
-    border: none;
-    text-align: center;
-    width: auto;
-}</string>
-      </property>
-      <property name="text">
-       <string>Practice Problem 1: What is 19 in decimal?</string>
-      </property>
-     </widget>
-     <widget class="QPushButton" name="hexToDeccheckAnswersButton">
-      <property name="geometry">
-       <rect>
-        <x>560</x>
-        <y>520</y>
-        <width>201</width>
-        <height>131</height>
-       </rect>
-      </property>
-      <property name="styleSheet">
-       <string notr="true">
-    QPushButton {
-        background-color: #4CAF50;
-        color: white;
-        font-size: 16px;
-        font-weight: bold;
-        border-radius: 10px;
-        padding: 10px 20px;
-        border: none;
-    }
-    QPushButton:hover {
-        background-color: #45A049;
-    }
-    QPushButton:pressed {
-        background-color: #3e8e41;
-    }
-</string>
-      </property>
-      <property name="text">
-       <string>Check My Answers!</string>
-      </property>
-     </widget>
-     <widget class="QPushButton" name="toMainMenuButton_2">
-      <property name="enabled">
-       <bool>false</bool>
-      </property>
-      <property name="geometry">
-       <rect>
-        <x>300</x>
-        <y>540</y>
-        <width>191</width>
-        <height>81</height>
-       </rect>
-      </property>
-      <property name="styleSheet">
-       <string notr="true">
-    QPushButton {
-        background-color: #4CAF50;
-        color: white;
-        font-size: 16px;
-        font-weight: bold;
-        border-radius: 10px;
-        padding: 10px 20px;
-        border: none;
-    }
-    QPushButton:hover {
-        background-color: #45A049;
-    }
-    QPushButton:pressed {
-        background-color: #3e8e41;
-    }
-</string>
-      </property>
-      <property name="text">
-       <string>Back to Menu</string>
-      </property>
-     </widget>
     </widget>
     <widget class="QWidget" name="binToHexProblems">
      <widget class="QPushButton" name="binToHexToExplainButton">
@@ -1661,32 +1568,6 @@ QTableWidget::item:!selected:hover {
      </widget>
     </widget>
     <widget class="QWidget" name="decToHexProblems">
-     <widget class="QLabel" name="decToHexProblemLabel">
-      <property name="geometry">
-       <rect>
-        <x>100</x>
-        <y>50</y>
-        <width>611</width>
-        <height>101</height>
-       </rect>
-      </property>
-      <property name="styleSheet">
-       <string notr="true">QLabel {
-    background-color: black;
-    color: white;
-    font-size: 20px;
-    font-family: Courier, monospace;
-    font-weight: bold;
-    padding: 10px 20px;
-    border: none;
-    text-align: center;
-    width: auto;
-}</string>
-      </property>
-      <property name="text">
-       <string>Practice Problem 1: What is 19 in hexadecimal?</string>
-      </property>
-     </widget>
      <widget class="QTableWidget" name="decToHexAnswerTable">
       <property name="geometry">
        <rect>
@@ -1943,7 +1824,7 @@ QTableWidget::item:!selected:hover {
      <x>0</x>
      <y>0</y>
      <width>826</width>
-     <height>36</height>
+     <height>21</height>
     </rect>
    </property>
   </widget>

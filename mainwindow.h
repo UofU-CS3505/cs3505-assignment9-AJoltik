@@ -143,12 +143,31 @@ private slots:
      */
     void updateProgressBarWorld();
 
+    /**
+     * @brief Updates the label displaying the current problem for the current module with a new problem.
+     * @param Module to update problem for.
+     * @param The decimal/binary/hexadecimal being converted from.
+     */
+    void updateProblemLabel(Module advancingModule, QString problem);
+
 signals:
     /**
      * @brief Tells the view to update the progress bar depending on which module is currently displayed.
      * @param The module currently displayed.
      */
     void updateProgressBarFor(Module currentModule);
+
+    /**
+     * @brief Tells the model to create a new problem for the current module.
+     * @param The module currently displayed.
+     */
+    void nextProblem(Module currentModule);
+
+    /**
+     * @brief Tells the model to find the problem associated with the current module and and display it.
+     * @param Current active module.
+     */
+    void switchToPage(Module currentModule);
 };
 
 #endif // MAINWINDOW_H

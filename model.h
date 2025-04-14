@@ -46,6 +46,18 @@ public slots:
      */
     void playCompletedAudio();
 
+    /**
+     * @brief Generates the next problem for the given module.
+     * @param Module to generate a problem for.
+     */
+    void nextProblem(Module currentModule);
+
+    /**
+     * @brief Retrieves the correct problem for the given page and signals the view to update the problem label with it.
+     * @param Module being switched to.
+     */
+    void switchToPage(Module currentModule);
+
 public:
 
     /**
@@ -127,10 +139,9 @@ public:
      * @param String indicating the conversion type (e.g., "decToBin", "hexToDec", etc.).
      * @return String containing the practice problem prompt to display.
      */
-    QString generatePracticePrompt(Module currentModule);
+    QString generateProblem(Module currentModule);
 
     /**
-<<<<<<< HEAD
      * @brief Tells the view to update the progress bar depending on which module is currently displayed.
      * @param The module currently displayed.
      */
@@ -185,6 +196,13 @@ signals:
      * @brief signal for when all modules are complete.
      */
     void allComplete();
+
+    /**
+     * @brief Tells the view to change the problem for the given module to the provided value.
+     * @param Module whose label needs to change.
+     * @param Problem to update the label with.
+     */
+    void updateProblemLabel(Module advancingModule, QString problem);
 };
 
 #endif // MODEL_H
