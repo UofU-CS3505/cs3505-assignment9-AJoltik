@@ -30,7 +30,7 @@
      <string notr="true"/>
     </property>
     <property name="currentIndex">
-     <number>9</number>
+     <number>2</number>
     </property>
     <widget class="QWidget" name="mainMenuPage">
      <widget class="QPushButton" name="dbButton">
@@ -385,13 +385,13 @@
        <string>Practice Problem 1: What is 19 in binary?</string>
       </property>
      </widget>
-     <widget class="QTableWidget" name="answerTable">
+     <widget class="QTableWidget" name="decToBinAnswerTable">
       <property name="geometry">
        <rect>
-        <x>210</x>
-        <y>250</y>
-        <width>401</width>
-        <height>191</height>
+        <x>225</x>
+        <y>170</y>
+        <width>380</width>
+        <height>280</height>
        </rect>
       </property>
       <property name="layoutDirection">
@@ -425,6 +425,7 @@ QHeaderView::section {
 QTableWidget::item {
     border: 1px solid black;
     padding: 5px;
+	background-color: white;
 }
 
 QTableWidget::item:!selected:hover {
@@ -444,11 +445,20 @@ QTableWidget::item:!selected:hover {
       <property name="gridStyle">
        <enum>Qt::PenStyle::SolidLine</enum>
       </property>
+      <property name="rowCount">
+       <number>8</number>
+      </property>
       <attribute name="horizontalHeaderVisible">
        <bool>true</bool>
       </attribute>
       <attribute name="horizontalHeaderCascadingSectionResizes">
        <bool>false</bool>
+      </attribute>
+      <attribute name="horizontalHeaderMinimumSectionSize">
+       <number>95</number>
+      </attribute>
+      <attribute name="horizontalHeaderDefaultSectionSize">
+       <number>95</number>
       </attribute>
       <attribute name="horizontalHeaderShowSortIndicator" stdset="0">
        <bool>false</bool>
@@ -456,6 +466,12 @@ QTableWidget::item:!selected:hover {
       <attribute name="verticalHeaderVisible">
        <bool>false</bool>
       </attribute>
+      <attribute name="verticalHeaderMinimumSectionSize">
+       <number>30</number>
+      </attribute>
+      <attribute name="verticalHeaderDefaultSectionSize">
+       <number>30</number>
+      </attribute>
       <row>
        <property name="text">
         <string>New Row</string>
@@ -481,6 +497,9 @@ QTableWidget::item:!selected:hover {
         <string>New Row</string>
        </property>
       </row>
+      <row/>
+      <row/>
+      <row/>
       <column>
        <property name="text">
         <string>Number</string>
@@ -510,6 +529,12 @@ QTableWidget::item:!selected:hover {
        <property name="text">
         <string>÷ 2 = </string>
        </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
+       </property>
       </item>
       <item row="0" column="3">
        <property name="text">
@@ -525,20 +550,77 @@ QTableWidget::item:!selected:hover {
        <property name="text">
         <string>÷ 2 = </string>
        </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
+       </property>
       </item>
       <item row="2" column="1">
        <property name="text">
         <string>÷ 2 = </string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
        </property>
       </item>
       <item row="3" column="1">
        <property name="text">
         <string>÷ 2 = </string>
        </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
+       </property>
       </item>
       <item row="4" column="1">
        <property name="text">
         <string>÷ 2 = </string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
+       </property>
+      </item>
+      <item row="5" column="1">
+       <property name="text">
+        <string>÷ 2 = </string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
+       </property>
+      </item>
+      <item row="6" column="1">
+       <property name="text">
+        <string>÷ 2 = </string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
+       </property>
+      </item>
+      <item row="7" column="1">
+       <property name="text">
+        <string>÷ 2 = </string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
        </property>
       </item>
      </widget>
