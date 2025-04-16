@@ -1600,6 +1600,374 @@ QTableWidget::item:!selected:hover {
        <string>Back to Explanation!</string>
       </property>
      </widget>
+     <widget class="QLabel" name="problemLabel">
+      <property name="geometry">
+       <rect>
+        <x>90</x>
+        <y>10</y>
+        <width>691</width>
+        <height>81</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>Courier</family>
+        <pointsize>-1</pointsize>
+        <bold>true</bold>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel {
+    background-color: black;
+    color: white;
+    font-size: 20px;
+    font-family: Courier, monospace;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: none;
+    text-align: center;
+    width: auto;
+}</string>
+      </property>
+      <property name="text">
+       <string>Practice Problem 1: What is 00101110010 in hexadecimal</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="correctnessLabel">
+      <property name="geometry">
+       <rect>
+        <x>310</x>
+        <y>90</y>
+        <width>211</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Correctness</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="lineEdit">
+      <property name="geometry">
+       <rect>
+        <x>360</x>
+        <y>550</y>
+        <width>121</width>
+        <height>21</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QTableWidget" name="tableWidget">
+      <property name="geometry">
+       <rect>
+        <x>260</x>
+        <y>120</y>
+        <width>301</width>
+        <height>421</height>
+       </rect>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::Shape::StyledPanel</enum>
+      </property>
+      <property name="showGrid">
+       <bool>true</bool>
+      </property>
+      <property name="rowCount">
+       <number>16</number>
+      </property>
+      <property name="columnCount">
+       <number>2</number>
+      </property>
+      <attribute name="horizontalHeaderMinimumSectionSize">
+       <number>45</number>
+      </attribute>
+      <attribute name="horizontalHeaderDefaultSectionSize">
+       <number>150</number>
+      </attribute>
+      <attribute name="verticalHeaderVisible">
+       <bool>false</bool>
+      </attribute>
+      <attribute name="verticalHeaderDefaultSectionSize">
+       <number>25</number>
+      </attribute>
+      <row/>
+      <row/>
+      <row/>
+      <row/>
+      <row/>
+      <row/>
+      <row/>
+      <row/>
+      <row/>
+      <row/>
+      <row/>
+      <row/>
+      <row/>
+      <row/>
+      <row/>
+      <row/>
+      <column>
+       <property name="text">
+        <string>Hexadecimal</string>
+       </property>
+       <property name="font">
+        <font>
+         <bold>true</bold>
+        </font>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Binary Conversion</string>
+       </property>
+       <property name="font">
+        <font>
+         <bold>true</bold>
+        </font>
+       </property>
+      </column>
+      <item row="0" column="0">
+       <property name="text">
+        <string>0</string>
+       </property>
+      </item>
+      <item row="0" column="1">
+       <property name="text">
+        <string>0000</string>
+       </property>
+      </item>
+      <item row="1" column="0">
+       <property name="text">
+        <string>1</string>
+       </property>
+      </item>
+      <item row="1" column="1">
+       <property name="text">
+        <string>0001</string>
+       </property>
+      </item>
+      <item row="2" column="0">
+       <property name="text">
+        <string>2</string>
+       </property>
+      </item>
+      <item row="2" column="1">
+       <property name="text">
+        <string>0010</string>
+       </property>
+      </item>
+      <item row="3" column="0">
+       <property name="text">
+        <string>3</string>
+       </property>
+      </item>
+      <item row="3" column="1">
+       <property name="text">
+        <string>0011</string>
+       </property>
+      </item>
+      <item row="4" column="0">
+       <property name="text">
+        <string>4</string>
+       </property>
+      </item>
+      <item row="4" column="1">
+       <property name="text">
+        <string>0100</string>
+       </property>
+      </item>
+      <item row="5" column="0">
+       <property name="text">
+        <string>5</string>
+       </property>
+      </item>
+      <item row="5" column="1">
+       <property name="text">
+        <string>0101</string>
+       </property>
+      </item>
+      <item row="6" column="0">
+       <property name="text">
+        <string>6</string>
+       </property>
+      </item>
+      <item row="6" column="1">
+       <property name="text">
+        <string>0110</string>
+       </property>
+      </item>
+      <item row="7" column="0">
+       <property name="text">
+        <string>7</string>
+       </property>
+      </item>
+      <item row="7" column="1">
+       <property name="text">
+        <string>0111</string>
+       </property>
+      </item>
+      <item row="8" column="0">
+       <property name="text">
+        <string>8</string>
+       </property>
+      </item>
+      <item row="8" column="1">
+       <property name="text">
+        <string>1000</string>
+       </property>
+      </item>
+      <item row="9" column="0">
+       <property name="text">
+        <string>9</string>
+       </property>
+      </item>
+      <item row="9" column="1">
+       <property name="text">
+        <string>1001</string>
+       </property>
+      </item>
+      <item row="10" column="0">
+       <property name="text">
+        <string>A</string>
+       </property>
+      </item>
+      <item row="10" column="1">
+       <property name="text">
+        <string>1010</string>
+       </property>
+      </item>
+      <item row="11" column="0">
+       <property name="text">
+        <string>B</string>
+       </property>
+      </item>
+      <item row="11" column="1">
+       <property name="text">
+        <string>1011</string>
+       </property>
+      </item>
+      <item row="12" column="0">
+       <property name="text">
+        <string>C</string>
+       </property>
+      </item>
+      <item row="12" column="1">
+       <property name="text">
+        <string>1100</string>
+       </property>
+      </item>
+      <item row="13" column="0">
+       <property name="text">
+        <string>D</string>
+       </property>
+      </item>
+      <item row="13" column="1">
+       <property name="text">
+        <string>1101</string>
+       </property>
+      </item>
+      <item row="14" column="0">
+       <property name="text">
+        <string>E</string>
+       </property>
+      </item>
+      <item row="14" column="1">
+       <property name="text">
+        <string>1110</string>
+       </property>
+      </item>
+      <item row="15" column="0">
+       <property name="text">
+        <string>F</string>
+       </property>
+      </item>
+      <item row="15" column="1">
+       <property name="text">
+        <string>1111</string>
+       </property>
+      </item>
+     </widget>
+     <widget class="QPushButton" name="checkAnswer">
+      <property name="geometry">
+       <rect>
+        <x>590</x>
+        <y>510</y>
+        <width>201</width>
+        <height>131</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>-1</pointsize>
+        <bold>true</bold>
+       </font>
+      </property>
+      <property name="mouseTracking">
+       <bool>true</bool>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">
+    QPushButton {
+        background-color: #4CAF50;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 10px 20px;
+        border: none;
+    }
+    QPushButton:hover {
+        background-color: #45A049;
+    }
+    QPushButton:pressed {
+        background-color: #3e8e41;
+    }
+</string>
+      </property>
+      <property name="text">
+       <string>Check my Answer!</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="toMainMenuButton_2">
+      <property name="geometry">
+       <rect>
+        <x>340</x>
+        <y>590</y>
+        <width>161</width>
+        <height>91</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">
+    QPushButton {
+        background-color: #4CAF50;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 10px;
+        padding: 10px 20px;
+        border: none;
+    }
+    QPushButton:hover {
+        background-color: #45A049;
+    }
+    QPushButton:pressed {
+        background-color: #3e8e41;
+    }
+</string>
+      </property>
+      <property name="text">
+       <string>Return To Menu</string>
+      </property>
+     </widget>
     </widget>
     <widget class="QWidget" name="hexToBinProblems">
      <widget class="QPushButton" name="hexToBinToExplainButton">
@@ -1892,7 +2260,7 @@ QTableWidget::item:!selected:hover {
      <x>0</x>
      <y>0</y>
      <width>831</width>
-     <height>26</height>
+     <height>37</height>
     </rect>
    </property>
   </widget>
