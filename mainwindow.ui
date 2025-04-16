@@ -362,8 +362,8 @@
      <widget class="QLabel" name="practiceProblemLabel">
       <property name="geometry">
        <rect>
-        <x>140</x>
-        <y>20</y>
+        <x>135</x>
+        <y>60</y>
         <width>561</width>
         <height>101</height>
        </rect>
@@ -1340,9 +1340,9 @@ li.checked::marker { content: &quot;\2612&quot;; }
       <property name="geometry">
        <rect>
         <x>205</x>
-        <y>160</y>
+        <y>170</y>
         <width>420</width>
-        <height>271</height>
+        <height>303</height>
        </rect>
       </property>
       <property name="layoutDirection">
@@ -1408,6 +1408,9 @@ QTableWidget::item:!selected:hover {
       <attribute name="horizontalHeaderCascadingSectionResizes">
        <bool>false</bool>
       </attribute>
+      <attribute name="horizontalHeaderMinimumSectionSize">
+       <number>140</number>
+      </attribute>
       <attribute name="horizontalHeaderDefaultSectionSize">
        <number>140</number>
       </attribute>
@@ -1416,6 +1419,9 @@ QTableWidget::item:!selected:hover {
       </attribute>
       <attribute name="verticalHeaderVisible">
        <bool>false</bool>
+      </attribute>
+      <attribute name="verticalHeaderMinimumSectionSize">
+       <number>30</number>
       </attribute>
       <attribute name="verticalHeaderDefaultSectionSize">
        <number>30</number>
@@ -1472,42 +1478,90 @@ QTableWidget::item:!selected:hover {
       </column>
       <item row="0" column="1">
        <property name="text">
-        <string>* 2^7</string>
+        <string>* 2^7 =</string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
        </property>
       </item>
       <item row="1" column="1">
        <property name="text">
-        <string>* 2^6</string>
+        <string>* 2^6 =</string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
        </property>
       </item>
       <item row="2" column="1">
        <property name="text">
-        <string>* 2^5</string>
+        <string>* 2^5 =</string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
        </property>
       </item>
       <item row="3" column="1">
        <property name="text">
-        <string>* 2^4</string>
+        <string>* 2^4 =</string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
        </property>
       </item>
       <item row="4" column="1">
        <property name="text">
-        <string>* 2^3</string>
+        <string>* 2^3 =</string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
        </property>
       </item>
       <item row="5" column="1">
        <property name="text">
-        <string>* 2^2</string>
+        <string>* 2^2 =</string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
        </property>
       </item>
       <item row="6" column="1">
        <property name="text">
-        <string>* 2^1</string>
+        <string>* 2^1 =</string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
        </property>
       </item>
       <item row="7" column="1">
        <property name="text">
-        <string>* 2^0</string>
+        <string>* 2^0 =</string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
        </property>
       </item>
      </widget>

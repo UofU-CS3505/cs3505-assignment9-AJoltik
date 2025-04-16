@@ -11,10 +11,6 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     ui->setupUi(this);
     ui->pages->setCurrentWidget(ui->mainMenuPage);
 
-    for (int row = 0; row < ui->binToDecAnswerTable->rowCount(); row++) {
-        ui->binToDecAnswerTable->item(row, 1)->setFlags(Qt::ItemIsSelectable|Qt::ItemIsEnabled);
-    }
-
     originalX = ui->toMainMenuButton->x();
     originalY = ui->toMainMenuButton->y();
 
