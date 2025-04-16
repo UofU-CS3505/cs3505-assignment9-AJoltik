@@ -27,6 +27,11 @@ public:
     void styleCertificatePage();
 
     /**
+     * @brief styles the widgets on the menu page.
+     */
+    void styleMenuPage();
+
+    /**
      * @brief brings up a file dialog where you can save the certificate.
      */
     void saveCertificateImage();
@@ -44,6 +49,9 @@ private:
 
     int originalX;
     int originalY;
+
+    QTimer cpButtonFlashTimer;
+    bool isRed = false;
 
     /**
      * @brief Helper method handling the creation of the world which the progress bar's simulation works in.

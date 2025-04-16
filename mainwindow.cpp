@@ -20,6 +20,7 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     // Set progress bar to a certain style with no animation.
     ui->progressBar->setStyleSheet("QProgressBar{border: 2px solid grey; border-radius: 0px; text-align: center; } QProgressBar::chunk {background-color: #3add36; width: 1px;}");
 
+    styleMenuPage();
     setupProgressBarWorld();
 
     connect(&progressBarWorldUpdateTimer, &QTimer::timeout, this, &MainWindow::updateProgressBarWorld);
@@ -325,8 +326,36 @@ void MainWindow::switchPageHBProblems() {
 void MainWindow::switchPageCP() {
     ui->toMainMenuButton->setParent(ui->certificatePage);
     ui->toMainMenuButton->move(ui->toMainMenuButton->x(), ui->toMainMenuButton->y() + 120);
+    ui->cpButton->setText("Certificate Page");
+    cpButtonFlashTimer.stop();
+    ui->cpButton->setStyleSheet("QPushButton {border: 2px solid black; border-radius: 10px; padding: 5px; background-color: #F4A261;}"
+                                "QPushButton::hover {background-color : #E9C46A;}");
     ui->pages->setCurrentWidget(ui->certificatePage);
     ui->progressBar->setVisible(false);
+}
+
+void MainWindow::styleMenuPage() {
+    QPalette pal = QPalette();
+
+    pal.setColor(QPalette::Window, "#264653");
+
+    ui->mainMenuPage->setAutoFillBackground(true);
+    ui->mainMenuPage->setPalette(pal);
+
+    ui->mainLabel->setStyleSheet("QLabel { border: 1px solid black; border-radius: 10px; padding: 1px; background-color : #2A9D8F; }");
+    ui->dbButton->setStyleSheet("QPushButton {background-color : #E9C46A; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+                                "QPushButton::hover {background-color : #F4A261;}");
+    ui->dhButton->setStyleSheet("QPushButton {background-color : #E9C46A; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+                                "QPushButton::hover {background-color : #F4A261;}");
+    ui->bdButton->setStyleSheet("QPushButton {background-color : #E9C46A; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+                                "QPushButton::hover {background-color : #F4A261;}");
+    ui->bhButton->setStyleSheet("QPushButton {background-color : #E9C46A; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+                                "QPushButton::hover {background-color : #F4A261;}");
+    ui->hdButton->setStyleSheet("QPushButton {background-color : #E9C46A; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+                                "QPushButton::hover {background-color : #F4A261;}");
+    ui->hbButton->setStyleSheet("QPushButton {background-color : #E9C46A; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+                                "QPushButton::hover {background-color : #F4A261;}");
+
 }
 
 void MainWindow::styleCertificatePage(){
@@ -353,7 +382,20 @@ void MainWindow::enableCP(){
     ui->cpButton->setVisible(true);
     ui->cpButton->setEnabled(true);
     styleCertificatePage();
-    ui->cpButton->setStyleSheet("QPushButton {background-color : red;}");
+
+    isRed = false;
+    cpButtonFlashTimer.setInterval(300);
+    connect(&cpButtonFlashTimer, &QTimer::timeout, this, [this]() {
+        if (isRed){
+            ui->cpButton->setStyleSheet("QPushButton {background-color : white; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+                                        "QPushButton::hover {background-color : #E9C46A;}");
+        } else {
+            ui->cpButton->setStyleSheet("QPushButton {background-color : yellow; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+                                        "QPushButton::hover {background-color : #E9C46A;}");
+        }
+        isRed = !isRed;
+    });
+    cpButtonFlashTimer.start();
 }
 
 void MainWindow::saveCertificateImage()
@@ -406,22 +448,28 @@ void MainWindow::moduleComplete(Module module)
 {
     switch (module) {
     case DECTOBIN:
-        ui->dbButton->setStyleSheet("QPushButton {background-color : green;}");
+        ui->dbButton->setStyleSheet("QPushButton {background-color : green; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+                                    "QPushButton::hover {background-color : #06A6A0;}");
         break;
     case BINTODEC:
-        ui->bdButton->setStyleSheet("QPushButton {background-color : green;}");
+        ui->bdButton->setStyleSheet("QPushButton {background-color : green; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+                                    "QPushButton::hover {background-color : #06A6A0;}");
         break;
     case DECTOHEX:
-        ui->dhButton->setStyleSheet("QPushButton {background-color : green;}");
+        ui->dhButton->setStyleSheet("QPushButton {background-color : green; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+                                    "QPushButton::hover {background-color : #06A6A0;}");
         break;
     case HEXTODEC:
-        ui->hdButton->setStyleSheet("QPushButton {background-color : green;}");
+        ui->hdButton->setStyleSheet("QPushButton {background-color : green; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+                                    "QPushButton::hover {background-color : #06A6A0;}");
         break;
     case BINTOHEX:
-        ui->bhButton->setStyleSheet("QPushButton {background-color : green;}");
+        ui->bhButton->setStyleSheet("QPushButton {background-color : green; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+                                    "QPushButton::hover {background-color : #06A6A0;}");
         break;
     case HEXTOBIN:
-        ui->hbButton->setStyleSheet("QPushButton {background-color : green;}");
+        ui->hbButton->setStyleSheet("QPushButton {background-color : green; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+                                    "QPushButton::hover {background-color : #06A6A0;}");
         break;
     case NONE:
         break;

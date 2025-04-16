@@ -30,7 +30,7 @@
      <string notr="true"/>
     </property>
     <property name="currentIndex">
-     <number>2</number>
+     <number>0</number>
     </property>
     <widget class="QWidget" name="mainMenuPage">
      <widget class="QPushButton" name="dbButton">
@@ -41,6 +41,12 @@
         <width>271</width>
         <height>111</height>
        </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>Tempus Sans ITC</family>
+        <pointsize>20</pointsize>
+       </font>
       </property>
       <property name="text">
        <string>Decimal to Binary</string>
@@ -55,6 +61,12 @@
         <height>111</height>
        </rect>
       </property>
+      <property name="font">
+       <font>
+        <family>Tempus Sans ITC</family>
+        <pointsize>20</pointsize>
+       </font>
+      </property>
       <property name="text">
        <string>Binary to Decimal</string>
       </property>
@@ -67,6 +79,12 @@
         <width>271</width>
         <height>111</height>
        </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>Tempus Sans ITC</family>
+        <pointsize>19</pointsize>
+       </font>
       </property>
       <property name="text">
        <string>Decimal to Hexadecimal</string>
@@ -81,6 +99,12 @@
         <height>111</height>
        </rect>
       </property>
+      <property name="font">
+       <font>
+        <family>Tempus Sans ITC</family>
+        <pointsize>19</pointsize>
+       </font>
+      </property>
       <property name="text">
        <string>Hexadecimal to Decimal</string>
       </property>
@@ -93,6 +117,12 @@
         <width>271</width>
         <height>111</height>
        </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>Tempus Sans ITC</family>
+        <pointsize>20</pointsize>
+       </font>
       </property>
       <property name="text">
        <string>Binary to Hexadecimal</string>
@@ -107,6 +137,12 @@
         <height>111</height>
        </rect>
       </property>
+      <property name="font">
+       <font>
+        <family>Tempus Sans ITC</family>
+        <pointsize>20</pointsize>
+       </font>
+      </property>
       <property name="text">
        <string>Hexadecimal to Binary</string>
       </property>
@@ -115,13 +151,14 @@
       <property name="geometry">
        <rect>
         <x>122</x>
-        <y>49</y>
-        <width>581</width>
-        <height>171</height>
+        <y>59</y>
+        <width>591</width>
+        <height>131</height>
        </rect>
       </property>
       <property name="font">
        <font>
+        <family>SimSun</family>
         <pointsize>27</pointsize>
         <italic>false</italic>
         <bold>true</bold>
@@ -151,7 +188,7 @@
        </font>
       </property>
       <property name="text">
-       <string>Go To Certificate Page</string>
+       <string>CLICK ME!!!</string>
       </property>
      </widget>
     </widget>
@@ -2571,7 +2608,7 @@ QTableWidget::item:!selected:hover {
      <x>0</x>
      <y>0</y>
      <width>831</width>
-     <height>17</height>
+     <height>22</height>
     </rect>
    </property>
   </widget>
