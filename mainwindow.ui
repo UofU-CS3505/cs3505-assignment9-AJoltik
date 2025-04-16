@@ -30,7 +30,7 @@
      <string notr="true"/>
     </property>
     <property name="currentIndex">
-     <number>11</number>
+     <number>9</number>
     </property>
     <widget class="QWidget" name="mainMenuPage">
      <widget class="QPushButton" name="dbButton">
@@ -1336,6 +1336,181 @@ li.checked::marker { content: &quot;\2612&quot;; }
        <string>Back to Explanation!</string>
       </property>
      </widget>
+     <widget class="QTableWidget" name="binToDecAnswerTable">
+      <property name="geometry">
+       <rect>
+        <x>205</x>
+        <y>160</y>
+        <width>420</width>
+        <height>271</height>
+       </rect>
+      </property>
+      <property name="layoutDirection">
+       <enum>Qt::LayoutDirection::LeftToRight</enum>
+      </property>
+      <property name="autoFillBackground">
+       <bool>false</bool>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QTableWidget {
+    background-color: transparent;
+    color: black;
+    font-size: 18px;
+    font-family: Courier, monospace;
+    font-weight: bold;
+    gridline-color: black;
+    selection-background-color: #cccccc;
+    selection-color: black;
+    border: none;
+}
+QHeaderView::section {
+    background-color: black;
+    color: white;
+    font-size: 15px;
+    font-family: Courier, monospace;
+    font-weight: bold;
+    padding: 5px;
+    border: 1px solid black;
+}
+
+QTableWidget::item {
+    border: 1px solid black;
+    padding: 5px;
+	background-color: white;
+}
+
+QTableWidget::item:!selected:hover {
+    background-color: #f2f2f2;
+}
+</string>
+      </property>
+      <property name="verticalScrollBarPolicy">
+       <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum>
+      </property>
+      <property name="horizontalScrollBarPolicy">
+       <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum>
+      </property>
+      <property name="showGrid">
+       <bool>true</bool>
+      </property>
+      <property name="gridStyle">
+       <enum>Qt::PenStyle::SolidLine</enum>
+      </property>
+      <property name="rowCount">
+       <number>8</number>
+      </property>
+      <property name="columnCount">
+       <number>3</number>
+      </property>
+      <attribute name="horizontalHeaderVisible">
+       <bool>true</bool>
+      </attribute>
+      <attribute name="horizontalHeaderCascadingSectionResizes">
+       <bool>false</bool>
+      </attribute>
+      <attribute name="horizontalHeaderDefaultSectionSize">
+       <number>140</number>
+      </attribute>
+      <attribute name="horizontalHeaderShowSortIndicator" stdset="0">
+       <bool>false</bool>
+      </attribute>
+      <attribute name="verticalHeaderVisible">
+       <bool>false</bool>
+      </attribute>
+      <attribute name="verticalHeaderDefaultSectionSize">
+       <number>30</number>
+      </attribute>
+      <row>
+       <property name="text">
+        <string>New Row</string>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string>New Row</string>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string>New Row</string>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string>New Row</string>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string>New Row</string>
+       </property>
+      </row>
+      <row/>
+      <row/>
+      <row/>
+      <column>
+       <property name="text">
+        <string>Number</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="background">
+        <color>
+         <red>255</red>
+         <green>255</green>
+         <blue>255</blue>
+        </color>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Result to Add</string>
+       </property>
+      </column>
+      <item row="0" column="1">
+       <property name="text">
+        <string>* 2^7</string>
+       </property>
+      </item>
+      <item row="1" column="1">
+       <property name="text">
+        <string>* 2^6</string>
+       </property>
+      </item>
+      <item row="2" column="1">
+       <property name="text">
+        <string>* 2^5</string>
+       </property>
+      </item>
+      <item row="3" column="1">
+       <property name="text">
+        <string>* 2^4</string>
+       </property>
+      </item>
+      <item row="4" column="1">
+       <property name="text">
+        <string>* 2^3</string>
+       </property>
+      </item>
+      <item row="5" column="1">
+       <property name="text">
+        <string>* 2^2</string>
+       </property>
+      </item>
+      <item row="6" column="1">
+       <property name="text">
+        <string>* 2^1</string>
+       </property>
+      </item>
+      <item row="7" column="1">
+       <property name="text">
+        <string>* 2^0</string>
+       </property>
+      </item>
+     </widget>
     </widget>
     <widget class="QWidget" name="hexToDecProblems">
      <widget class="QPushButton" name="hexToDecToExplainButton">
@@ -2260,7 +2435,7 @@ QTableWidget::item:!selected:hover {
      <x>0</x>
      <y>0</y>
      <width>831</width>
-     <height>37</height>
+     <height>17</height>
     </rect>
    </property>
   </widget>
