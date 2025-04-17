@@ -30,7 +30,7 @@
      <string notr="true"/>
     </property>
     <property name="currentIndex">
-     <number>3</number>
+     <number>2</number>
     </property>
     <widget class="QWidget" name="mainMenuPage">
      <widget class="QPushButton" name="dbButton">
@@ -664,24 +664,24 @@ QTableWidget::item:!selected:hover {
      <widget class="QLabel" name="finalAnswerLabel">
       <property name="geometry">
        <rect>
-        <x>225</x>
-        <y>450</y>
-        <width>130</width>
+        <x>360</x>
+        <y>565</y>
+        <width>110</width>
         <height>25</height>
        </rect>
       </property>
       <property name="text">
-       <string>Final Binary Number:</string>
+       <string>Final Answer:</string>
       </property>
       <property name="alignment">
-       <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+       <set>Qt::AlignmentFlag::AlignCenter</set>
       </property>
      </widget>
      <widget class="QLineEdit" name="finalAnswerLine">
       <property name="geometry">
        <rect>
         <x>360</x>
-        <y>450</y>
+        <y>590</y>
         <width>110</width>
         <height>25</height>
        </rect>
@@ -690,10 +690,10 @@ QTableWidget::item:!selected:hover {
      <widget class="QPushButton" name="decToBinToExplainButton">
       <property name="geometry">
        <rect>
-        <x>30</x>
-        <y>510</y>
-        <width>201</width>
-        <height>131</height>
+        <x>50</x>
+        <y>590</y>
+        <width>200</width>
+        <height>130</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -722,10 +722,10 @@ QTableWidget::item:!selected:hover {
      <widget class="QPushButton" name="checkAnswersButton">
       <property name="geometry">
        <rect>
-        <x>570</x>
-        <y>520</y>
-        <width>201</width>
-        <height>131</height>
+        <x>580</x>
+        <y>590</y>
+        <width>200</width>
+        <height>130</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -757,10 +757,10 @@ QTableWidget::item:!selected:hover {
       </property>
       <property name="geometry">
        <rect>
-        <x>290</x>
-        <y>540</y>
-        <width>191</width>
-        <height>81</height>
+        <x>320</x>
+        <y>640</y>
+        <width>190</width>
+        <height>80</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -790,7 +790,7 @@ QTableWidget::item:!selected:hover {
       <property name="geometry">
        <rect>
         <x>360</x>
-        <y>480</y>
+        <y>615</y>
         <width>110</width>
         <height>20</height>
        </rect>
@@ -807,8 +807,8 @@ QTableWidget::item:!selected:hover {
      <widget class="QPushButton" name="binToDecToPracticeButton">
       <property name="geometry">
        <rect>
-        <x>570</x>
-        <y>440</y>
+        <x>580</x>
+        <y>540</y>
         <width>201</width>
         <height>181</height>
        </rect>
@@ -984,8 +984,8 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QPushButton" name="decToHexToPracticeButton">
       <property name="geometry">
        <rect>
-        <x>570</x>
-        <y>440</y>
+        <x>580</x>
+        <y>540</y>
         <width>201</width>
         <height>181</height>
        </rect>
@@ -1018,8 +1018,8 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QPushButton" name="hexToDecToPracticeButton">
       <property name="geometry">
        <rect>
-        <x>570</x>
-        <y>440</y>
+        <x>580</x>
+        <y>540</y>
         <width>201</width>
         <height>181</height>
        </rect>
@@ -1136,8 +1136,8 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QPushButton" name="binToHexToPracticeButton">
       <property name="geometry">
        <rect>
-        <x>570</x>
-        <y>440</y>
+        <x>580</x>
+        <y>540</y>
         <width>201</width>
         <height>181</height>
        </rect>
@@ -1170,8 +1170,8 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QPushButton" name="hexToBinToPracticeButton">
       <property name="geometry">
        <rect>
-        <x>570</x>
-        <y>440</y>
+        <x>580</x>
+        <y>540</y>
         <width>201</width>
         <height>181</height>
        </rect>
@@ -1385,10 +1385,10 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QPushButton" name="decToBinToPracticeButton">
       <property name="geometry">
        <rect>
-        <x>570</x>
-        <y>440</y>
-        <width>201</width>
-        <height>181</height>
+        <x>580</x>
+        <y>540</y>
+        <width>200</width>
+        <height>180</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -1419,10 +1419,10 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QPushButton" name="binToDecToExplainButton">
       <property name="geometry">
        <rect>
-        <x>30</x>
-        <y>510</y>
-        <width>201</width>
-        <height>131</height>
+        <x>50</x>
+        <y>590</y>
+        <width>200</width>
+        <height>130</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -1682,10 +1682,10 @@ QTableWidget::item:!selected:hover {
      <widget class="QPushButton" name="hexToDecToExplainButton">
       <property name="geometry">
        <rect>
-        <x>30</x>
-        <y>510</y>
-        <width>201</width>
-        <height>131</height>
+        <x>50</x>
+        <y>590</y>
+        <width>200</width>
+        <height>130</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -1912,10 +1912,10 @@ QTableWidget::item:!selected:hover {
      <widget class="QPushButton" name="binToHexToExplainButton">
       <property name="geometry">
        <rect>
-        <x>30</x>
-        <y>510</y>
-        <width>201</width>
-        <height>131</height>
+        <x>50</x>
+        <y>590</y>
+        <width>200</width>
+        <height>130</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -1941,12 +1941,12 @@ QTableWidget::item:!selected:hover {
        <string>Back to Explanation!</string>
       </property>
      </widget>
-     <widget class="QTableWidget" name="binToHexConversionTable">
+     <widget class="QTableWidget" name="binToHex0To7ConversionTable">
       <property name="geometry">
        <rect>
-        <x>0</x>
-        <y>280</y>
-        <width>831</width>
+        <x>55</x>
+        <y>310</y>
+        <width>720</width>
         <height>50</height>
        </rect>
       </property>
@@ -1954,7 +1954,7 @@ QTableWidget::item:!selected:hover {
        <string notr="true">QTableWidget {
     background-color: transparent;
     color: black;
-    font-size: 12px;
+    font-size: 18px;
     font-family: Courier, monospace;
     font-weight: bold;
     gridline-color: black;
@@ -1965,7 +1965,7 @@ QTableWidget::item:!selected:hover {
 QHeaderView::section {
     background-color: black;
     color: white;
-    font-size: 12px;
+    font-size: 18px;
     font-family: Courier, monospace;
     font-weight: bold;
     padding: 5px;
@@ -2001,7 +2001,7 @@ QTableWidget::item:!selected:hover {
        <number>2</number>
       </property>
       <property name="columnCount">
-       <number>16</number>
+       <number>8</number>
       </property>
       <attribute name="horizontalHeaderVisible">
        <bool>false</bool>
@@ -2010,7 +2010,7 @@ QTableWidget::item:!selected:hover {
        <number>30</number>
       </attribute>
       <attribute name="horizontalHeaderDefaultSectionSize">
-       <number>40</number>
+       <number>65</number>
       </attribute>
       <attribute name="verticalHeaderVisible">
        <bool>true</bool>
@@ -2052,6 +2052,286 @@ QTableWidget::item:!selected:hover {
       <column/>
       <column/>
       <column/>
+      <item row="0" column="0">
+       <property name="text">
+        <string>8</string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
+       </property>
+      </item>
+      <item row="0" column="1">
+       <property name="text">
+        <string>9</string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
+       </property>
+      </item>
+      <item row="0" column="2">
+       <property name="text">
+        <string>A</string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
+       </property>
+      </item>
+      <item row="0" column="3">
+       <property name="text">
+        <string>B</string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
+       </property>
+      </item>
+      <item row="0" column="4">
+       <property name="text">
+        <string>C</string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
+       </property>
+      </item>
+      <item row="0" column="5">
+       <property name="text">
+        <string>D</string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
+       </property>
+      </item>
+      <item row="0" column="6">
+       <property name="text">
+        <string>E</string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
+       </property>
+      </item>
+      <item row="0" column="7">
+       <property name="text">
+        <string>F</string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
+       </property>
+      </item>
+      <item row="1" column="0">
+       <property name="text">
+        <string>1000</string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
+       </property>
+      </item>
+      <item row="1" column="1">
+       <property name="text">
+        <string>1001</string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
+       </property>
+      </item>
+      <item row="1" column="2">
+       <property name="text">
+        <string>1010</string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
+       </property>
+      </item>
+      <item row="1" column="3">
+       <property name="text">
+        <string>1011</string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
+       </property>
+      </item>
+      <item row="1" column="4">
+       <property name="text">
+        <string>1100</string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
+       </property>
+      </item>
+      <item row="1" column="5">
+       <property name="text">
+        <string>1101</string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
+       </property>
+      </item>
+      <item row="1" column="6">
+       <property name="text">
+        <string>1110</string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
+       </property>
+      </item>
+      <item row="1" column="7">
+       <property name="text">
+        <string>1111</string>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+       <property name="flags">
+        <set>NoItemFlags</set>
+       </property>
+      </item>
+     </widget>
+     <widget class="QTableWidget" name="binToHex8To15ConversionTable">
+      <property name="geometry">
+       <rect>
+        <x>55</x>
+        <y>230</y>
+        <width>720</width>
+        <height>50</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QTableWidget {
+    background-color: transparent;
+    color: black;
+    font-size: 18px;
+    font-family: Courier, monospace;
+    font-weight: bold;
+    gridline-color: black;
+    selection-background-color: #cccccc;
+    selection-color: black;
+    border: none;
+}
+QHeaderView::section {
+    background-color: black;
+    color: white;
+    font-size: 18px;
+    font-family: Courier, monospace;
+    font-weight: bold;
+    padding: 5px;
+    border: 1px solid black;
+}
+
+QTableWidget::item {
+    border: 1px solid black;
+    padding: 5px;
+	background-color: white;
+}
+
+QTableWidget::item:!selected:hover {
+    background-color: #f2f2f2;
+}</string>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::Shape::StyledPanel</enum>
+      </property>
+      <property name="verticalScrollBarPolicy">
+       <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum>
+      </property>
+      <property name="horizontalScrollBarPolicy">
+       <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum>
+      </property>
+      <property name="autoScroll">
+       <bool>true</bool>
+      </property>
+      <property name="showGrid">
+       <bool>true</bool>
+      </property>
+      <property name="rowCount">
+       <number>2</number>
+      </property>
+      <property name="columnCount">
+       <number>8</number>
+      </property>
+      <attribute name="horizontalHeaderVisible">
+       <bool>false</bool>
+      </attribute>
+      <attribute name="horizontalHeaderMinimumSectionSize">
+       <number>30</number>
+      </attribute>
+      <attribute name="horizontalHeaderDefaultSectionSize">
+       <number>65</number>
+      </attribute>
+      <attribute name="verticalHeaderVisible">
+       <bool>true</bool>
+      </attribute>
+      <attribute name="verticalHeaderDefaultSectionSize">
+       <number>25</number>
+      </attribute>
+      <row>
+       <property name="text">
+        <string>Hexadecimal</string>
+       </property>
+       <property name="font">
+        <font>
+         <bold>true</bold>
+        </font>
+       </property>
+       <property name="textAlignment">
+        <set>AlignTrailing|AlignVCenter</set>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string>Binary Conversion</string>
+       </property>
+       <property name="font">
+        <font>
+         <bold>true</bold>
+        </font>
+       </property>
+       <property name="textAlignment">
+        <set>AlignTrailing|AlignVCenter</set>
+       </property>
+      </row>
       <column/>
       <column/>
       <column/>
@@ -2148,94 +2428,6 @@ QTableWidget::item:!selected:hover {
         <set>NoItemFlags</set>
        </property>
       </item>
-      <item row="0" column="8">
-       <property name="text">
-        <string>8</string>
-       </property>
-       <property name="textAlignment">
-        <set>AlignCenter</set>
-       </property>
-       <property name="flags">
-        <set>NoItemFlags</set>
-       </property>
-      </item>
-      <item row="0" column="9">
-       <property name="text">
-        <string>9</string>
-       </property>
-       <property name="textAlignment">
-        <set>AlignCenter</set>
-       </property>
-       <property name="flags">
-        <set>NoItemFlags</set>
-       </property>
-      </item>
-      <item row="0" column="10">
-       <property name="text">
-        <string>A</string>
-       </property>
-       <property name="textAlignment">
-        <set>AlignCenter</set>
-       </property>
-       <property name="flags">
-        <set>NoItemFlags</set>
-       </property>
-      </item>
-      <item row="0" column="11">
-       <property name="text">
-        <string>B</string>
-       </property>
-       <property name="textAlignment">
-        <set>AlignCenter</set>
-       </property>
-       <property name="flags">
-        <set>NoItemFlags</set>
-       </property>
-      </item>
-      <item row="0" column="12">
-       <property name="text">
-        <string>C</string>
-       </property>
-       <property name="textAlignment">
-        <set>AlignCenter</set>
-       </property>
-       <property name="flags">
-        <set>NoItemFlags</set>
-       </property>
-      </item>
-      <item row="0" column="13">
-       <property name="text">
-        <string>D</string>
-       </property>
-       <property name="textAlignment">
-        <set>AlignCenter</set>
-       </property>
-       <property name="flags">
-        <set>NoItemFlags</set>
-       </property>
-      </item>
-      <item row="0" column="14">
-       <property name="text">
-        <string>E</string>
-       </property>
-       <property name="textAlignment">
-        <set>AlignCenter</set>
-       </property>
-       <property name="flags">
-        <set>NoItemFlags</set>
-       </property>
-      </item>
-      <item row="0" column="15">
-       <property name="text">
-        <string>F</string>
-       </property>
-       <property name="textAlignment">
-        <set>AlignCenter</set>
-       </property>
-       <property name="flags">
-        <set>NoItemFlags</set>
-       </property>
-      </item>
       <item row="1" column="0">
        <property name="text">
         <string>0000</string>
@@ -2324,104 +2516,16 @@ QTableWidget::item:!selected:hover {
         <set>NoItemFlags</set>
        </property>
       </item>
-      <item row="1" column="8">
-       <property name="text">
-        <string>1000</string>
-       </property>
-       <property name="textAlignment">
-        <set>AlignCenter</set>
-       </property>
-       <property name="flags">
-        <set>NoItemFlags</set>
-       </property>
-      </item>
-      <item row="1" column="9">
-       <property name="text">
-        <string>1001</string>
-       </property>
-       <property name="textAlignment">
-        <set>AlignCenter</set>
-       </property>
-       <property name="flags">
-        <set>NoItemFlags</set>
-       </property>
-      </item>
-      <item row="1" column="10">
-       <property name="text">
-        <string>1010</string>
-       </property>
-       <property name="textAlignment">
-        <set>AlignCenter</set>
-       </property>
-       <property name="flags">
-        <set>NoItemFlags</set>
-       </property>
-      </item>
-      <item row="1" column="11">
-       <property name="text">
-        <string>1011</string>
-       </property>
-       <property name="textAlignment">
-        <set>AlignCenter</set>
-       </property>
-       <property name="flags">
-        <set>NoItemFlags</set>
-       </property>
-      </item>
-      <item row="1" column="12">
-       <property name="text">
-        <string>1100</string>
-       </property>
-       <property name="textAlignment">
-        <set>AlignCenter</set>
-       </property>
-       <property name="flags">
-        <set>NoItemFlags</set>
-       </property>
-      </item>
-      <item row="1" column="13">
-       <property name="text">
-        <string>1101</string>
-       </property>
-       <property name="textAlignment">
-        <set>AlignCenter</set>
-       </property>
-       <property name="flags">
-        <set>NoItemFlags</set>
-       </property>
-      </item>
-      <item row="1" column="14">
-       <property name="text">
-        <string>1110</string>
-       </property>
-       <property name="textAlignment">
-        <set>AlignCenter</set>
-       </property>
-       <property name="flags">
-        <set>NoItemFlags</set>
-       </property>
-      </item>
-      <item row="1" column="15">
-       <property name="text">
-        <string>1111</string>
-       </property>
-       <property name="textAlignment">
-        <set>AlignCenter</set>
-       </property>
-       <property name="flags">
-        <set>NoItemFlags</set>
-       </property>
-      </item>
      </widget>
     </widget>
     <widget class="QWidget" name="hexToBinProblems">
      <widget class="QPushButton" name="hexToBinToExplainButton">
       <property name="geometry">
        <rect>
-        <x>30</x>
-        <y>510</y>
-        <width>201</width>
-        <height>131</height>
+        <x>50</x>
+        <y>590</y>
+        <width>200</width>
+        <height>130</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -2622,10 +2726,10 @@ QTableWidget::item:!selected:hover {
      <widget class="QPushButton" name="decToHexToExplainButton">
       <property name="geometry">
        <rect>
-        <x>30</x>
-        <y>510</y>
-        <width>201</width>
-        <height>131</height>
+        <x>50</x>
+        <y>590</y>
+        <width>200</width>
+        <height>130</height>
        </rect>
       </property>
       <property name="styleSheet">

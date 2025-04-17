@@ -228,6 +228,8 @@ void MainWindow::switchPageDBProblems() {
     ui->finalAnswerLine->setParent(ui->decToBinProblems);
     ui->toMainMenuButton->setParent(ui->decToBinProblems);
     ui->practiceProblemLabel->setParent(ui->decToBinProblems);
+    ui->feedbackLabel->setParent(ui->decToBinProblems);
+    ui->finalAnswerLabel->setParent(ui->decToBinProblems);
 
     ui->pages->setCurrentWidget(ui->decToBinProblems);
 }
@@ -246,6 +248,8 @@ void MainWindow::switchPageBDProblems() {
     ui->finalAnswerLine->setParent(ui->binToDecProblems);
     ui->toMainMenuButton->setParent(ui->binToDecProblems);
     ui->practiceProblemLabel->setParent(ui->binToDecProblems);
+    ui->feedbackLabel->setParent(ui->binToDecProblems);
+    ui->finalAnswerLabel->setParent(ui->binToDecProblems);
 
     ui->pages->setCurrentWidget(ui->binToDecProblems);
 }
@@ -264,6 +268,8 @@ void MainWindow::switchPageDHProblems() {
     ui->finalAnswerLine->setParent(ui->decToHexProblems);
     ui->toMainMenuButton->setParent(ui->decToHexProblems);
     ui->practiceProblemLabel->setParent(ui->decToHexProblems);
+    ui->feedbackLabel->setParent(ui->decToHexProblems);
+    ui->finalAnswerLabel->setParent(ui->decToHexProblems);
 
     ui->pages->setCurrentWidget(ui->decToHexProblems);
 }
@@ -282,6 +288,8 @@ void MainWindow::switchPageHDProblems() {
     ui->finalAnswerLine->setParent(ui->hexToDecProblems);
     ui->toMainMenuButton->setParent(ui->hexToDecProblems);
     ui->practiceProblemLabel->setParent(ui->hexToDecProblems);
+    ui->feedbackLabel->setParent(ui->hexToDecProblems);
+    ui->finalAnswerLabel->setParent(ui->hexToDecProblems);
 
     ui->pages->setCurrentWidget(ui->hexToDecProblems);
 }
@@ -301,6 +309,8 @@ void MainWindow::switchPageBHProblems() {
     ui->finalAnswerLine->setParent(ui->binToHexProblems);
     ui->toMainMenuButton->setParent(ui->binToHexProblems);
     ui->practiceProblemLabel->setParent(ui->binToHexProblems);
+    ui->feedbackLabel->setParent(ui->binToHexProblems);
+    ui->finalAnswerLabel->setParent(ui->binToHexProblems);
 
     ui->pages->setCurrentWidget(ui->binToHexProblems);
 }
@@ -319,6 +329,8 @@ void MainWindow::switchPageHBProblems() {
     ui->finalAnswerLine->setParent(ui->hexToBinProblems);
     ui->toMainMenuButton->setParent(ui->hexToBinProblems);
     ui->practiceProblemLabel->setParent(ui->hexToBinProblems);
+    ui->feedbackLabel->setParent(ui->hexToBinProblems);
+    ui->finalAnswerLabel->setParent(ui->hexToBinProblems);
 
     ui->pages->setCurrentWidget(ui->hexToBinProblems);
 }
