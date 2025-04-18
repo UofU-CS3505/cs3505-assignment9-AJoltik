@@ -27,12 +27,171 @@
      <bool>false</bool>
     </property>
     <property name="styleSheet">
-     <string notr="true"/>
+     <string notr="true">QWidget {
+	color: black;
+}</string>
     </property>
     <property name="currentIndex">
-     <number>3</number>
+     <number>0</number>
     </property>
     <widget class="QWidget" name="mainMenuPage">
+     <property name="palette">
+      <palette>
+       <active>
+        <colorrole role="WindowText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Text">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="ButtonText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Window">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>38</red>
+           <green>70</green>
+           <blue>83</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="PlaceholderText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="128">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+       </active>
+       <inactive>
+        <colorrole role="WindowText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Text">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="ButtonText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Window">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>38</red>
+           <green>70</green>
+           <blue>83</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="PlaceholderText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="128">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+       </inactive>
+       <disabled>
+        <colorrole role="WindowText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Text">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="ButtonText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Base">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>38</red>
+           <green>70</green>
+           <blue>83</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Window">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>38</red>
+           <green>70</green>
+           <blue>83</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="PlaceholderText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="128">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+       </disabled>
+      </palette>
+     </property>
+     <property name="autoFillBackground">
+      <bool>true</bool>
+     </property>
      <widget class="QPushButton" name="dbButton">
       <property name="geometry">
        <rect>
@@ -47,6 +206,17 @@
         <family>Tempus Sans ITC</family>
         <pointsize>20</pointsize>
        </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	background-color : #E9C46A;
+	border: 2px solid black;
+	border-radius: 10px;
+	padding: 5px;
+}
+QPushButton::hover {
+	background-color : #F4A261;
+}</string>
       </property>
       <property name="text">
        <string>Decimal to Binary</string>
@@ -67,6 +237,17 @@
         <pointsize>20</pointsize>
        </font>
       </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	background-color : #E9C46A;
+	border: 2px solid black;
+	border-radius: 10px;
+	padding: 5px;
+}
+QPushButton::hover {
+	background-color : #F4A261;
+}</string>
+      </property>
       <property name="text">
        <string>Binary to Decimal</string>
       </property>
@@ -85,6 +266,17 @@
         <family>Tempus Sans ITC</family>
         <pointsize>19</pointsize>
        </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	background-color : #E9C46A;
+	border: 2px solid black;
+	border-radius: 10px;
+	padding: 5px;
+}
+QPushButton::hover {
+	background-color : #F4A261;
+}</string>
       </property>
       <property name="text">
        <string>Decimal to Hexadecimal</string>
@@ -105,6 +297,17 @@
         <pointsize>19</pointsize>
        </font>
       </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	background-color : #E9C46A;
+	border: 2px solid black;
+	border-radius: 10px;
+	padding: 5px;
+}
+QPushButton::hover {
+	background-color : #F4A261;
+}</string>
+      </property>
       <property name="text">
        <string>Hexadecimal to Decimal</string>
       </property>
@@ -124,6 +327,17 @@
         <pointsize>20</pointsize>
        </font>
       </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	background-color : #E9C46A;
+	border: 2px solid black;
+	border-radius: 10px;
+	padding: 5px;
+}
+QPushButton::hover {
+	background-color : #F4A261;
+}</string>
+      </property>
       <property name="text">
        <string>Binary to Hexadecimal</string>
       </property>
@@ -142,6 +356,17 @@
         <family>Tempus Sans ITC</family>
         <pointsize>20</pointsize>
        </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	background-color : #E9C46A;
+	border: 2px solid black;
+	border-radius: 10px;
+	padding: 5px;
+}
+QPushButton::hover {
+	background-color : #F4A261;
+}</string>
       </property>
       <property name="text">
        <string>Hexadecimal to Binary</string>
@@ -164,6 +389,12 @@
         <bold>true</bold>
         <strikeout>false</strikeout>
        </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">border: 1px solid black;
+border-radius: 10px;
+padding: 1px;
+background-color : #2A9D8F;</string>
       </property>
       <property name="text">
        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;Numerical Conversion &lt;/p&gt;&lt;p align=&quot;center&quot;&gt;Educational App&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
@@ -193,6 +424,163 @@
      </widget>
     </widget>
     <widget class="QWidget" name="certificatePage">
+     <property name="palette">
+      <palette>
+       <active>
+        <colorrole role="WindowText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Text">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="ButtonText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Window">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>240</red>
+           <green>230</green>
+           <blue>140</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="PlaceholderText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="128">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+       </active>
+       <inactive>
+        <colorrole role="WindowText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Text">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="ButtonText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Window">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>240</red>
+           <green>230</green>
+           <blue>140</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="PlaceholderText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="128">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+       </inactive>
+       <disabled>
+        <colorrole role="WindowText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Text">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="ButtonText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Base">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>240</red>
+           <green>230</green>
+           <blue>140</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Window">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>240</red>
+           <green>230</green>
+           <blue>140</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="PlaceholderText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="128">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+       </disabled>
+      </palette>
+     </property>
+     <property name="autoFillBackground">
+      <bool>true</bool>
+     </property>
      <widget class="QLabel" name="certificateLabel">
       <property name="geometry">
        <rect>
@@ -208,6 +596,11 @@
         <pointsize>35</pointsize>
         <bold>true</bold>
        </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel  {
+	color : #005B96;
+}</string>
       </property>
       <property name="text">
        <string>CERTIFICATE OF ACHIEVEMENT</string>
@@ -234,14 +627,22 @@
       <property name="layoutDirection">
        <enum>Qt::LayoutDirection::LeftToRight</enum>
       </property>
+      <property name="styleSheet">
+       <string notr="true">QLineEdit {
+background-color : #F0E68C;
+}</string>
+      </property>
       <property name="inputMask">
        <string/>
       </property>
       <property name="text">
-       <string>Enter name here</string>
+       <string/>
       </property>
       <property name="alignment">
        <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+      <property name="placeholderText">
+       <string>Enter name here</string>
       </property>
      </widget>
      <widget class="QLabel" name="presentLabel">
@@ -258,6 +659,11 @@
         <family>Segoe UI</family>
         <pointsize>20</pointsize>
        </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel {
+color : orange;
+}</string>
       </property>
       <property name="text">
        <string>THIS CERTIFICATE IS PROUDLY PRESENTED TO</string>
@@ -279,6 +685,11 @@
        <font>
         <pointsize>15</pointsize>
        </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel {
+color : #097054;
+}</string>
       </property>
       <property name="text">
        <string>ON</string>
@@ -326,6 +737,11 @@
         <underline>true</underline>
        </font>
       </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel {
+color : #005B96;
+}</string>
+      </property>
       <property name="text">
        <string>A SPECIAL THANKS AND CONGRATULATIONS FROM THE CREATORS: </string>
       </property>
@@ -349,6 +765,11 @@
         <italic>true</italic>
        </font>
       </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel {
+color : #F6A600;
+}</string>
+      </property>
       <property name="text">
        <string>DREW FENTER,  JAMISON LAVANWAY, MATTHEW MATTAMANA, AJ MEES, ETHAN UROWSKY, AND ADAM WHEELER</string>
       </property>
@@ -371,6 +792,11 @@
         <pointsize>15</pointsize>
        </font>
       </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel {
+color : #00A3E0;
+}</string>
+      </property>
       <property name="text">
        <string>FOR COMPLETION OF THE NUMBER CONVERSION MODULES</string>
       </property>
@@ -386,6 +812,11 @@
         <width>141</width>
         <height>51</height>
        </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+background-color : lightblue;
+}</string>
       </property>
       <property name="text">
        <string>Save Certificate</string>
@@ -2821,6 +3252,17 @@ QTableWidget::item:!selected:hover {
       <height>31</height>
      </rect>
     </property>
+    <property name="styleSheet">
+     <string notr="true">QProgressBar {
+	border: 2px solid grey;
+	border-radius: 0px;
+	text-align: center; 
+} 
+QProgressBar::chunk {
+	background-color: #3add36;
+	width: 1px;
+}</string>
+    </property>
     <property name="maximum">
      <number>400</number>
     </property>
@@ -2838,7 +3280,7 @@ QTableWidget::item:!selected:hover {
      <x>0</x>
      <y>0</y>
      <width>831</width>
-     <height>26</height>
+     <height>21</height>
     </rect>
    </property>
   </widget>
