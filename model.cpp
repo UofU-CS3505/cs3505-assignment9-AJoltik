@@ -33,8 +33,11 @@ bool Model::checkAnswer(QString userInput, Module currentModule)
             }
             if (bdProblemsSolved == 3) {
                 emit moduleComplete(currentModule);
+                playCompleteModuleAudio();
             }
-            playCorrectAudio();
+            else{
+                playCorrectAudio();
+            }
             checkAllModulesComplete();
             updateProgressBarFor(currentModule);
             return true;
@@ -49,8 +52,11 @@ bool Model::checkAnswer(QString userInput, Module currentModule)
             }
             if (dbProblemsSolved == 3) {
                 emit moduleComplete(currentModule);
+                playCompleteModuleAudio();
             }
-            playCorrectAudio();
+            else{
+                playCorrectAudio();
+            }
             checkAllModulesComplete();
             updateProgressBarFor(currentModule);
             return true;
@@ -65,8 +71,11 @@ bool Model::checkAnswer(QString userInput, Module currentModule)
             }
             if (dhProblemsSolved == 3) {
                 emit moduleComplete(currentModule);
+                playCompleteModuleAudio();
             }
-            playCorrectAudio();
+            else{
+                playCorrectAudio();
+            }
             checkAllModulesComplete();
             updateProgressBarFor(currentModule);
             return true;
@@ -81,8 +90,11 @@ bool Model::checkAnswer(QString userInput, Module currentModule)
             }
             if (hdProblemsSolved == 3) {
                 emit moduleComplete(currentModule);
+                playCompleteModuleAudio();
             }
-            playCorrectAudio();
+            else{
+                playCorrectAudio();
+            }
             checkAllModulesComplete();
             updateProgressBarFor(currentModule);
             return true;
@@ -97,8 +109,11 @@ bool Model::checkAnswer(QString userInput, Module currentModule)
             }
             if (bhProblemsSolved == 3) {
                 emit moduleComplete(currentModule);
+                playCompleteModuleAudio();
             }
-            playCorrectAudio();
+            else{
+                playCorrectAudio();
+            }
             checkAllModulesComplete();
             updateProgressBarFor(currentModule);
             return true;
@@ -113,8 +128,11 @@ bool Model::checkAnswer(QString userInput, Module currentModule)
             }
             if (hbProblemsSolved == 3) {
                 emit moduleComplete(currentModule);
+                playCompleteModuleAudio();
             }
-            playCorrectAudio();
+            else{
+                playCorrectAudio();
+            }
             checkAllModulesComplete();
             updateProgressBarFor(currentModule);
             return true;
@@ -350,6 +368,10 @@ bool Model::checkAllModulesComplete()
     bool allModulesComplete = decToBinComplete && binToDecComplete && decToHexComplete
                               && hexToDecComplete && binToHexComplete && hexToBinComplete;
     if (allModulesComplete) {
+        correctAnswerPlayer->setSource(
+            QUrl("qrc:/correctAudio/"
+                 "victory-mario-series-hq-super-smash-bros.mp3"));
+        correctAnswerPlayer->play();
         emit allComplete();
         return true;
     }
@@ -361,6 +383,13 @@ void Model::playCompletedAudio()
     correctAnswerPlayer->setSource(
         QUrl("qrc:/correctAudio/"
              "congratulations-soldier-it-is-my-honor-to-bestow-upon-you-the-medal-of-heroes.mp3"));
+    correctAnswerPlayer->play();
+}
+
+void Model::playCompleteModuleAudio(){
+    correctAnswerPlayer->setSource(
+        QUrl("qrc:/correctAudio/"
+             "super-mario-bros_DhUAiGM.mp3"));
     correctAnswerPlayer->play();
 }
 

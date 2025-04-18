@@ -156,6 +156,11 @@ public:
     void playCorrectAudio();
 
     /**
+     * @brief plays the sound effect for a completed module.
+     */
+    void playCompleteModuleAudio();
+
+    /**
      * @brief checks to see if all modules are complete
      */
     bool checkAllModulesComplete();

@@ -57,6 +57,7 @@ QPushButton:hover {
     </property>
     <property name="currentIndex">
      <number>10</number>
+     <number>1</number>
     </property>
     <widget class="QWidget" name="mainMenuPage">
      <property name="palette">
@@ -512,6 +513,9 @@ background-color : #2A9D8F;</string>
            <red>38</red>
            <green>70</green>
            <blue>83</blue>
+           <red>245</red>
+           <green>245</green>
+           <blue>220</blue>
           </color>
          </brush>
         </colorrole>
@@ -539,6 +543,9 @@ background-color : #2A9D8F;</string>
            <red>38</red>
            <green>70</green>
            <blue>83</blue>
+           <red>245</red>
+           <green>245</green>
+           <blue>220</blue>
           </color>
          </brush>
         </colorrole>
@@ -548,6 +555,9 @@ background-color : #2A9D8F;</string>
            <red>38</red>
            <green>70</green>
            <blue>83</blue>
+           <red>245</red>
+           <green>245</green>
+           <blue>220</blue>
           </color>
          </brush>
         </colorrole>
@@ -577,6 +587,9 @@ background-color : #2A9D8F;</string>
            <red>38</red>
            <green>70</green>
            <blue>83</blue>
+           <red>245</red>
+           <green>245</green>
+           <blue>220</blue>
           </color>
          </brush>
         </colorrole>
@@ -604,6 +617,9 @@ background-color : #2A9D8F;</string>
            <red>38</red>
            <green>70</green>
            <blue>83</blue>
+           <red>245</red>
+           <green>245</green>
+           <blue>220</blue>
           </color>
          </brush>
         </colorrole>
@@ -613,6 +629,9 @@ background-color : #2A9D8F;</string>
            <red>38</red>
            <green>70</green>
            <blue>83</blue>
+           <red>245</red>
+           <green>245</green>
+           <blue>220</blue>
           </color>
          </brush>
         </colorrole>
@@ -642,6 +661,9 @@ background-color : #2A9D8F;</string>
            <red>38</red>
            <green>70</green>
            <blue>83</blue>
+           <red>245</red>
+           <green>245</green>
+           <blue>220</blue>
           </color>
          </brush>
         </colorrole>
@@ -669,6 +691,9 @@ background-color : #2A9D8F;</string>
            <red>38</red>
            <green>70</green>
            <blue>83</blue>
+           <red>245</red>
+           <green>245</green>
+           <blue>220</blue>
           </color>
          </brush>
         </colorrole>
@@ -678,6 +703,9 @@ background-color : #2A9D8F;</string>
            <red>38</red>
            <green>70</green>
            <blue>83</blue>
+           <red>245</red>
+           <green>245</green>
+           <blue>220</blue>
           </color>
          </brush>
         </colorrole>
@@ -696,6 +724,17 @@ background-color : #2A9D8F;</string>
      <property name="autoFillBackground">
       <bool>false</bool>
      </property>
+     <property name="styleSheet">
+      <string notr="true">QStackedWidget &gt; QWidget {
+    background-color: beige;
+	border: 3px solid black;
+}
+
+QLabel {
+	background-color: none;
+	border: none;
+}</string>
+     </property>
      <widget class="QLabel" name="certificateLabel">
       <property name="geometry">
        <rect>
@@ -708,13 +747,14 @@ background-color : #2A9D8F;</string>
       <property name="font">
        <font>
         <family>Segoe UI</family>
-        <pointsize>12</pointsize>
+        <pointsize>-1</pointsize>
         <bold>true</bold>
        </font>
       </property>
       <property name="styleSheet">
-       <string notr="true">QLabel  {
-	color : #005B96;
+       <string notr="true">QLabel {
+	font-size: 40px;
+	color: #00A3E0;
 }</string>
       </property>
       <property name="text">
@@ -772,12 +812,13 @@ background-color : #F0E68C;
       <property name="font">
        <font>
         <family>Segoe UI</family>
-        <pointsize>12</pointsize>
+        <pointsize>-1</pointsize>
        </font>
       </property>
       <property name="styleSheet">
        <string notr="true">QLabel {
 color : orange;
+font-size: 20px;
 }</string>
       </property>
       <property name="text">
@@ -799,12 +840,13 @@ color : orange;
       <property name="font">
        <font>
         <family>Segoe UI</family>
-        <pointsize>12</pointsize>
+        <pointsize>-1</pointsize>
        </font>
       </property>
       <property name="styleSheet">
        <string notr="true">QLabel {
 color : #097054;
+font-size: 20px;
 }</string>
       </property>
       <property name="text">
@@ -826,9 +868,14 @@ color : #097054;
       <property name="font">
        <font>
         <family>Segoe UI</family>
-        <pointsize>12</pointsize>
+        <pointsize>-1</pointsize>
         <bold>true</bold>
        </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel {
+font-size: 20px;
+}</string>
       </property>
       <property name="text">
        <string>Date</string>
@@ -877,13 +924,14 @@ color : #005B96;
       <property name="font">
        <font>
         <family>Segoe UI</family>
-        <pointsize>12</pointsize>
+        <pointsize>-1</pointsize>
         <italic>true</italic>
        </font>
       </property>
       <property name="styleSheet">
        <string notr="true">QLabel {
 color : #F6A600;
+font-size: 13px;
 }</string>
       </property>
       <property name="text">
@@ -930,9 +978,7 @@ color : #00A3E0;
        </rect>
       </property>
       <property name="styleSheet">
-       <string notr="true">QPushButton {
-background-color : lightblue;
-}</string>
+       <string notr="true"/>
       </property>
       <property name="text">
        <string>Save Certificate</string>
@@ -940,6 +986,11 @@ background-color : lightblue;
      </widget>
     </widget>
     <widget class="QWidget" name="decToBinProblems">
+     <property name="font">
+      <font>
+       <bold>false</bold>
+      </font>
+     </property>
      <property name="styleSheet">
       <string notr="true"/>
      </property>
@@ -1312,6 +1363,31 @@ QTableWidget::item:!selected:hover {
       </property>
       <property name="text">
        <string>Correctness box.</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="moduleCompleteLabel">
+      <property name="geometry">
+       <rect>
+        <x>230</x>
+        <y>460</y>
+        <width>371</width>
+        <height>81</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>Segoe UI</family>
+        <pointsize>-1</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: none; border: 5px solid yellow; font-size: 40px; color: yellow;</string>
+      </property>
+      <property name="text">
+       <string>MODULE COMPLETE</string>
       </property>
       <property name="alignment">
        <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -3051,6 +3127,8 @@ QProgressBar::chunk {
      <y>0</y>
      <width>781</width>
      <height>36</height>
+     <width>831</width>
+     <height>22</height>
     </rect>
    </property>
   </widget>

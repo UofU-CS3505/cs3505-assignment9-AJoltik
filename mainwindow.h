@@ -38,9 +38,6 @@ private:
 
     Module currentModule;
 
-    int originalX;
-    int originalY;
-
     QTimer cpButtonFlashTimer;
     bool isRed = false;
 
