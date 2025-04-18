@@ -30,7 +30,7 @@
      <string notr="true"/>
     </property>
     <property name="currentIndex">
-     <number>2</number>
+     <number>3</number>
     </property>
     <widget class="QWidget" name="mainMenuPage">
      <widget class="QPushButton" name="dbButton">
@@ -839,8 +839,8 @@ QTableWidget::item:!selected:hover {
      <widget class="QLabel" name="binToDecTitleLabel">
       <property name="geometry">
        <rect>
-        <x>160</x>
-        <y>-30</y>
+        <x>180</x>
+        <y>30</y>
         <width>591</width>
         <height>121</height>
        </rect>
@@ -856,7 +856,7 @@ QTableWidget::item:!selected:hover {
       <property name="geometry">
        <rect>
         <x>50</x>
-        <y>10</y>
+        <y>90</y>
         <width>801</width>
         <height>351</height>
        </rect>
@@ -868,8 +868,8 @@ QTableWidget::item:!selected:hover {
      <widget class="QLabel" name="binToDecExampleLabel">
       <property name="geometry">
        <rect>
-        <x>30</x>
-        <y>300</y>
+        <x>40</x>
+        <y>390</y>
         <width>391</width>
         <height>61</height>
        </rect>
@@ -882,7 +882,7 @@ QTableWidget::item:!selected:hover {
       <property name="geometry">
        <rect>
         <x>30</x>
-        <y>400</y>
+        <y>460</y>
         <width>351</width>
         <height>231</height>
        </rect>
@@ -894,8 +894,8 @@ QTableWidget::item:!selected:hover {
      <widget class="QLabel" name="binToDecExampleAnswerLabel">
       <property name="geometry">
        <rect>
-        <x>360</x>
-        <y>420</y>
+        <x>380</x>
+        <y>480</y>
         <width>201</width>
         <height>191</height>
        </rect>
@@ -909,8 +909,8 @@ QTableWidget::item:!selected:hover {
      <widget class="QLabel" name="decToHexTitleLabel">
       <property name="geometry">
        <rect>
-        <x>110</x>
-        <y>-20</y>
+        <x>130</x>
+        <y>40</y>
         <width>621</width>
         <height>121</height>
        </rect>
@@ -925,8 +925,8 @@ QTableWidget::item:!selected:hover {
      <widget class="QLabel" name="decToHexExplanationLabel">
       <property name="geometry">
        <rect>
-        <x>40</x>
-        <y>90</y>
+        <x>70</x>
+        <y>160</y>
         <width>691</width>
         <height>271</height>
        </rect>
@@ -941,8 +941,8 @@ QTableWidget::item:!selected:hover {
      <widget class="QLabel" name="decToHexExplanationChart">
       <property name="geometry">
        <rect>
-        <x>40</x>
-        <y>410</y>
+        <x>80</x>
+        <y>510</y>
         <width>291</width>
         <height>211</height>
        </rect>
@@ -964,8 +964,8 @@ QTableWidget::item:!selected:hover {
      <widget class="QLabel" name="decToHexExplanationAnswer">
       <property name="geometry">
        <rect>
-        <x>350</x>
-        <y>460</y>
+        <x>400</x>
+        <y>580</y>
         <width>131</width>
         <height>41</height>
        </rect>
@@ -1013,6 +1013,19 @@ li.checked::marker { content: &quot;\2612&quot;; }
        <string>Got it! Lets Practice! </string>
       </property>
      </widget>
+     <widget class="QLabel" name="label_2">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>450</y>
+        <width>521</width>
+        <height>71</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:16pt; font-weight:700;&quot;&gt;Example: Convert 1002 to Hexadecimal&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
+     </widget>
     </widget>
     <widget class="QWidget" name="hexToDecExplanationPage">
      <widget class="QPushButton" name="hexToDecToPracticeButton">
@@ -1051,7 +1064,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
       <property name="geometry">
        <rect>
         <x>170</x>
-        <y>20</y>
+        <y>40</y>
         <width>591</width>
         <height>121</height>
        </rect>
@@ -1066,8 +1079,8 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QLabel" name="hexToDecConvProcessLabel">
       <property name="geometry">
        <rect>
-        <x>30</x>
-        <y>120</y>
+        <x>50</x>
+        <y>170</y>
         <width>781</width>
         <height>281</height>
        </rect>
@@ -1085,8 +1098,8 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QLabel" name="hexToDecExplanationChart">
       <property name="geometry">
        <rect>
-        <x>70</x>
-        <y>440</y>
+        <x>60</x>
+        <y>490</y>
         <width>341</width>
         <height>211</height>
        </rect>
@@ -1108,21 +1121,21 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QLabel" name="hexToDecExampleLabel">
       <property name="geometry">
        <rect>
-        <x>100</x>
-        <y>420</y>
-        <width>171</width>
-        <height>51</height>
+        <x>70</x>
+        <y>450</y>
+        <width>491</width>
+        <height>81</height>
        </rect>
       </property>
       <property name="text">
-       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:14pt; font-weight:700;&quot;&gt;Example: 7C&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:16pt; font-weight:700;&quot;&gt;Example: Convert 7C to Decimal&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
       </property>
      </widget>
      <widget class="QLabel" name="hexToDecExplanationAnswerLabel">
       <property name="geometry">
        <rect>
         <x>420</x>
-        <y>450</y>
+        <y>500</y>
         <width>131</width>
         <height>251</height>
        </rect>
@@ -1202,8 +1215,8 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QLabel" name="hexToBinTitleLabel">
       <property name="geometry">
        <rect>
-        <x>110</x>
-        <y>30</y>
+        <x>130</x>
+        <y>40</y>
         <width>621</width>
         <height>121</height>
        </rect>
@@ -1218,8 +1231,8 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QLabel" name="hexToBinConversionChart">
       <property name="geometry">
        <rect>
-        <x>30</x>
-        <y>130</y>
+        <x>130</x>
+        <y>140</y>
         <width>771</width>
         <height>291</height>
        </rect>
@@ -1231,7 +1244,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QLabel" name="hexToBinExampleLabel">
       <property name="geometry">
        <rect>
-        <x>10</x>
+        <x>70</x>
         <y>440</y>
         <width>421</width>
         <height>41</height>
@@ -1244,7 +1257,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QLabel" name="hexToBinExampleConversionChart">
       <property name="geometry">
        <rect>
-        <x>10</x>
+        <x>70</x>
         <y>490</y>
         <width>311</width>
         <height>201</height>
@@ -1257,8 +1270,8 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QLabel" name="hexToBinExplanationAnswerLabel">
       <property name="geometry">
        <rect>
-        <x>340</x>
-        <y>510</y>
+        <x>380</x>
+        <y>520</y>
         <width>191</width>
         <height>151</height>
        </rect>
@@ -1275,9 +1288,9 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QLabel" name="decToBinTitleLabel">
       <property name="geometry">
        <rect>
-        <x>290</x>
-        <y>10</y>
-        <width>281</width>
+        <x>210</x>
+        <y>30</y>
+        <width>571</width>
         <height>121</height>
        </rect>
       </property>
@@ -1285,14 +1298,14 @@ li.checked::marker { content: &quot;\2612&quot;; }
        <string notr="true"/>
       </property>
       <property name="text">
-       <string>Decimal To Binary Explaination</string>
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:20pt; font-weight:700;&quot;&gt;Decimal To Binary Explanation&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
       </property>
      </widget>
      <widget class="QLabel" name="decToBinExampleChart">
       <property name="geometry">
        <rect>
         <x>30</x>
-        <y>420</y>
+        <y>460</y>
         <width>291</width>
         <height>211</height>
        </rect>
@@ -1349,10 +1362,10 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QLabel" name="decToBinExplanationLabel">
       <property name="geometry">
        <rect>
-        <x>40</x>
-        <y>90</y>
+        <x>30</x>
+        <y>130</y>
         <width>691</width>
-        <height>271</height>
+        <height>261</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -1360,6 +1373,9 @@ li.checked::marker { content: &quot;\2612&quot;; }
       </property>
       <property name="text">
        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;To convert a decimal number to binary&lt;/span&gt;, we use a method called &lt;span style=&quot; font-weight:700;&quot;&gt;successive division&lt;/span&gt;.&lt;br/&gt;&lt;br/&gt;We repeatedly divide the number by &lt;span style=&quot; font-weight:700;&quot;&gt;2&lt;/span&gt; and record the &lt;span style=&quot; font-weight:700;&quot;&gt;quotient &lt;/span&gt;and&lt;span style=&quot; font-weight:700;&quot;&gt; remainders&lt;/span&gt; at each step.&lt;br/&gt;&lt;br/&gt;The first division starts with the original decimal number. Each &lt;span style=&quot; font-weight:700;&quot;&gt;successive division&lt;/span&gt; uses the &lt;span style=&quot; font-weight:700;&quot;&gt;quotient&lt;/span&gt; from the previous step.&lt;br/&gt;&lt;br/&gt;This continues until the quotient becomes &lt;span style=&quot; font-weight:700;&quot;&gt;0&lt;/span&gt;.&lt;br/&gt;&lt;br/&gt;Finally, we read the remainders from &lt;span style=&quot; font-weight:700;&quot;&gt;bottom to top&lt;/span&gt; to get the binary equivalent of the original decimal number.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
+      <property name="wordWrap">
+       <bool>true</bool>
       </property>
      </widget>
      <widget class="QLabel" name="decToBinExampleAnswerLabel">
@@ -1412,6 +1428,19 @@ li.checked::marker { content: &quot;\2612&quot;; }
       </property>
       <property name="text">
        <string>Got it! Lets Practice! </string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>400</y>
+        <width>421</width>
+        <height>51</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:16pt; font-weight:700;&quot;&gt;Example: Convert 18 to Binary&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
       </property>
      </widget>
     </widget>
@@ -2016,7 +2045,7 @@ QTableWidget::item:!selected:hover {
        <bool>true</bool>
       </attribute>
       <attribute name="verticalHeaderDefaultSectionSize">
-       <number>25</number>
+       <number>30</number>
       </attribute>
       <row>
        <property name="text">
@@ -2304,7 +2333,7 @@ QTableWidget::item:!selected:hover {
        <bool>true</bool>
       </attribute>
       <attribute name="verticalHeaderDefaultSectionSize">
-       <number>25</number>
+       <number>30</number>
       </attribute>
       <row>
        <property name="text">
@@ -2809,7 +2838,7 @@ QTableWidget::item:!selected:hover {
      <x>0</x>
      <y>0</y>
      <width>831</width>
-     <height>17</height>
+     <height>26</height>
     </rect>
    </property>
   </widget>
