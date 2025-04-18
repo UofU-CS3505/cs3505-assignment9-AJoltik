@@ -27,25 +27,51 @@
      <bool>false</bool>
     </property>
     <property name="styleSheet">
-     <string notr="true"/>
+     <string notr="true">QStackedWidget &gt; QWidget {
+    background-color: #264653;
+}
+
+QLabel {
+font-family: &quot;Segoe UI&quot;;
+    font-size: 12pt;
+    border: 1px solid black;
+    border-radius: 10px;
+    padding: 1px;
+	color:black;
+    background-color: #2A9D8F;
+}
+
+QPushButton {
+font-family: &quot;Segoe UI&quot;;
+    font-size: 12pt;
+	color: black;
+    background-color: #E9C46A;
+    border: 2px solid black;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+QPushButton:hover {
+    background-color: #F4A261;
+}</string>
     </property>
     <property name="currentIndex">
-     <number>3</number>
+     <number>8</number>
     </property>
     <widget class="QWidget" name="mainMenuPage">
      <widget class="QPushButton" name="dbButton">
       <property name="geometry">
        <rect>
-        <x>120</x>
-        <y>278</y>
-        <width>271</width>
+        <x>80</x>
+        <y>280</y>
+        <width>311</width>
         <height>111</height>
        </rect>
       </property>
       <property name="font">
        <font>
-        <family>Tempus Sans ITC</family>
-        <pointsize>20</pointsize>
+        <family>Segoe UI</family>
+        <pointsize>12</pointsize>
        </font>
       </property>
       <property name="text">
@@ -56,15 +82,15 @@
       <property name="geometry">
        <rect>
         <x>420</x>
-        <y>278</y>
-        <width>291</width>
+        <y>280</y>
+        <width>311</width>
         <height>111</height>
        </rect>
       </property>
       <property name="font">
        <font>
-        <family>Tempus Sans ITC</family>
-        <pointsize>20</pointsize>
+        <family>Segoe UI</family>
+        <pointsize>12</pointsize>
        </font>
       </property>
       <property name="text">
@@ -74,16 +100,16 @@
      <widget class="QPushButton" name="dhButton">
       <property name="geometry">
        <rect>
-        <x>120</x>
+        <x>80</x>
         <y>418</y>
-        <width>271</width>
+        <width>311</width>
         <height>111</height>
        </rect>
       </property>
       <property name="font">
        <font>
-        <family>Tempus Sans ITC</family>
-        <pointsize>19</pointsize>
+        <family>Segoe UI</family>
+        <pointsize>12</pointsize>
        </font>
       </property>
       <property name="text">
@@ -95,14 +121,14 @@
        <rect>
         <x>420</x>
         <y>418</y>
-        <width>291</width>
+        <width>311</width>
         <height>111</height>
        </rect>
       </property>
       <property name="font">
        <font>
-        <family>Tempus Sans ITC</family>
-        <pointsize>19</pointsize>
+        <family>Segoe UI</family>
+        <pointsize>12</pointsize>
        </font>
       </property>
       <property name="text">
@@ -112,16 +138,16 @@
      <widget class="QPushButton" name="bhButton">
       <property name="geometry">
        <rect>
-        <x>120</x>
-        <y>570</y>
-        <width>271</width>
+        <x>420</x>
+        <y>560</y>
+        <width>311</width>
         <height>111</height>
        </rect>
       </property>
       <property name="font">
        <font>
-        <family>Tempus Sans ITC</family>
-        <pointsize>20</pointsize>
+        <family>Segoe UI</family>
+        <pointsize>12</pointsize>
        </font>
       </property>
       <property name="text">
@@ -131,16 +157,16 @@
      <widget class="QPushButton" name="hbButton">
       <property name="geometry">
        <rect>
-        <x>420</x>
-        <y>570</y>
-        <width>291</width>
+        <x>80</x>
+        <y>560</y>
+        <width>311</width>
         <height>111</height>
        </rect>
       </property>
       <property name="font">
        <font>
-        <family>Tempus Sans ITC</family>
-        <pointsize>20</pointsize>
+        <family>Segoe UI</family>
+        <pointsize>12</pointsize>
        </font>
       </property>
       <property name="text">
@@ -158,8 +184,8 @@
       </property>
       <property name="font">
        <font>
-        <family>SimSun</family>
-        <pointsize>27</pointsize>
+        <family>Segoe UI</family>
+        <pointsize>12</pointsize>
         <italic>false</italic>
         <bold>true</bold>
         <strikeout>false</strikeout>
@@ -183,7 +209,8 @@
       </property>
       <property name="font">
        <font>
-        <pointsize>15</pointsize>
+        <family>Segoe UI</family>
+        <pointsize>12</pointsize>
         <bold>true</bold>
        </font>
       </property>
@@ -205,7 +232,7 @@
       <property name="font">
        <font>
         <family>Segoe UI</family>
-        <pointsize>35</pointsize>
+        <pointsize>12</pointsize>
         <bold>true</bold>
        </font>
       </property>
@@ -256,7 +283,7 @@
       <property name="font">
        <font>
         <family>Segoe UI</family>
-        <pointsize>20</pointsize>
+        <pointsize>12</pointsize>
        </font>
       </property>
       <property name="text">
@@ -277,7 +304,8 @@
       </property>
       <property name="font">
        <font>
-        <pointsize>15</pointsize>
+        <family>Segoe UI</family>
+        <pointsize>12</pointsize>
        </font>
       </property>
       <property name="text">
@@ -298,8 +326,8 @@
       </property>
       <property name="font">
        <font>
-        <family>Segoe Script</family>
-        <pointsize>15</pointsize>
+        <family>Segoe UI</family>
+        <pointsize>12</pointsize>
         <bold>true</bold>
        </font>
       </property>
@@ -321,8 +349,8 @@
       </property>
       <property name="font">
        <font>
-        <family>Nirmala UI</family>
-        <pointsize>15</pointsize>
+        <family>Segoe UI</family>
+        <pointsize>12</pointsize>
         <underline>true</underline>
        </font>
       </property>
@@ -344,8 +372,8 @@
       </property>
       <property name="font">
        <font>
-        <family>Segoe Script</family>
-        <pointsize>8</pointsize>
+        <family>Segoe UI</family>
+        <pointsize>12</pointsize>
         <italic>true</italic>
        </font>
       </property>
@@ -368,7 +396,7 @@
       <property name="font">
        <font>
         <family>Segoe UI</family>
-        <pointsize>15</pointsize>
+        <pointsize>12</pointsize>
        </font>
       </property>
       <property name="text">
@@ -697,23 +725,7 @@ QTableWidget::item:!selected:hover {
        </rect>
       </property>
       <property name="styleSheet">
-       <string notr="true">
-    QPushButton {
-        background-color: #4CAF50;
-        color: white;
-        font-size: 16px;
-        font-weight: bold;
-        border-radius: 10px;
-        padding: 10px 20px;
-        border: none;
-    }
-    QPushButton:hover {
-        background-color: #45A049;
-    }
-    QPushButton:pressed {
-        background-color: #3e8e41;
-    }
-</string>
+       <string notr="true"/>
       </property>
       <property name="text">
        <string>Back to Explanation!</string>
@@ -729,23 +741,7 @@ QTableWidget::item:!selected:hover {
        </rect>
       </property>
       <property name="styleSheet">
-       <string notr="true">
-    QPushButton {
-        background-color: #4CAF50;
-        color: white;
-        font-size: 16px;
-        font-weight: bold;
-        border-radius: 10px;
-        padding: 10px 20px;
-        border: none;
-    }
-    QPushButton:hover {
-        background-color: #45A049;
-    }
-    QPushButton:pressed {
-        background-color: #3e8e41;
-    }
-</string>
+       <string notr="true"/>
       </property>
       <property name="text">
        <string>Check My Answers!</string>
@@ -807,30 +803,14 @@ QTableWidget::item:!selected:hover {
      <widget class="QPushButton" name="binToDecToPracticeButton">
       <property name="geometry">
        <rect>
-        <x>580</x>
-        <y>540</y>
+        <x>610</x>
+        <y>450</y>
         <width>201</width>
         <height>181</height>
        </rect>
       </property>
       <property name="styleSheet">
-       <string notr="true">
-    QPushButton {
-        background-color: #4CAF50;
-        color: white;
-        font-size: 16px;
-        font-weight: bold;
-        border-radius: 10px;
-        padding: 10px 20px;
-        border: none;
-    }
-    QPushButton:hover {
-        background-color: #45A049;
-    }
-    QPushButton:pressed {
-        background-color: #3e8e41;
-    }
-</string>
+       <string notr="true"/>
       </property>
       <property name="text">
        <string>Got it! Lets Practice! </string>
@@ -839,10 +819,10 @@ QTableWidget::item:!selected:hover {
      <widget class="QLabel" name="binToDecTitleLabel">
       <property name="geometry">
        <rect>
-        <x>180</x>
-        <y>30</y>
-        <width>591</width>
-        <height>121</height>
+        <x>220</x>
+        <y>60</y>
+        <width>411</width>
+        <height>91</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -855,23 +835,23 @@ QTableWidget::item:!selected:hover {
      <widget class="QLabel" name="binToDecExplanationLabel">
       <property name="geometry">
        <rect>
-        <x>50</x>
-        <y>90</y>
-        <width>801</width>
-        <height>351</height>
+        <x>120</x>
+        <y>160</y>
+        <width>611</width>
+        <height>231</height>
        </rect>
       </property>
       <property name="text">
-       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a name=&quot;docs-internal-guid-cd0e9d7d-7fff-9b33-e734-9b3939dc85d1&quot;/&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; color:#000000; background-color:transparent;&quot;&gt;B&lt;/span&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; color:#000000; background-color:transparent;&quot;&gt;inary is &lt;/span&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; font-weight:700; color:#000000; background-color:transparent;&quot;&gt;base 2&lt;/span&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; color:#000000; background-color:transparent;&quot;&gt;, meaning each digit (bit) represents a &lt;/span&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; font-weight:700; color:#000000; background-color:transparent;&quot;&gt;power of 2&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; font-weight:700; color:#000000; background-color:transparent;&quot;&gt;To convert binary to decimal:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; font-weight:700; color:#000000; background-color:transparent;&quot;&gt;1. &lt;/span&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; color:#000000; background-color:transparent;&quot;&gt;Write the powers of 2 under each binary digit, starting from the right with 2^0, then 2^1, 2^2, &lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; color:#000000; background-color:transparent;&quot;&gt;and so on.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; font-weight:700; color:#000000; background-color:transparent;&quot;&gt;2.&lt;/span&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; color:#000000; background-color:transparent;&quot;&gt; Multiply each binary digit by its corresponding power of 2.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; font-weight:700; color:#000000; background-color:transparent;&quot;&gt;3.&lt;/span&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; color:#000000; background-color:transparent;&quot;&gt; Add all the results together. The total is the decimal equivalent.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a name=&quot;docs-internal-guid-cd0e9d7d-7fff-9b33-e734-9b3939dc85d1&quot;/&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; color:#000000; background-color:transparent;&quot;&gt;B&lt;/span&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; color:#000000; background-color:transparent;&quot;&gt;inary is &lt;/span&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; font-weight:700; color:#000000; background-color:transparent;&quot;&gt;base 2&lt;/span&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; color:#000000; background-color:transparent;&quot;&gt;, meaning each digit (bit) represents a &lt;/span&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; font-weight:700; color:#000000; background-color:transparent;&quot;&gt;power of 2&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; font-weight:700; color:#000000; background-color:transparent;&quot;&gt;To convert binary to decimal:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; font-weight:700; color:#000000; background-color:transparent;&quot;&gt;1. &lt;/span&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; color:#000000; background-color:transparent;&quot;&gt;Write the powers of 2 under each binary digit, starting from the right with 2&lt;/span&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; color:#000000; background-color:transparent; vertical-align:super;&quot;&gt;0&lt;/span&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; color:#000000; background-color:transparent;&quot;&gt;, then 2&lt;/span&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; color:#000000; background-color:transparent; vertical-align:super;&quot;&gt;1&lt;/span&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; color:#000000; background-color:transparent;&quot;&gt;, 2&lt;/span&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; color:#000000; background-color:transparent; vertical-align:super;&quot;&gt;2&lt;/span&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; color:#000000; background-color:transparent;&quot;&gt;, &lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; color:#000000; background-color:transparent;&quot;&gt;and so on.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; font-weight:700; color:#000000; background-color:transparent;&quot;&gt;2.&lt;/span&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; color:#000000; background-color:transparent;&quot;&gt; Multiply each binary digit by its corresponding power of 2.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; font-weight:700; color:#000000; background-color:transparent;&quot;&gt;3.&lt;/span&gt;&lt;span style=&quot; font-family:'Arial','sans-serif'; font-size:11pt; color:#000000; background-color:transparent;&quot;&gt; Add all the results together. The total is the decimal equivalent.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
       </property>
      </widget>
      <widget class="QLabel" name="binToDecExampleLabel">
       <property name="geometry">
        <rect>
         <x>40</x>
-        <y>390</y>
-        <width>391</width>
-        <height>61</height>
+        <y>400</y>
+        <width>321</width>
+        <height>41</height>
        </rect>
       </property>
       <property name="text">
@@ -882,20 +862,20 @@ QTableWidget::item:!selected:hover {
       <property name="geometry">
        <rect>
         <x>30</x>
-        <y>460</y>
-        <width>351</width>
-        <height>231</height>
+        <y>450</y>
+        <width>341</width>
+        <height>211</height>
        </rect>
       </property>
       <property name="text">
-       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;table border=&quot;1&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;0&quot; cellpadding=&quot;8&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Binary Digit&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Power of 2&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Result to Add&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;1&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;2^3&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;1x2^3 = 8&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;2^2&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;0x2^2 = 0&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;1&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;2^1&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;1x2^1 = 2&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;1&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;2^0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;1x2^0 = 1&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</string>
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;table border=&quot;1&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;0&quot; cellpadding=&quot;8&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Binary Digit&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Power of 2&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Result to Add&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tr&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;1&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;2&lt;span style=&quot; vertical-align:super;&quot;&gt;3&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;1x2&lt;span style=&quot; vertical-align:super;&quot;&gt;3&lt;/span&gt; = 8&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;2&lt;span style=&quot; vertical-align:super;&quot;&gt;2&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;0x2&lt;span style=&quot; vertical-align:super;&quot;&gt;2&lt;/span&gt; = 0&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;1&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;2&lt;span style=&quot; vertical-align:super;&quot;&gt;1&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;1x2&lt;span style=&quot; vertical-align:super;&quot;&gt;1&lt;/span&gt; = 2&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;1&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;2&lt;span style=&quot; vertical-align:super;&quot;&gt;0&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;1x2&lt;span style=&quot; vertical-align:super;&quot;&gt;0&lt;/span&gt; = 1&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</string>
       </property>
      </widget>
      <widget class="QLabel" name="binToDecExampleAnswerLabel">
       <property name="geometry">
        <rect>
-        <x>380</x>
-        <y>480</y>
+        <x>390</x>
+        <y>450</y>
         <width>201</width>
         <height>191</height>
        </rect>
@@ -909,10 +889,10 @@ QTableWidget::item:!selected:hover {
      <widget class="QLabel" name="decToHexTitleLabel">
       <property name="geometry">
        <rect>
-        <x>130</x>
-        <y>40</y>
-        <width>621</width>
-        <height>121</height>
+        <x>70</x>
+        <y>70</y>
+        <width>491</width>
+        <height>51</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -926,9 +906,9 @@ QTableWidget::item:!selected:hover {
       <property name="geometry">
        <rect>
         <x>70</x>
-        <y>160</y>
-        <width>691</width>
-        <height>271</height>
+        <y>150</y>
+        <width>751</width>
+        <height>261</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -941,7 +921,7 @@ QTableWidget::item:!selected:hover {
      <widget class="QLabel" name="decToHexExplanationChart">
       <property name="geometry">
        <rect>
-        <x>80</x>
+        <x>70</x>
         <y>510</y>
         <width>291</width>
         <height>211</height>
@@ -991,23 +971,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
        </rect>
       </property>
       <property name="styleSheet">
-       <string notr="true">
-    QPushButton {
-        background-color: #4CAF50;
-        color: white;
-        font-size: 16px;
-        font-weight: bold;
-        border-radius: 10px;
-        padding: 10px 20px;
-        border: none;
-    }
-    QPushButton:hover {
-        background-color: #45A049;
-    }
-    QPushButton:pressed {
-        background-color: #3e8e41;
-    }
-</string>
+       <string notr="true"/>
       </property>
       <property name="text">
        <string>Got it! Lets Practice! </string>
@@ -1016,10 +980,10 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QLabel" name="label_2">
       <property name="geometry">
        <rect>
-        <x>20</x>
-        <y>450</y>
-        <width>521</width>
-        <height>71</height>
+        <x>70</x>
+        <y>430</y>
+        <width>411</width>
+        <height>51</height>
        </rect>
       </property>
       <property name="text">
@@ -1031,30 +995,14 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QPushButton" name="hexToDecToPracticeButton">
       <property name="geometry">
        <rect>
-        <x>580</x>
-        <y>540</y>
+        <x>590</x>
+        <y>490</y>
         <width>201</width>
         <height>181</height>
        </rect>
       </property>
       <property name="styleSheet">
-       <string notr="true">
-    QPushButton {
-        background-color: #4CAF50;
-        color: white;
-        font-size: 16px;
-        font-weight: bold;
-        border-radius: 10px;
-        padding: 10px 20px;
-        border: none;
-    }
-    QPushButton:hover {
-        background-color: #45A049;
-    }
-    QPushButton:pressed {
-        background-color: #3e8e41;
-    }
-</string>
+       <string notr="true"/>
       </property>
       <property name="text">
        <string>Got it! Lets Practice! </string>
@@ -1063,10 +1011,10 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QLabel" name="hexToDecTitleLabel">
       <property name="geometry">
        <rect>
-        <x>170</x>
-        <y>40</y>
-        <width>591</width>
-        <height>121</height>
+        <x>40</x>
+        <y>60</y>
+        <width>491</width>
+        <height>61</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -1079,10 +1027,10 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QLabel" name="hexToDecConvProcessLabel">
       <property name="geometry">
        <rect>
-        <x>50</x>
-        <y>170</y>
-        <width>781</width>
-        <height>281</height>
+        <x>40</x>
+        <y>130</y>
+        <width>641</width>
+        <height>331</height>
        </rect>
       </property>
       <property name="text">
@@ -1098,10 +1046,10 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QLabel" name="hexToDecExplanationChart">
       <property name="geometry">
        <rect>
-        <x>60</x>
-        <y>490</y>
-        <width>341</width>
-        <height>211</height>
+        <x>30</x>
+        <y>540</y>
+        <width>351</width>
+        <height>151</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -1115,16 +1063,19 @@ li.checked::marker { content: &quot;\2612&quot;; }
        <number>1</number>
       </property>
       <property name="text">
-       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;table border=&quot;1&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;0&quot; cellpadding=&quot;8&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Hex Number&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Power of 16&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Result to Add&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;7&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;16^1&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;7X16 = 112&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;C (12)&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;16^0&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;12X1 = 12&lt;/p&gt;&lt;/td&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</string>
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;table border=&quot;1&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px;&quot; cellspacing=&quot;0&quot; cellpadding=&quot;8&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Hex Number&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Power of 16&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Result to Add&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tr&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;7&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;16&lt;span style=&quot; vertical-align:super;&quot;&gt;1&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;7X16 = 112&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;C (12)&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;16&lt;span style=&quot; vertical-align:super;&quot;&gt;0&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p align=&quot;center&quot;&gt;12X1 = 12&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
       </property>
      </widget>
      <widget class="QLabel" name="hexToDecExampleLabel">
       <property name="geometry">
        <rect>
-        <x>70</x>
-        <y>450</y>
-        <width>491</width>
-        <height>81</height>
+        <x>30</x>
+        <y>470</y>
+        <width>351</width>
+        <height>61</height>
        </rect>
       </property>
       <property name="text">
@@ -1135,9 +1086,9 @@ li.checked::marker { content: &quot;\2612&quot;; }
       <property name="geometry">
        <rect>
         <x>420</x>
-        <y>500</y>
-        <width>131</width>
-        <height>251</height>
+        <y>560</y>
+        <width>141</width>
+        <height>111</height>
        </rect>
       </property>
       <property name="text">
@@ -1149,33 +1100,43 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QPushButton" name="binToHexToPracticeButton">
       <property name="geometry">
        <rect>
-        <x>580</x>
-        <y>540</y>
+        <x>590</x>
+        <y>520</y>
         <width>201</width>
         <height>181</height>
        </rect>
       </property>
       <property name="styleSheet">
-       <string notr="true">
-    QPushButton {
-        background-color: #4CAF50;
-        color: white;
-        font-size: 16px;
-        font-weight: bold;
-        border-radius: 10px;
-        padding: 10px 20px;
-        border: none;
-    }
-    QPushButton:hover {
-        background-color: #45A049;
-    }
-    QPushButton:pressed {
-        background-color: #3e8e41;
-    }
-</string>
+       <string notr="true"/>
       </property>
       <property name="text">
        <string>Got it! Lets Practice! </string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_3">
+      <property name="geometry">
+       <rect>
+        <x>30</x>
+        <y>120</y>
+        <width>531</width>
+        <height>591</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;To convert binary to hexadecimal:&lt;/span&gt;&lt;/p&gt;&lt;ol style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Starting from the &lt;span style=&quot; font-weight:700;&quot;&gt;right&lt;/span&gt;, group the binary digits into sets of &lt;span style=&quot; font-weight:700;&quot;&gt;4 bits&lt;/span&gt;.&lt;br/&gt;If the number of bits isn't a multiple of 4, &lt;span style=&quot; font-weight:700;&quot;&gt;pad the left with zeros&lt;/span&gt;. &lt;/li&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Example 1:&lt;/span&gt;&lt;br/&gt;Binary: &lt;span style=&quot; font-family:'Courier New'; font-weight:700; color:#ff0000;&quot;&gt;1101&lt;/span&gt;&lt;span style=&quot; font-family:'Courier New'; font-weight:700; color:#0000ff;&quot;&gt;0111&lt;/span&gt; → Groups: &lt;span style=&quot; font-family:'Courier New'; font-weight:700; color:#ff0000;&quot;&gt;1101&lt;/span&gt;&lt;span style=&quot; font-family:'Courier New'; font-weight:700; color:#0000ff;&quot;&gt;0111&lt;/span&gt;&lt;/p&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Convert each 4-bit group into its &lt;span style=&quot; font-weight:700;&quot;&gt;decimal equivalent&lt;/span&gt;:&lt;br/&gt;&lt;span style=&quot; font-family:'Courier New'; color:#ff0000;&quot;&gt;1101&lt;/span&gt; → &lt;span style=&quot; font-weight:700; color:#ff0000;&quot;&gt;13&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot; font-family:'Courier New'; color:#0000ff;&quot;&gt;0111&lt;/span&gt; → &lt;span style=&quot; font-weight:700; color:#0000ff;&quot;&gt;7&lt;/span&gt;&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Convert the decimal values into &lt;span style=&quot; font-weight:700;&quot;&gt;hexadecimal&lt;/span&gt;:&lt;br/&gt;&lt;span style=&quot; font-family:'Courier New'; color:#ff0000;&quot;&gt;13&lt;/span&gt; → &lt;span style=&quot; font-weight:700; color:#ff0000;&quot;&gt;D&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot; font-family:'Courier New'; color:#0000ff;&quot;&gt;7&lt;/span&gt; → &lt;span style=&quot; font-weight:700; color:#0000ff;&quot;&gt;7&lt;/span&gt;&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;So, &lt;/span&gt;&lt;span style=&quot; font-family:'Courier New'; font-weight:700; color:#ff0000;&quot;&gt;1101&lt;/span&gt;&lt;span style=&quot; font-family:'Courier New'; font-weight:700; color:#0000ff;&quot;&gt;0111&lt;/span&gt;&lt;span style=&quot; font-weight:700;&quot;&gt; in binary = &lt;/span&gt;&lt;span style=&quot; font-family:'Courier New'; font-weight:700; color:#ff0000;&quot;&gt;D&lt;/span&gt;&lt;span style=&quot; font-family:'Courier New'; font-weight:700; color:#0000ff;&quot;&gt;7&lt;/span&gt;&lt;span style=&quot; font-weight:700;&quot;&gt; in hexadecimal.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Example 2 (padding required):&lt;/span&gt;&lt;/p&gt;&lt;ol style=&quot;margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;&quot;&gt;&lt;li style=&quot; margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Binary: &lt;span style=&quot; font-family:'Courier New'; font-weight:700; color:#ff0000;&quot;&gt;101&lt;/span&gt;&lt;span style=&quot; font-family:'Courier New'; font-weight:700; color:#0000ff;&quot;&gt;1100&lt;/span&gt;&lt;br/&gt;Total bits = 7 → not a multiple of 4 → pad with one zero on the left:&lt;br/&gt;Padded Binary: &lt;span style=&quot; font-family:'Courier New'; font-weight:700; color:#ff0000;&quot;&gt;0101&lt;/span&gt;&lt;span style=&quot; font-family:'Courier New'; font-weight:700; color:#0000ff;&quot;&gt;1100&lt;/span&gt;&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Convert each 4-bit group into decimal:&lt;br/&gt;&lt;span style=&quot; font-family:'Courier New'; color:#ff0000;&quot;&gt;0101&lt;/span&gt; → &lt;span style=&quot; font-weight:700; color:#ff0000;&quot;&gt;5&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot; font-family:'Courier New'; color:#0000ff;&quot;&gt;1100&lt;/span&gt; → &lt;span style=&quot; font-weight:700; color:#0000ff;&quot;&gt;12&lt;/span&gt;&lt;/li&gt;&lt;li style=&quot; margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Convert to hexadecimal:&lt;br/&gt;&lt;span style=&quot; font-family:'Courier New'; color:#ff0000;&quot;&gt;5&lt;/span&gt; → &lt;span style=&quot; font-weight:700; color:#ff0000;&quot;&gt;5&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot; font-family:'Courier New'; color:#0000ff;&quot;&gt;12&lt;/span&gt; → &lt;span style=&quot; font-weight:700; color:#0000ff;&quot;&gt;C&lt;/span&gt;&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;So, &lt;/span&gt;&lt;span style=&quot; font-family:'Courier New'; font-weight:700; color:#ff0000;&quot;&gt;101&lt;/span&gt;&lt;span style=&quot; font-family:'Courier New'; font-weight:700; color:#0000ff;&quot;&gt;1100&lt;/span&gt;&lt;span style=&quot; font-weight:700;&quot;&gt; in binary = &lt;/span&gt;&lt;span style=&quot; font-family:'Courier New'; font-weight:700; color:#ff0000;&quot;&gt;5&lt;/span&gt;&lt;span style=&quot; font-family:'Courier New'; font-weight:700; color:#0000ff;&quot;&gt;C&lt;/span&gt;&lt;span style=&quot; font-weight:700;&quot;&gt; in hexadecimal.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_4">
+      <property name="geometry">
+       <rect>
+        <x>330</x>
+        <y>60</y>
+        <width>271</width>
+        <height>51</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Binary to Hexadecimal Explanation</string>
       </property>
      </widget>
     </widget>
@@ -1190,23 +1151,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
        </rect>
       </property>
       <property name="styleSheet">
-       <string notr="true">
-    QPushButton {
-        background-color: #4CAF50;
-        color: white;
-        font-size: 16px;
-        font-weight: bold;
-        border-radius: 10px;
-        padding: 10px 20px;
-        border: none;
-    }
-    QPushButton:hover {
-        background-color: #45A049;
-    }
-    QPushButton:pressed {
-        background-color: #3e8e41;
-    }
-</string>
+       <string notr="true"/>
       </property>
       <property name="text">
        <string>Got it! Lets Practice! </string>
@@ -1215,10 +1160,10 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QLabel" name="hexToBinTitleLabel">
       <property name="geometry">
        <rect>
-        <x>130</x>
-        <y>40</y>
-        <width>621</width>
-        <height>121</height>
+        <x>40</x>
+        <y>60</y>
+        <width>481</width>
+        <height>51</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -1231,9 +1176,9 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QLabel" name="hexToBinConversionChart">
       <property name="geometry">
        <rect>
-        <x>130</x>
-        <y>140</y>
-        <width>771</width>
+        <x>40</x>
+        <y>130</y>
+        <width>551</width>
         <height>291</height>
        </rect>
       </property>
@@ -1244,7 +1189,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QLabel" name="hexToBinExampleLabel">
       <property name="geometry">
        <rect>
-        <x>70</x>
+        <x>40</x>
         <y>440</y>
         <width>421</width>
         <height>41</height>
@@ -1257,8 +1202,8 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QLabel" name="hexToBinExampleConversionChart">
       <property name="geometry">
        <rect>
-        <x>70</x>
-        <y>490</y>
+        <x>40</x>
+        <y>500</y>
         <width>311</width>
         <height>201</height>
        </rect>
@@ -1283,15 +1228,15 @@ li.checked::marker { content: &quot;\2612&quot;; }
     </widget>
     <widget class="QWidget" name="decToBinExplanationPage">
      <property name="styleSheet">
-      <string notr="true">background-color: white;</string>
+      <string notr="true"/>
      </property>
      <widget class="QLabel" name="decToBinTitleLabel">
       <property name="geometry">
        <rect>
         <x>210</x>
-        <y>30</y>
-        <width>571</width>
-        <height>121</height>
+        <y>60</y>
+        <width>421</width>
+        <height>71</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -1306,7 +1251,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
        <rect>
         <x>30</x>
         <y>460</y>
-        <width>291</width>
+        <width>321</width>
         <height>211</height>
        </rect>
       </property>
@@ -1363,9 +1308,9 @@ li.checked::marker { content: &quot;\2612&quot;; }
       <property name="geometry">
        <rect>
         <x>30</x>
-        <y>130</y>
+        <y>160</y>
         <width>691</width>
-        <height>261</height>
+        <height>231</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -1381,8 +1326,8 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QLabel" name="decToBinExampleAnswerLabel">
       <property name="geometry">
        <rect>
-        <x>340</x>
-        <y>510</y>
+        <x>380</x>
+        <y>530</y>
         <width>131</width>
         <height>41</height>
        </rect>
@@ -1408,23 +1353,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
        </rect>
       </property>
       <property name="styleSheet">
-       <string notr="true">
-    QPushButton {
-        background-color: #4CAF50;
-        color: white;
-        font-size: 16px;
-        font-weight: bold;
-        border-radius: 10px;
-        padding: 10px 20px;
-        border: none;
-    }
-    QPushButton:hover {
-        background-color: #45A049;
-    }
-    QPushButton:pressed {
-        background-color: #3e8e41;
-    }
-</string>
+       <string notr="true"/>
       </property>
       <property name="text">
        <string>Got it! Lets Practice! </string>
@@ -1433,7 +1362,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <widget class="QLabel" name="label">
       <property name="geometry">
        <rect>
-        <x>40</x>
+        <x>30</x>
         <y>400</y>
         <width>421</width>
         <height>51</height>
@@ -1455,23 +1384,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
        </rect>
       </property>
       <property name="styleSheet">
-       <string notr="true">
-    QPushButton {
-        background-color: #4CAF50;
-        color: white;
-        font-size: 16px;
-        font-weight: bold;
-        border-radius: 10px;
-        padding: 10px 20px;
-        border: none;
-    }
-    QPushButton:hover {
-        background-color: #45A049;
-    }
-    QPushButton:pressed {
-        background-color: #3e8e41;
-    }
-</string>
+       <string notr="true"/>
       </property>
       <property name="text">
        <string>Back to Explanation!</string>
@@ -1705,6 +1618,19 @@ QTableWidget::item:!selected:hover {
         <set>NoItemFlags</set>
        </property>
       </item>
+     </widget>
+     <widget class="QLabel" name="label_5">
+      <property name="geometry">
+       <rect>
+        <x>300</x>
+        <y>90</y>
+        <width>261</width>
+        <height>51</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Binary To Decimal Practice Problem</string>
+      </property>
      </widget>
     </widget>
     <widget class="QWidget" name="hexToDecProblems">
@@ -1948,23 +1874,7 @@ QTableWidget::item:!selected:hover {
        </rect>
       </property>
       <property name="styleSheet">
-       <string notr="true">
-    QPushButton {
-        background-color: #4CAF50;
-        color: white;
-        font-size: 16px;
-        font-weight: bold;
-        border-radius: 10px;
-        padding: 10px 20px;
-        border: none;
-    }
-    QPushButton:hover {
-        background-color: #45A049;
-    }
-    QPushButton:pressed {
-        background-color: #3e8e41;
-    }
-</string>
+       <string notr="true"/>
       </property>
       <property name="text">
        <string>Back to Explanation!</string>
@@ -2558,23 +2468,7 @@ QTableWidget::item:!selected:hover {
        </rect>
       </property>
       <property name="styleSheet">
-       <string notr="true">
-    QPushButton {
-        background-color: #4CAF50;
-        color: white;
-        font-size: 16px;
-        font-weight: bold;
-        border-radius: 10px;
-        padding: 10px 20px;
-        border: none;
-    }
-    QPushButton:hover {
-        background-color: #45A049;
-    }
-    QPushButton:pressed {
-        background-color: #3e8e41;
-    }
-</string>
+       <string notr="true"/>
       </property>
       <property name="text">
        <string>Back to Explanation!</string>
@@ -2762,23 +2656,7 @@ QTableWidget::item:!selected:hover {
        </rect>
       </property>
       <property name="styleSheet">
-       <string notr="true">
-    QPushButton {
-        background-color: #4CAF50;
-        color: white;
-        font-size: 16px;
-        font-weight: bold;
-        border-radius: 10px;
-        padding: 10px 20px;
-        border: none;
-    }
-    QPushButton:hover {
-        background-color: #45A049;
-    }
-    QPushButton:pressed {
-        background-color: #3e8e41;
-    }
-</string>
+       <string notr="true"/>
       </property>
       <property name="text">
        <string>Back to Explanation!</string>
@@ -2838,7 +2716,7 @@ QTableWidget::item:!selected:hover {
      <x>0</x>
      <y>0</y>
      <width>831</width>
-     <height>26</height>
+     <height>21</height>
     </rect>
    </property>
   </widget>

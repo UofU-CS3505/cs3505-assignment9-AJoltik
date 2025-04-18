@@ -1,13 +1,17 @@
 #include "mainwindow.h"
-#include "ui_mainwindow.h"
 #include <QDate>
+#include <QFileDialog>
 #include <QPalette>
 #include <QPixmap>
-#include <QFileDialog>
+#include "ui_mainwindow.h"
 
 MainWindow::MainWindow(Model *model, QWidget *parent)
-    : QMainWindow(parent), ui(new Ui::MainWindow), model(model),
-    progressBarWorld(b2Vec2(0.0f, -10.0f)), progressBarWorldUpdateTimer() {
+    : QMainWindow(parent)
+    , ui(new Ui::MainWindow)
+    , model(model)
+    , progressBarWorld(b2Vec2(0.0f, -10.0f))
+    , progressBarWorldUpdateTimer()
+{
     ui->setupUi(this);
     ui->pages->setCurrentWidget(ui->mainMenuPage);
 
@@ -18,18 +22,26 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     ui->cpButton->setDisabled(true);
 
     // Set progress bar to a certain style with no animation.
-    ui->progressBar->setStyleSheet("QProgressBar{border: 2px solid grey; border-radius: 0px; text-align: center; } QProgressBar::chunk {background-color: #3add36; width: 1px;}");
+    ui->progressBar->setStyleSheet(
+        "QProgressBar{border: 2px solid grey; border-radius: 0px; text-align: center; } "
+        "QProgressBar::chunk {background-color: #3add36; width: 1px;}");
 
     styleMenuPage();
     setupProgressBarWorld();
 
-    connect(&progressBarWorldUpdateTimer, &QTimer::timeout, this, &MainWindow::updateProgressBarWorld);
+    connect(&progressBarWorldUpdateTimer,
+            &QTimer::timeout,
+            this,
+            &MainWindow::updateProgressBarWorld);
 
     connect(model, &Model::updateProgressBar, this, &MainWindow::updateProgressBar);
 
     connect(this, &MainWindow::updateProgressBarFor, model, &Model::updateProgressBarFor);
 
-    connect(ui->checkAnswersButton, &QPushButton::clicked, this, &MainWindow::checkAnswerButtonClicked);
+    connect(ui->checkAnswersButton,
+            &QPushButton::clicked,
+            this,
+            &MainWindow::checkAnswerButtonClicked);
 
     connect(ui->toMainMenuButton, &QPushButton::clicked, this, &MainWindow::switchPageMainMenu);
 
@@ -43,33 +55,69 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
 
     // Decimal to Binary
     connect(ui->dbButton, &QPushButton::clicked, this, &MainWindow::switchPageDBExplanation);
-    connect(ui->decToBinToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageDBExplanation);
-    connect(ui->decToBinToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageDBProblems);
+    connect(ui->decToBinToExplainButton,
+            &QPushButton::clicked,
+            this,
+            &MainWindow::switchPageDBExplanation);
+    connect(ui->decToBinToPracticeButton,
+            &QPushButton::clicked,
+            this,
+            &MainWindow::switchPageDBProblems);
 
     // Binary to Decimal
     connect(ui->bdButton, &QPushButton::clicked, this, &MainWindow::switchPageBDExplanation);
-    connect(ui->binToDecToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageBDExplanation);
-    connect(ui->binToDecToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageBDProblems);
+    connect(ui->binToDecToExplainButton,
+            &QPushButton::clicked,
+            this,
+            &MainWindow::switchPageBDExplanation);
+    connect(ui->binToDecToPracticeButton,
+            &QPushButton::clicked,
+            this,
+            &MainWindow::switchPageBDProblems);
 
     // Decimal to Hexadecimal
     connect(ui->dhButton, &QPushButton::clicked, this, &MainWindow::switchPageDHExplanation);
-    connect(ui->decToHexToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageDHExplanation);
-    connect(ui->decToHexToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageDHProblems);
+    connect(ui->decToHexToExplainButton,
+            &QPushButton::clicked,
+            this,
+            &MainWindow::switchPageDHExplanation);
+    connect(ui->decToHexToPracticeButton,
+            &QPushButton::clicked,
+            this,
+            &MainWindow::switchPageDHProblems);
 
     // Hexadecimal to Decimal
     connect(ui->hdButton, &QPushButton::clicked, this, &MainWindow::switchPageHDExplanation);
-    connect(ui->hexToDecToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageHDExplanation);
-    connect(ui->hexToDecToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageHDProblems);
+    connect(ui->hexToDecToExplainButton,
+            &QPushButton::clicked,
+            this,
+            &MainWindow::switchPageHDExplanation);
+    connect(ui->hexToDecToPracticeButton,
+            &QPushButton::clicked,
+            this,
+            &MainWindow::switchPageHDProblems);
 
     // Binary to Hexadecimal
     connect(ui->bhButton, &QPushButton::clicked, this, &MainWindow::switchPageBHExplanation);
-    connect(ui->binToHexToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageBHExplanation);
-    connect(ui->binToHexToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageBHProblems);
+    connect(ui->binToHexToExplainButton,
+            &QPushButton::clicked,
+            this,
+            &MainWindow::switchPageBHExplanation);
+    connect(ui->binToHexToPracticeButton,
+            &QPushButton::clicked,
+            this,
+            &MainWindow::switchPageBHProblems);
 
     // Hexadecimal to Binary
     connect(ui->hbButton, &QPushButton::clicked, this, &MainWindow::switchPageHBExplanation);
-    connect(ui->hexToBinToExplainButton, &QPushButton::clicked, this, &MainWindow::switchPageHBExplanation);
-    connect(ui->hexToBinToPracticeButton, &QPushButton::clicked, this, &MainWindow::switchPageHBProblems);
+    connect(ui->hexToBinToExplainButton,
+            &QPushButton::clicked,
+            this,
+            &MainWindow::switchPageHBExplanation);
+    connect(ui->hexToBinToPracticeButton,
+            &QPushButton::clicked,
+            this,
+            &MainWindow::switchPageHBProblems);
 
     connect(ui->cpButton, &QPushButton::clicked, this, &MainWindow::switchPageCP);
     connect(ui->cpButton, &QPushButton::clicked, model, &Model::playCompletedAudio);
@@ -78,29 +126,33 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     connect(ui->saveButton, &QPushButton::clicked, this, &MainWindow::saveCertificateImage);
 }
 
-MainWindow::~MainWindow() { delete ui; }
+MainWindow::~MainWindow()
+{
+    delete ui;
+}
 
-
-void MainWindow::checkAnswerButtonClicked(){
+void MainWindow::checkAnswerButtonClicked()
+{
     QString userAnswer = ui->finalAnswerLine->text();
     Module checkedModule = currentModule;
 
-    if(model->checkAnswer(userAnswer, checkedModule)) {
+    if (model->checkAnswer(userAnswer, checkedModule)) {
         ui->feedbackLabel->setText("Correct!");
         ui->checkAnswersButton->setEnabled(false);
 
-        QTimer::singleShot(2000, this, [this, checkedModule]() {emit nextProblem(checkedModule);});
-        QTimer::singleShot(2000, this, [this]() {ui->checkAnswersButton->setEnabled(true);});
-        QTimer::singleShot(2000, this, [this]() {ui->feedbackLabel->setText("");});
-        QTimer::singleShot(2000, this, [this]() {ui->finalAnswerLine->setText("");});
+        QTimer::singleShot(2000, this, [this, checkedModule]() { emit nextProblem(checkedModule); });
+        QTimer::singleShot(2000, this, [this]() { ui->checkAnswersButton->setEnabled(true); });
+        QTimer::singleShot(2000, this, [this]() { ui->feedbackLabel->setText(""); });
+        QTimer::singleShot(2000, this, [this]() { ui->finalAnswerLine->setText(""); });
     } else {
         ui->feedbackLabel->setText("Not Quite!");
     }
 }
 
-void MainWindow::updateProgressBar(int value, int max) {
-    double oldProgressPercentage = ui->progressBar->value() / (double)ui->progressBar->maximum();
-    double newProgressPercentage = value / (double)max;
+void MainWindow::updateProgressBar(int value, int max)
+{
+    double oldProgressPercentage = ui->progressBar->value() / (double) ui->progressBar->maximum();
+    double newProgressPercentage = value / (double) max;
 
     currentProgressBarValue = newProgressPercentage * 400;
 
@@ -128,7 +180,8 @@ void MainWindow::updateProgressBar(int value, int max) {
         progressBarWorld.SetGravity(b2Vec2(0.0, 10.0));
         // Offset the position because of the height of the static box.
         newBodyPosition += 1.0;
-        progressBarBody->SetLinearVelocity(progressBarBody->GetLinearVelocity() + b2Vec2(0.0, -0.01));
+        progressBarBody->SetLinearVelocity(progressBarBody->GetLinearVelocity()
+                                           + b2Vec2(0.0, -0.01));
     }
 
     b2BodyDef progressBarBarrierBodyDef;
@@ -142,7 +195,8 @@ void MainWindow::updateProgressBar(int value, int max) {
     progressBarWorldUpdateTimer.start();
 }
 
-void MainWindow::updateProgressBarWorld() {
+void MainWindow::updateProgressBarWorld()
+{
     float32 timeStep = 1.0f / 60.0f;
     int32 velocityIterations = 6;
     int32 positionIterations = 2;
@@ -157,12 +211,13 @@ void MainWindow::updateProgressBarWorld() {
         ui->progressBar->setValue(currentProgressBarValue);
         progressBarWorldUpdateTimer.stop();
     } else {
-        ui->progressBar->setValue((int)(position.y * 100));
+        ui->progressBar->setValue((int) (position.y * 100));
         progressBarWorldUpdateTimer.start();
     }
 }
 
-void MainWindow::setupProgressBarWorld() {
+void MainWindow::setupProgressBarWorld()
+{
     // Define the min body.
     b2BodyDef progressBarBarrierBodyDef;
     progressBarBarrierBodyDef.position.Set(0.0f, -1.00f);
@@ -203,7 +258,8 @@ void MainWindow::setupProgressBarWorld() {
     progressBarWorldUpdateTimer.setInterval(10);
 }
 
-void MainWindow::switchPageMainMenu() {
+void MainWindow::switchPageMainMenu()
+{
     currentModule = NONE;
     ui->toMainMenuButton->move(originalX, originalY);
     ui->progressBar->setVisible(true);
@@ -215,14 +271,16 @@ void MainWindow::switchPageMainMenu() {
 }
 
 // Decimal to Binary
-void MainWindow::switchPageDBExplanation() {
+void MainWindow::switchPageDBExplanation()
+{
     currentModule = DECTOBIN;
     emit updateProgressBarFor(currentModule);
 
     ui->pages->setCurrentWidget(ui->decToBinExplanationPage);
 }
 
-void MainWindow::switchPageDBProblems() {
+void MainWindow::switchPageDBProblems()
+{
     emit switchToPage(currentModule);
     ui->checkAnswersButton->setParent(ui->decToBinProblems);
     ui->finalAnswerLine->setParent(ui->decToBinProblems);
@@ -235,14 +293,16 @@ void MainWindow::switchPageDBProblems() {
 }
 
 // Binary to Decimal
-void MainWindow::switchPageBDExplanation() {
+void MainWindow::switchPageBDExplanation()
+{
     currentModule = BINTODEC;
     emit updateProgressBarFor(currentModule);
 
     ui->pages->setCurrentWidget(ui->binToDecExplanationPage);
 }
 
-void MainWindow::switchPageBDProblems() {
+void MainWindow::switchPageBDProblems()
+{
     emit switchToPage(currentModule);
     ui->checkAnswersButton->setParent(ui->binToDecProblems);
     ui->finalAnswerLine->setParent(ui->binToDecProblems);
@@ -255,14 +315,16 @@ void MainWindow::switchPageBDProblems() {
 }
 
 // Decimal to Hexadecimal
-void MainWindow::switchPageDHExplanation() {
+void MainWindow::switchPageDHExplanation()
+{
     currentModule = DECTOHEX;
     emit updateProgressBarFor(currentModule);
 
     ui->pages->setCurrentWidget(ui->decToHexExplanationPage);
 }
 
-void MainWindow::switchPageDHProblems() {
+void MainWindow::switchPageDHProblems()
+{
     emit switchToPage(currentModule);
     ui->checkAnswersButton->setParent(ui->decToHexProblems);
     ui->finalAnswerLine->setParent(ui->decToHexProblems);
@@ -275,14 +337,16 @@ void MainWindow::switchPageDHProblems() {
 }
 
 // Hexadecimal to Decimal
-void MainWindow::switchPageHDExplanation() {
+void MainWindow::switchPageHDExplanation()
+{
     currentModule = HEXTODEC;
     emit updateProgressBarFor(currentModule);
 
     ui->pages->setCurrentWidget(ui->hexToDecExplanationPage);
 }
 
-void MainWindow::switchPageHDProblems() {
+void MainWindow::switchPageHDProblems()
+{
     emit switchToPage(currentModule);
     ui->checkAnswersButton->setParent(ui->hexToDecProblems);
     ui->finalAnswerLine->setParent(ui->hexToDecProblems);
@@ -294,16 +358,17 @@ void MainWindow::switchPageHDProblems() {
     ui->pages->setCurrentWidget(ui->hexToDecProblems);
 }
 
-
 // Binary to Hexadecimal
-void MainWindow::switchPageBHExplanation() {
+void MainWindow::switchPageBHExplanation()
+{
     currentModule = BINTOHEX;
     emit updateProgressBarFor(currentModule);
 
     ui->pages->setCurrentWidget(ui->binToHexExplanationPage);
 }
 
-void MainWindow::switchPageBHProblems() {
+void MainWindow::switchPageBHProblems()
+{
     emit switchToPage(currentModule);
     ui->checkAnswersButton->setParent(ui->binToHexProblems);
     ui->finalAnswerLine->setParent(ui->binToHexProblems);
@@ -316,14 +381,16 @@ void MainWindow::switchPageBHProblems() {
 }
 
 // Hexadecimal to Binary
-void MainWindow::switchPageHBExplanation() {
+void MainWindow::switchPageHBExplanation()
+{
     currentModule = HEXTOBIN;
     emit updateProgressBarFor(currentModule);
 
     ui->pages->setCurrentWidget(ui->hexToBinExplanationPage);
 }
 
-void MainWindow::switchPageHBProblems() {
+void MainWindow::switchPageHBProblems()
+{
     emit switchToPage(currentModule);
     ui->checkAnswersButton->setParent(ui->hexToBinProblems);
     ui->finalAnswerLine->setParent(ui->hexToBinProblems);
@@ -335,18 +402,21 @@ void MainWindow::switchPageHBProblems() {
     ui->pages->setCurrentWidget(ui->hexToBinProblems);
 }
 
-void MainWindow::switchPageCP() {
+void MainWindow::switchPageCP()
+{
     ui->toMainMenuButton->setParent(ui->certificatePage);
     ui->toMainMenuButton->move(ui->toMainMenuButton->x(), ui->toMainMenuButton->y() + 120);
     ui->cpButton->setText("Certificate Page");
     cpButtonFlashTimer.stop();
-    ui->cpButton->setStyleSheet("QPushButton {border: 2px solid black; border-radius: 10px; padding: 5px; background-color: #F4A261;}"
+    ui->cpButton->setStyleSheet("QPushButton {border: 2px solid black; border-radius: 10px; "
+                                "padding: 5px; background-color: #F4A261;}"
                                 "QPushButton::hover {background-color : #E9C46A;}");
     ui->pages->setCurrentWidget(ui->certificatePage);
     ui->progressBar->setVisible(false);
 }
 
-void MainWindow::styleMenuPage() {
+void MainWindow::styleMenuPage()
+{
     QPalette pal = QPalette();
 
     pal.setColor(QPalette::Window, "#264653");
@@ -354,23 +424,30 @@ void MainWindow::styleMenuPage() {
     ui->mainMenuPage->setAutoFillBackground(true);
     ui->mainMenuPage->setPalette(pal);
 
-    ui->mainLabel->setStyleSheet("QLabel { border: 1px solid black; border-radius: 10px; padding: 1px; background-color : #2A9D8F; }");
-    ui->dbButton->setStyleSheet("QPushButton {background-color : #E9C46A; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+    ui->mainLabel->setStyleSheet("QLabel { border: 1px solid black; border-radius: 10px; padding: "
+                                 "1px; background-color : #2A9D8F; }");
+    ui->dbButton->setStyleSheet("QPushButton {background-color : #E9C46A; border: 2px solid black; "
+                                "border-radius: 10px; padding: 5px;}"
                                 "QPushButton::hover {background-color : #F4A261;}");
-    ui->dhButton->setStyleSheet("QPushButton {background-color : #E9C46A; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+    ui->dhButton->setStyleSheet("QPushButton {background-color : #E9C46A; border: 2px solid black; "
+                                "border-radius: 10px; padding: 5px;}"
                                 "QPushButton::hover {background-color : #F4A261;}");
-    ui->bdButton->setStyleSheet("QPushButton {background-color : #E9C46A; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+    ui->bdButton->setStyleSheet("QPushButton {background-color : #E9C46A; border: 2px solid black; "
+                                "border-radius: 10px; padding: 5px;}"
                                 "QPushButton::hover {background-color : #F4A261;}");
-    ui->bhButton->setStyleSheet("QPushButton {background-color : #E9C46A; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+    ui->bhButton->setStyleSheet("QPushButton {background-color : #E9C46A; border: 2px solid black; "
+                                "border-radius: 10px; padding: 5px;}"
                                 "QPushButton::hover {background-color : #F4A261;}");
-    ui->hdButton->setStyleSheet("QPushButton {background-color : #E9C46A; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+    ui->hdButton->setStyleSheet("QPushButton {background-color : #E9C46A; border: 2px solid black; "
+                                "border-radius: 10px; padding: 5px;}"
                                 "QPushButton::hover {background-color : #F4A261;}");
-    ui->hbButton->setStyleSheet("QPushButton {background-color : #E9C46A; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+    ui->hbButton->setStyleSheet("QPushButton {background-color : #E9C46A; border: 2px solid black; "
+                                "border-radius: 10px; padding: 5px;}"
                                 "QPushButton::hover {background-color : #F4A261;}");
-
 }
 
-void MainWindow::styleCertificatePage(){
+void MainWindow::styleCertificatePage()
+{
     QPalette pal = QPalette();
 
     pal.setColor(QPalette::Window, "#F0E68C");
@@ -390,7 +467,8 @@ void MainWindow::styleCertificatePage(){
     ui->saveButton->setStyleSheet("QPushButton {background-color : lightblue;}");
 }
 
-void MainWindow::enableCP(){
+void MainWindow::enableCP()
+{
     ui->cpButton->setVisible(true);
     ui->cpButton->setEnabled(true);
     styleCertificatePage();
@@ -398,11 +476,13 @@ void MainWindow::enableCP(){
     isRed = false;
     cpButtonFlashTimer.setInterval(300);
     connect(&cpButtonFlashTimer, &QTimer::timeout, this, [this]() {
-        if (isRed){
-            ui->cpButton->setStyleSheet("QPushButton {background-color : white; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+        if (isRed) {
+            ui->cpButton->setStyleSheet("QPushButton {background-color : white; border: 2px solid "
+                                        "black; border-radius: 10px; padding: 5px;}"
                                         "QPushButton::hover {background-color : #E9C46A;}");
         } else {
-            ui->cpButton->setStyleSheet("QPushButton {background-color : yellow; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+            ui->cpButton->setStyleSheet("QPushButton {background-color : yellow; border: 2px solid "
+                                        "black; border-radius: 10px; padding: 5px;}"
                                         "QPushButton::hover {background-color : #E9C46A;}");
         }
         isRed = !isRed;
@@ -413,11 +493,11 @@ void MainWindow::enableCP(){
 void MainWindow::saveCertificateImage()
 {
     QString fileName = QFileDialog::getSaveFileName(nullptr,
-        "Save Certificate as Image", "",
-        "PNG Image (*.png);;JPEG Image (*.jpg)");
+                                                    "Save Certificate as Image",
+                                                    "",
+                                                    "PNG Image (*.png);;JPEG Image (*.jpg)");
 
-    if (!fileName.isEmpty())
-    {
+    if (!fileName.isEmpty()) {
         ui->saveButton->setVisible(false);
         ui->toMainMenuButton->setVisible(false);
         QPixmap pixmap(ui->certificatePage->size());
@@ -428,7 +508,8 @@ void MainWindow::saveCertificateImage()
     ui->toMainMenuButton->setVisible(true);
 }
 
-void MainWindow::updateProblemLabel(Module advancingModule, QString problem) {
+void MainWindow::updateProblemLabel(Module advancingModule, QString problem)
+{
     QString prompt;
     switch (advancingModule) {
     case DECTOBIN:
@@ -460,27 +541,33 @@ void MainWindow::moduleComplete(Module module)
 {
     switch (module) {
     case DECTOBIN:
-        ui->dbButton->setStyleSheet("QPushButton {background-color : green; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+        ui->dbButton->setStyleSheet("QPushButton {background-color : green; border: 2px solid "
+                                    "black; border-radius: 10px; padding: 5px;}"
                                     "QPushButton::hover {background-color : #06A6A0;}");
         break;
     case BINTODEC:
-        ui->bdButton->setStyleSheet("QPushButton {background-color : green; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+        ui->bdButton->setStyleSheet("QPushButton {background-color : green; border: 2px solid "
+                                    "black; border-radius: 10px; padding: 5px;}"
                                     "QPushButton::hover {background-color : #06A6A0;}");
         break;
     case DECTOHEX:
-        ui->dhButton->setStyleSheet("QPushButton {background-color : green; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+        ui->dhButton->setStyleSheet("QPushButton {background-color : green; border: 2px solid "
+                                    "black; border-radius: 10px; padding: 5px;}"
                                     "QPushButton::hover {background-color : #06A6A0;}");
         break;
     case HEXTODEC:
-        ui->hdButton->setStyleSheet("QPushButton {background-color : green; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+        ui->hdButton->setStyleSheet("QPushButton {background-color : green; border: 2px solid "
+                                    "black; border-radius: 10px; padding: 5px;}"
                                     "QPushButton::hover {background-color : #06A6A0;}");
         break;
     case BINTOHEX:
-        ui->bhButton->setStyleSheet("QPushButton {background-color : green; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+        ui->bhButton->setStyleSheet("QPushButton {background-color : green; border: 2px solid "
+                                    "black; border-radius: 10px; padding: 5px;}"
                                     "QPushButton::hover {background-color : #06A6A0;}");
         break;
     case HEXTOBIN:
-        ui->hbButton->setStyleSheet("QPushButton {background-color : green; border: 2px solid black; border-radius: 10px; padding: 5px;}"
+        ui->hbButton->setStyleSheet("QPushButton {background-color : green; border: 2px solid "
+                                    "black; border-radius: 10px; padding: 5px;}"
                                     "QPushButton::hover {background-color : #06A6A0;}");
         break;
     case NONE:

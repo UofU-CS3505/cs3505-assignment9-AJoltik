@@ -1,7 +1,7 @@
+#include <QApplication>
 #include "mainwindow.h"
 #include <cstdlib>
 #include <ctime>
-#include <QApplication>
 
 int main(int argc, char *argv[])
 {
@@ -11,5 +11,4 @@ int main(int argc, char *argv[])
     MainWindow w(&m);
     w.show();
     return a.exec();
-
 }

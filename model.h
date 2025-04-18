@@ -1,12 +1,11 @@
 #ifndef MODEL_H
 #define MODEL_H
 
-#include <QWidget>
-#include <QObject>
-#include <QMediaPlayer>
 #include <QAudioOutput>
+#include <QMediaPlayer>
+#include <QObject>
+#include <QWidget>
 #include "modulenameenum.h"
-
 
 class Model : public QWidget
 {
@@ -59,7 +58,6 @@ public slots:
     void switchToPage(Module currentModule);
 
 public:
-
     /**
      * @brief Default constructor for Model.
      */
