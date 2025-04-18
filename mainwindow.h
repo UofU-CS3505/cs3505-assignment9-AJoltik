@@ -22,16 +22,6 @@ public:
     ~MainWindow();
 
     /**
-     * @brief styles the widgets on the certificate page.
-     */
-    void styleCertificatePage();
-
-    /**
-     * @brief styles the widgets on the menu page.
-     */
-    void styleMenuPage();
-
-    /**
      * @brief brings up a file dialog where you can save the certificate.
      */
     void saveCertificateImage();

@@ -20,13 +20,6 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
 
     ui->cpButton->setVisible(false);
     ui->cpButton->setDisabled(true);
-
-    // Set progress bar to a certain style with no animation.
-    ui->progressBar->setStyleSheet(
-        "QProgressBar{border: 2px solid grey; border-radius: 0px; text-align: center; } "
-        "QProgressBar::chunk {background-color: #3add36; width: 1px;}");
-
-    styleMenuPage();
     setupProgressBarWorld();
 
     connect(&progressBarWorldUpdateTimer,
@@ -415,63 +408,11 @@ void MainWindow::switchPageCP()
     ui->progressBar->setVisible(false);
 }
 
-void MainWindow::styleMenuPage()
-{
-    QPalette pal = QPalette();
 
-    pal.setColor(QPalette::Window, "#264653");
-
-    ui->mainMenuPage->setAutoFillBackground(true);
-    ui->mainMenuPage->setPalette(pal);
-
-    ui->mainLabel->setStyleSheet("QLabel { border: 1px solid black; border-radius: 10px; padding: "
-                                 "1px; background-color : #2A9D8F; }");
-    ui->dbButton->setStyleSheet("QPushButton {background-color : #E9C46A; border: 2px solid black; "
-                                "border-radius: 10px; padding: 5px;}"
-                                "QPushButton::hover {background-color : #F4A261;}");
-    ui->dhButton->setStyleSheet("QPushButton {background-color : #E9C46A; border: 2px solid black; "
-                                "border-radius: 10px; padding: 5px;}"
-                                "QPushButton::hover {background-color : #F4A261;}");
-    ui->bdButton->setStyleSheet("QPushButton {background-color : #E9C46A; border: 2px solid black; "
-                                "border-radius: 10px; padding: 5px;}"
-                                "QPushButton::hover {background-color : #F4A261;}");
-    ui->bhButton->setStyleSheet("QPushButton {background-color : #E9C46A; border: 2px solid black; "
-                                "border-radius: 10px; padding: 5px;}"
-                                "QPushButton::hover {background-color : #F4A261;}");
-    ui->hdButton->setStyleSheet("QPushButton {background-color : #E9C46A; border: 2px solid black; "
-                                "border-radius: 10px; padding: 5px;}"
-                                "QPushButton::hover {background-color : #F4A261;}");
-    ui->hbButton->setStyleSheet("QPushButton {background-color : #E9C46A; border: 2px solid black; "
-                                "border-radius: 10px; padding: 5px;}"
-                                "QPushButton::hover {background-color : #F4A261;}");
-}
-
-void MainWindow::styleCertificatePage()
-{
-    QPalette pal = QPalette();
-
-    pal.setColor(QPalette::Window, "#F0E68C");
-
-    ui->certificatePage->setAutoFillBackground(true);
-    ui->certificatePage->setPalette(pal);
-
-    ui->certificatePage->setStyleSheet("QWidget { color: black; }");
-    ui->certificateLabel->setStyleSheet("QLabel { color : #005B96; }");
-    ui->presentLabel->setStyleSheet("QLabel {color : orange;} ");
-    ui->nameLineEdit->setStyleSheet("QLineEdit {background-color : #F0E68C;}");
-    ui->onLabel->setStyleSheet("QLabel {color : #097054;} ");
-    ui->dateLabel->setText(QDate::currentDate().toString("MM-dd-yyyy"));
-    ui->thanksLabel->setStyleSheet("QLabel {color : #005B96;} ");
-    ui->reasonLabel->setStyleSheet("QLabel {color : #00A3E0;} ");
-    ui->creatorsLabel->setStyleSheet("QLabel {color : #F6A600;} ");
-    ui->saveButton->setStyleSheet("QPushButton {background-color : lightblue;}");
-}
-
-void MainWindow::enableCP()
-{
+void MainWindow::enableCP(){
     ui->cpButton->setVisible(true);
     ui->cpButton->setEnabled(true);
-    styleCertificatePage();
+    ui->dateLabel->setText(QDate::currentDate().toString("MM-dd-yyyy"));
 
     isRed = false;
     cpButtonFlashTimer.setInterval(300);
