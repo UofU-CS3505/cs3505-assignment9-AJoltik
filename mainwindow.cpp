@@ -323,6 +323,7 @@ void MainWindow::switchPageDHProblems()
     ui->practiceProblemLabel->setParent(ui->decToHexProblems);
     ui->feedbackLabel->setParent(ui->decToHexProblems);
     ui->finalAnswerLabel->setParent(ui->decToHexProblems);
+    ui->hintLabel->setParent(ui->decToHexProblems);
 
     ui->pages->setCurrentWidget(ui->decToHexProblems);
 }
@@ -367,6 +368,7 @@ void MainWindow::switchPageBHProblems()
     ui->practiceProblemLabel->setParent(ui->binToHexProblems);
     ui->feedbackLabel->setParent(ui->binToHexProblems);
     ui->finalAnswerLabel->setParent(ui->binToHexProblems);
+    ui->hintLabel->setParent(ui->binToHexProblems);
 
     ui->pages->setCurrentWidget(ui->binToHexProblems);
 }
