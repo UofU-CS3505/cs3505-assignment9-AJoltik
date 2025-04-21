@@ -113,6 +113,9 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     connect(ui->cpButton, &QPushButton::clicked, this, &MainWindow::switchPageCP);
     connect(ui->cpButton, &QPushButton::clicked, model, &Model::playCompletedAudio);
 
+    connect(ui->completeMasteryButton, &QPushButton::clicked, this, &MainWindow::finishModules);
+    connect(this, &MainWindow::solveProblem, model, &Model::solveProblem);
+
     connect(model, &Model::allComplete, this, &MainWindow::enableCP);
     connect(ui->saveButton, &QPushButton::clicked, this, &MainWindow::saveCertificateImage);
 }
@@ -521,4 +524,45 @@ void MainWindow::moduleComplete(Module module)
         break;
     }
     ui->moduleCompleteLabel->setVisible(true);
+}
+
+void MainWindow::finishModules() {
+    ui->completeMasteryButton->setVisible(false);
+
+    int waitTime = 0;
+    const int waitTimeIncreaseCount = 500;
+
+
+    for (int i = 0; i < 3; i++) {
+        QTimer::singleShot(waitTime, this, [this]() {emit solveProblem(DECTOBIN);});
+        waitTime += waitTimeIncreaseCount;
+    }
+
+    for (int i = 0; i < 3; i++) {
+        QTimer::singleShot(waitTime, this, [this]() {emit solveProblem(BINTODEC);});
+        waitTime += waitTimeIncreaseCount;
+    }
+
+    for (int i = 0; i < 3; i++) {
+        QTimer::singleShot(waitTime, this, [this]() {emit solveProblem(DECTOHEX);});
+        waitTime += waitTimeIncreaseCount;
+    }
+
+    for (int i = 0; i < 3; i++) {
+        QTimer::singleShot(waitTime, this, [this]() {emit solveProblem(HEXTODEC);});
+        waitTime += waitTimeIncreaseCount;
+    }
+
+    for (int i = 0; i < 3; i++) {
+        QTimer::singleShot(waitTime, this, [this]() {emit solveProblem(HEXTOBIN);});
+        waitTime += waitTimeIncreaseCount;
+    }
+
+    for (int i = 0; i < 3; i++) {
+        QTimer::singleShot(waitTime, this, [this]() {emit solveProblem(BINTOHEX);});
+        waitTime += waitTimeIncreaseCount;
+    }
+
+    QTimer::singleShot(waitTime, this, [this]() {model->checkAllModulesComplete();});
+
 }

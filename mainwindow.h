@@ -46,6 +46,11 @@ private:
      */
     void setupProgressBarWorld();
 
+    /**
+     * @brief Finishes each of the modules so that the completion page shows up.
+     */
+    void finishModules();
+
 public slots:
     /**
      * @brief Sets the new position the progress bar should stop at and starts the simulation letting the progress bar fall to its new position.
@@ -169,6 +174,12 @@ signals:
      * @param Current active module.
      */
     void switchToPage(Module currentModule);
+
+    /**
+     * @brief Tells the model to solve the current problem of the given module.
+     * @param Module of the problem to solve.
+     */
+    void solveProblem(Module currentModule);
 };
 
 #endif // MAINWINDOW_H

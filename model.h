@@ -57,6 +57,12 @@ public slots:
      */
     void switchToPage(Module currentModule);
 
+    /**
+     * @brief Debug method which completes the current problem of the given module.
+     * @param Module of the problem to solve.
+     */
+    void solveProblem(Module currentModule);
+
 public:
     /**
      * @brief Default constructor for Model.

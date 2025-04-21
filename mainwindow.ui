@@ -56,7 +56,7 @@ QPushButton:hover {
 }</string>
     </property>
     <property name="currentIndex">
-     <number>11</number>
+     <number>0</number>
     </property>
     <widget class="QWidget" name="mainMenuPage">
      <property name="palette">
@@ -4635,6 +4635,23 @@ QProgressBar::chunk {
     </property>
     <property name="textVisible">
      <bool>false</bool>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="completeMasteryButton">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>720</y>
+      <width>81</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: rgb(170, 0, 3);
+color: white;</string>
+    </property>
+    <property name="text">
+     <string>Complete</string>
     </property>
    </widget>
   </widget>

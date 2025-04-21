@@ -424,3 +424,64 @@ void Model::switchToPage(Module currentModule)
         break;
     }
 }
+
+void Model::solveProblem(Module currentModule) {
+    switch (currentModule) {
+    case DECTOBIN:
+        if (bdProblemsSolved < 3) {
+            bdProblemsSolved++;
+        }
+        if (bdProblemsSolved == 3) {
+            emit moduleComplete(DECTOBIN);
+        }
+        updateProgressBarFor(NONE);
+        break;
+    case BINTODEC:
+        if (dbProblemsSolved < 3) {
+            dbProblemsSolved++;
+        }
+        if (dbProblemsSolved == 3) {
+            emit moduleComplete(BINTODEC);
+        }
+        updateProgressBarFor(NONE);
+        break;
+    case DECTOHEX:
+        if (dhProblemsSolved < 3) {
+            dhProblemsSolved++;
+        }
+        if (dhProblemsSolved == 3) {
+            emit moduleComplete(DECTOHEX);
+        }
+        updateProgressBarFor(NONE);
+        break;
+    case HEXTODEC:
+        if (hdProblemsSolved < 3) {
+            hdProblemsSolved++;
+        }
+        if (hdProblemsSolved == 3) {
+            emit moduleComplete(HEXTODEC);
+        }
+        updateProgressBarFor(NONE);
+        break;
+    case BINTOHEX:
+        if (bhProblemsSolved < 3) {
+            bhProblemsSolved++;
+        }
+        if (bhProblemsSolved == 3) {
+            emit moduleComplete(BINTOHEX);
+        }
+        updateProgressBarFor(NONE);
+        break;
+    case HEXTOBIN:
+        if (hbProblemsSolved < 3) {
+            hbProblemsSolved++;
+        }
+        if (hbProblemsSolved == 3) {
+            emit moduleComplete(HEXTOBIN);
+        }
+        updateProgressBarFor(NONE);
+        break;
+    case NONE:
+        break;
+    }
+}
