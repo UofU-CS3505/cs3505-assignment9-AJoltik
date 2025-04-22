@@ -29,7 +29,16 @@ class MainWindow : public QMainWindow
     Q_OBJECT
 
 public:
+    /**
+     * @brief Constructor for the main window.
+     * @param Reference to the model class.
+     * @param reference to the parent class.
+     */
     MainWindow(Model *model, QWidget *parent = nullptr);
+
+    /**
+     * @brief Destructor for the main window.
+     */
     ~MainWindow();
 
     /**
@@ -44,8 +53,7 @@ private:
     b2Body *progressBarBody; // dynamic box whose y position from simulated falling is used as the progress bar value.
     b2Body *progressBarBarrierBody; // static box used as a barrier stopping the dynamic body at the right spot.
     QTimer progressBarWorldUpdateTimer;
-    int currentProgressBarValue
-        = 0; // Value out of 400 which represents the value the QProgressBar widget should have.
+    int currentProgressBarValue = 0; // Value out of 400 which represents the value the QProgressBar widget should have.
 
     Module currentModule;
 
