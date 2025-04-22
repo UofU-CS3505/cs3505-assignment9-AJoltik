@@ -4610,7 +4610,7 @@ QTableWidget::item:!selected:hover {
    <widget class="QProgressBar" name="progressBar">
     <property name="geometry">
      <rect>
-      <x>70</x>
+      <x>50</x>
       <y>20</y>
       <width>731</width>
       <height>31</height>
@@ -4661,7 +4661,7 @@ color: white;</string>
      <x>0</x>
      <y>0</y>
      <width>831</width>
-     <height>17</height>
+     <height>26</height>
     </rect>
    </property>
   </widget>
