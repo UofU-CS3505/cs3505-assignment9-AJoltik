@@ -317,6 +317,7 @@ QString Model::generateProblem(Module currentModule) {
     case NONE:
         return "Invalid module input.";
     }
+    return "Invalid module input.";
 }
 
 void Model::updateProgressBarFor(Module currentModule) {
