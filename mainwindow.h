@@ -1,3 +1,9 @@
+/**
+ * @file mainwindow.h
+ * @author Drew Fenter, Jamison LaVanway, Matthew Mattamana, AJ Mees, Ethan Urowsky, Adam Wheeler
+ * @date April 22, 2025
+ */
+
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
@@ -12,6 +18,11 @@ namespace Ui {
 class MainWindow;
 }
 QT_END_NAMESPACE
+
+/**
+* @brief This file defines the MainWindow class responsible for the main GUI interaction, page switching,
+ * progress bar effects, and integration with the model for creating and checking module practice problems.
+ */
 
 class MainWindow : public QMainWindow
 {

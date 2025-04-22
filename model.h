@@ -1,3 +1,9 @@
+/**
+ * @file model.h
+ * @author Drew Fenter, Jamison LaVanway, Matthew Mattamana, AJ Mees, Ethan Urowsky, Adam Wheeler
+ * @date April 22, 2025
+ */
+
 #ifndef MODEL_H
 #define MODEL_H
 
@@ -6,6 +12,11 @@
 #include <QObject>
 #include <QWidget>
 #include "modulenameenum.h"
+
+/**
+ * @brief The model class controls all of the core functionality of the conversion practice application.
+ * Such as the logic for generating practice problems, checking user inputs, module completion, and audio feedback.
+ */
 
 class Model : public QWidget
 {
