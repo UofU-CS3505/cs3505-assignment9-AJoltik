@@ -70,6 +70,11 @@ public:
     Model();
 
     /**
+     * @brief Destructor for the model.
+     */
+    ~Model();
+
+    /**
      * @brief Checks the given answer with the generated solution for the current module.
      * @param Users answer as a QString.
      * @param The module the user is currently practicing.

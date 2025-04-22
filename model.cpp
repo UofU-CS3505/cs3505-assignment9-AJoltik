@@ -2,8 +2,7 @@
 #include <bitset>
 #include <model.h>
 
-Model::Model()
-{
+Model::Model() {
     incorrectAnswerPlayer = new QMediaPlayer;
     incorrectAnswerOutput = new QAudioOutput;
     incorrectAnswerOutput->setVolume(1.0);
@@ -23,8 +22,15 @@ Model::Model()
     generateProblem(HEXTOBIN);
 }
 
-bool Model::checkAnswer(QString userInput, Module currentModule)
-{
+Model::~Model() {
+    delete incorrectAnswerPlayer;
+    delete incorrectAnswerOutput;
+
+    delete correctAnswerPlayer;
+    delete correctAnswerOutput;
+}
+
+bool Model::checkAnswer(QString userInput, Module currentModule) {
     switch (currentModule) {
     case BINTODEC:
         if (checkDecimalAnswer(userInput, binaryToDecimal(bdProblem))) {
@@ -35,7 +41,7 @@ bool Model::checkAnswer(QString userInput, Module currentModule)
                 emit moduleComplete(currentModule);
                 playCompleteModuleAudio();
             }
-            else{
+            else {
                 playCorrectAudio();
             }
             checkAllModulesComplete();
@@ -54,7 +60,7 @@ bool Model::checkAnswer(QString userInput, Module currentModule)
                 emit moduleComplete(currentModule);
                 playCompleteModuleAudio();
             }
-            else{
+            else {
                 playCorrectAudio();
             }
             checkAllModulesComplete();
@@ -73,7 +79,7 @@ bool Model::checkAnswer(QString userInput, Module currentModule)
                 emit moduleComplete(currentModule);
                 playCompleteModuleAudio();
             }
-            else{
+            else {
                 playCorrectAudio();
             }
             checkAllModulesComplete();
@@ -92,7 +98,7 @@ bool Model::checkAnswer(QString userInput, Module currentModule)
                 emit moduleComplete(currentModule);
                 playCompleteModuleAudio();
             }
-            else{
+            else {
                 playCorrectAudio();
             }
             checkAllModulesComplete();
@@ -111,7 +117,7 @@ bool Model::checkAnswer(QString userInput, Module currentModule)
                 emit moduleComplete(currentModule);
                 playCompleteModuleAudio();
             }
-            else{
+            else {
                 playCorrectAudio();
             }
             checkAllModulesComplete();
@@ -130,7 +136,7 @@ bool Model::checkAnswer(QString userInput, Module currentModule)
                 emit moduleComplete(currentModule);
                 playCompleteModuleAudio();
             }
-            else{
+            else {
                 playCorrectAudio();
             }
             checkAllModulesComplete();
@@ -146,8 +152,7 @@ bool Model::checkAnswer(QString userInput, Module currentModule)
     return false;
 }
 
-void Model::playIncorrectAudio()
-{
+void Model::playIncorrectAudio() {
     if (switchAudio) {
         switchAudio = false;
         incorrectAnswerPlayer->setSource(
@@ -160,8 +165,7 @@ void Model::playIncorrectAudio()
     }
 }
 
-void Model::playCorrectAudio()
-{
+void Model::playCorrectAudio() {
     if (!switchAudio) {
         switchAudio = true;
         correctAnswerPlayer->setSource(QUrl("qrc:/correctAudio/good-job.mp3"));
@@ -174,8 +178,7 @@ void Model::playCorrectAudio()
     }
 }
 
-bool Model::checkDecimalAnswer(QString userInput, int correctAnswer)
-{
+bool Model::checkDecimalAnswer(QString userInput, int correctAnswer) {
     bool isInt;
     int userNumber = userInput.toInt(&isInt);
     if (!isInt) {
@@ -186,8 +189,7 @@ bool Model::checkDecimalAnswer(QString userInput, int correctAnswer)
     return true;
 }
 
-bool Model::checkBinaryAnswer(QString userInput, int correctAnswer)
-{
+bool Model::checkBinaryAnswer(QString userInput, int correctAnswer) {
     bool isInt;
     int userNumber = userInput.toInt(&isInt);
     if (!isInt) {
@@ -198,29 +200,25 @@ bool Model::checkBinaryAnswer(QString userInput, int correctAnswer)
     return true;
 }
 
-bool Model::checkHexAnswer(QString userInput, QString correctAnswer)
-{
+bool Model::checkHexAnswer(QString userInput, QString correctAnswer) {
     if (userInput != correctAnswer) {
         return false;
     }
     return true;
 }
 
-int Model::decimalToBinary(int decimal)
-{
+int Model::decimalToBinary(int decimal) {
     QString decimalAsBinaryString = QString::fromStdString(std::bitset<8>(decimal).to_string());
     // Convert from QString back to int which is in binary.
     // No need to check validity, input string will always be a number.
     return decimalAsBinaryString.toInt(nullptr);
 }
 
-QString Model::decimalToHex(int decimal)
-{
+QString Model::decimalToHex(int decimal) {
     return "0x" + QString::number(decimal, 16).toUpper();
 }
 
-QString Model::binaryToHex(int binary)
-{
+QString Model::binaryToHex(int binary) {
     // int to QString
     QString binaryString = QString::number(binary);
 
@@ -236,8 +234,7 @@ QString Model::binaryToHex(int binary)
     return "0x" + QString::number(decimal, 16).toUpper();
 }
 
-int Model::binaryToDecimal(int binary)
-{
+int Model::binaryToDecimal(int binary) {
     QString binaryString = QString::number(binary);
 
     bool isValid;
@@ -250,8 +247,7 @@ int Model::binaryToDecimal(int binary)
     return decimal;
 }
 
-int Model::hexToDecimal(QString hex)
-{
+int Model::hexToDecimal(QString hex) {
     bool isValid;
 
     if (hex.startsWith("0x") || hex.startsWith("0X")) {
@@ -267,8 +263,7 @@ int Model::hexToDecimal(QString hex)
     return decimal;
 }
 
-int Model::hexToBinary(QString hex)
-{
+int Model::hexToBinary(QString hex) {
     bool isValid;
 
     if (hex.startsWith("0x") || hex.startsWith("0X")) {
@@ -284,26 +279,22 @@ int Model::hexToBinary(QString hex)
     return binaryString.toInt();
 }
 
-int Model::generateDecimalNumber()
-{
+int Model::generateDecimalNumber() {
     int decimalNumber = rand() % 256;
     return decimalNumber;
 }
 
-int Model::generateBinaryNumber()
-{
+int Model::generateBinaryNumber() {
     int binaryNumber = decimalToBinary(generateDecimalNumber());
     return binaryNumber;
 }
 
-QString Model::generateHexNumber()
-{
+QString Model::generateHexNumber() {
     QString hexStringNumber = decimalToHex(generateDecimalNumber());
     return hexStringNumber;
 }
 
-QString Model::generateProblem(Module currentModule)
-{
+QString Model::generateProblem(Module currentModule) {
     switch (currentModule) {
     case DECTOBIN:
         dbProblem = generateDecimalNumber();
@@ -328,8 +319,7 @@ QString Model::generateProblem(Module currentModule)
     }
 }
 
-void Model::updateProgressBarFor(Module currentModule)
-{
+void Model::updateProgressBarFor(Module currentModule) {
     switch (currentModule) {
     case DECTOBIN:
         emit updateProgressBar(dbProblemsSolved, 3);
@@ -350,23 +340,20 @@ void Model::updateProgressBarFor(Module currentModule)
         emit updateProgressBar(hbProblemsSolved, 3);
         break;
     case NONE:
-        emit updateProgressBar(dbProblemsSolved + bdProblemsSolved + dhProblemsSolved
-                                   + hdProblemsSolved + bhProblemsSolved + hbProblemsSolved,
-                               18);
+        emit updateProgressBar(dbProblemsSolved + bdProblemsSolved + dhProblemsSolved + hdProblemsSolved + bhProblemsSolved + hbProblemsSolved, 18);
         break;
     }
 }
 
-bool Model::checkAllModulesComplete()
-{
+bool Model::checkAllModulesComplete() {
     bool decToBinComplete = (dbProblemsSolved == 3);
     bool binToDecComplete = (bdProblemsSolved == 3);
     bool decToHexComplete = (dhProblemsSolved == 3);
     bool hexToDecComplete = (hdProblemsSolved == 3);
     bool binToHexComplete = (bhProblemsSolved == 3);
     bool hexToBinComplete = (hbProblemsSolved == 3);
-    bool allModulesComplete = decToBinComplete && binToDecComplete && decToHexComplete
-                              && hexToDecComplete && binToHexComplete && hexToBinComplete;
+    bool allModulesComplete = decToBinComplete && binToDecComplete && decToHexComplete && hexToDecComplete && binToHexComplete && hexToBinComplete;
+
     if (allModulesComplete) {
         correctAnswerPlayer->setSource(
             QUrl("qrc:/correctAudio/"
@@ -378,29 +365,26 @@ bool Model::checkAllModulesComplete()
     return false;
 }
 
-void Model::playCompletedAudio()
-{
+void Model::playCompletedAudio() {
     correctAnswerPlayer->setSource(
         QUrl("qrc:/correctAudio/"
              "congratulations-soldier-it-is-my-honor-to-bestow-upon-you-the-medal-of-heroes.mp3"));
     correctAnswerPlayer->play();
 }
 
-void Model::playCompleteModuleAudio(){
+void Model::playCompleteModuleAudio() {
     correctAnswerPlayer->setSource(
         QUrl("qrc:/correctAudio/"
              "super-mario-bros_DhUAiGM.mp3"));
     correctAnswerPlayer->play();
 }
 
-void Model::nextProblem(Module currentModule)
-{
+void Model::nextProblem(Module currentModule) {
     QString newValue = generateProblem(currentModule);
     emit updateProblemLabel(currentModule, newValue);
 }
 
-void Model::switchToPage(Module currentModule)
-{
+void Model::switchToPage(Module currentModule) {
     switch (currentModule) {
     case DECTOBIN:
         emit updateProblemLabel(currentModule, QString::number(dbProblem));

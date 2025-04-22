@@ -5,13 +5,7 @@
 #include <QPixmap>
 #include "ui_mainwindow.h"
 
-MainWindow::MainWindow(Model *model, QWidget *parent)
-    : QMainWindow(parent)
-    , ui(new Ui::MainWindow)
-    , model(model)
-    , progressBarWorld(b2Vec2(0.0f, -10.0f))
-    , progressBarWorldUpdateTimer()
-{
+MainWindow::MainWindow(Model *model, QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWindow), model(model), progressBarWorld(b2Vec2(0.0f, -10.0f)), progressBarWorldUpdateTimer() {
     ui->setupUi(this);
     ui->pages->setCurrentWidget(ui->mainMenuPage);
 
@@ -120,13 +114,12 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     connect(ui->saveButton, &QPushButton::clicked, this, &MainWindow::saveCertificateImage);
 }
 
-MainWindow::~MainWindow()
-{
+MainWindow::~MainWindow() {
     delete ui;
+    delete model;
 }
 
-void MainWindow::checkAnswerButtonClicked()
-{
+void MainWindow::checkAnswerButtonClicked() {
     QString userAnswer = ui->finalAnswerLine->text();
     Module checkedModule = currentModule;
 
@@ -143,8 +136,7 @@ void MainWindow::checkAnswerButtonClicked()
     }
 }
 
-void MainWindow::updateProgressBar(int value, int max)
-{
+void MainWindow::updateProgressBar(int value, int max) {
     double oldProgressPercentage = ui->progressBar->value() / (double) ui->progressBar->maximum();
     double newProgressPercentage = value / (double) max;
 
@@ -174,8 +166,7 @@ void MainWindow::updateProgressBar(int value, int max)
         progressBarWorld.SetGravity(b2Vec2(0.0, 10.0));
         // Offset the position because of the height of the static box.
         newBodyPosition += 1.0;
-        progressBarBody->SetLinearVelocity(progressBarBody->GetLinearVelocity()
-                                           + b2Vec2(0.0, -0.01));
+        progressBarBody->SetLinearVelocity(progressBarBody->GetLinearVelocity() + b2Vec2(0.0, -0.01));
     }
 
     b2BodyDef progressBarBarrierBodyDef;
@@ -189,8 +180,7 @@ void MainWindow::updateProgressBar(int value, int max)
     progressBarWorldUpdateTimer.start();
 }
 
-void MainWindow::updateProgressBarWorld()
-{
+void MainWindow::updateProgressBarWorld() {
     float32 timeStep = 1.0f / 60.0f;
     int32 velocityIterations = 6;
     int32 positionIterations = 2;
@@ -210,8 +200,7 @@ void MainWindow::updateProgressBarWorld()
     }
 }
 
-void MainWindow::setupProgressBarWorld()
-{
+void MainWindow::setupProgressBarWorld() {
     // Define the min body.
     b2BodyDef progressBarBarrierBodyDef;
     progressBarBarrierBodyDef.position.Set(0.0f, -1.00f);
@@ -252,8 +241,7 @@ void MainWindow::setupProgressBarWorld()
     progressBarWorldUpdateTimer.setInterval(10);
 }
 
-void MainWindow::switchPageMainMenu()
-{
+void MainWindow::switchPageMainMenu() {
     currentModule = NONE;
     ui->progressBar->setVisible(true);
     ui->moduleCompleteLabel->setVisible(false);
@@ -265,16 +253,14 @@ void MainWindow::switchPageMainMenu()
 }
 
 // Decimal to Binary
-void MainWindow::switchPageDBExplanation()
-{
+void MainWindow::switchPageDBExplanation() {
     currentModule = DECTOBIN;
     emit updateProgressBarFor(currentModule);
 
     ui->pages->setCurrentWidget(ui->decToBinExplanationPage);
 }
 
-void MainWindow::switchPageDBProblems()
-{
+void MainWindow::switchPageDBProblems() {
     emit switchToPage(currentModule);
     ui->checkAnswersButton->setParent(ui->decToBinProblems);
     ui->finalAnswerLine->setParent(ui->decToBinProblems);
@@ -287,16 +273,14 @@ void MainWindow::switchPageDBProblems()
 }
 
 // Binary to Decimal
-void MainWindow::switchPageBDExplanation()
-{
+void MainWindow::switchPageBDExplanation() {
     currentModule = BINTODEC;
     emit updateProgressBarFor(currentModule);
 
     ui->pages->setCurrentWidget(ui->binToDecExplanationPage);
 }
 
-void MainWindow::switchPageBDProblems()
-{
+void MainWindow::switchPageBDProblems() {
     emit switchToPage(currentModule);
     ui->checkAnswersButton->setParent(ui->binToDecProblems);
     ui->finalAnswerLine->setParent(ui->binToDecProblems);
@@ -309,16 +293,14 @@ void MainWindow::switchPageBDProblems()
 }
 
 // Decimal to Hexadecimal
-void MainWindow::switchPageDHExplanation()
-{
+void MainWindow::switchPageDHExplanation() {
     currentModule = DECTOHEX;
     emit updateProgressBarFor(currentModule);
 
     ui->pages->setCurrentWidget(ui->decToHexExplanationPage);
 }
 
-void MainWindow::switchPageDHProblems()
-{
+void MainWindow::switchPageDHProblems() {
     emit switchToPage(currentModule);
     ui->checkAnswersButton->setParent(ui->decToHexProblems);
     ui->finalAnswerLine->setParent(ui->decToHexProblems);
@@ -332,16 +314,14 @@ void MainWindow::switchPageDHProblems()
 }
 
 // Hexadecimal to Decimal
-void MainWindow::switchPageHDExplanation()
-{
+void MainWindow::switchPageHDExplanation() {
     currentModule = HEXTODEC;
     emit updateProgressBarFor(currentModule);
 
     ui->pages->setCurrentWidget(ui->hexToDecExplanationPage);
 }
 
-void MainWindow::switchPageHDProblems()
-{
+void MainWindow::switchPageHDProblems() {
     emit switchToPage(currentModule);
     ui->checkAnswersButton->setParent(ui->hexToDecProblems);
     ui->finalAnswerLine->setParent(ui->hexToDecProblems);
@@ -354,16 +334,14 @@ void MainWindow::switchPageHDProblems()
 }
 
 // Binary to Hexadecimal
-void MainWindow::switchPageBHExplanation()
-{
+void MainWindow::switchPageBHExplanation() {
     currentModule = BINTOHEX;
     emit updateProgressBarFor(currentModule);
 
     ui->pages->setCurrentWidget(ui->binToHexExplanationPage);
 }
 
-void MainWindow::switchPageBHProblems()
-{
+void MainWindow::switchPageBHProblems() {
     emit switchToPage(currentModule);
     ui->checkAnswersButton->setParent(ui->binToHexProblems);
     ui->finalAnswerLine->setParent(ui->binToHexProblems);
@@ -377,16 +355,14 @@ void MainWindow::switchPageBHProblems()
 }
 
 // Hexadecimal to Binary
-void MainWindow::switchPageHBExplanation()
-{
+void MainWindow::switchPageHBExplanation() {
     currentModule = HEXTOBIN;
     emit updateProgressBarFor(currentModule);
 
     ui->pages->setCurrentWidget(ui->hexToBinExplanationPage);
 }
 
-void MainWindow::switchPageHBProblems()
-{
+void MainWindow::switchPageHBProblems() {
     emit switchToPage(currentModule);
     ui->checkAnswersButton->setParent(ui->hexToBinProblems);
     ui->finalAnswerLine->setParent(ui->hexToBinProblems);
@@ -398,8 +374,7 @@ void MainWindow::switchPageHBProblems()
     ui->pages->setCurrentWidget(ui->hexToBinProblems);
 }
 
-void MainWindow::switchPageCP()
-{
+void MainWindow::switchPageCP() {
     ui->toMainMenuButton->setParent(ui->certificatePage);
     ui->cpButton->setText("Certificate Page");
     cpButtonFlashTimer.stop();
@@ -411,8 +386,7 @@ void MainWindow::switchPageCP()
 
 }
 
-
-void MainWindow::enableCP(){
+void MainWindow::enableCP() {
     ui->cpButton->setVisible(true);
     ui->cpButton->setEnabled(true);
     ui->dateLabel->setText(QDate::currentDate().toString("MM-dd-yyyy"));
@@ -434,12 +408,8 @@ void MainWindow::enableCP(){
     cpButtonFlashTimer.start();
 }
 
-void MainWindow::saveCertificateImage()
-{
-    QString fileName = QFileDialog::getSaveFileName(nullptr,
-                                                    "Save Certificate as Image",
-                                                    "",
-                                                    "PNG Image (*.png);;JPEG Image (*.jpg)");
+void MainWindow::saveCertificateImage() {
+    QString fileName = QFileDialog::getSaveFileName(nullptr, "Save Certificate as Image", "", "PNG Image (*.png);;JPEG Image (*.jpg)");
 
     if (!fileName.isEmpty()) {
         ui->saveButton->setVisible(false);
@@ -452,8 +422,7 @@ void MainWindow::saveCertificateImage()
     ui->toMainMenuButton->setVisible(true);
 }
 
-void MainWindow::updateProblemLabel(Module advancingModule, QString problem)
-{
+void MainWindow::updateProblemLabel(Module advancingModule, QString problem) {
     QString prompt;
     switch (advancingModule) {
     case DECTOBIN:
@@ -481,43 +450,34 @@ void MainWindow::updateProblemLabel(Module advancingModule, QString problem)
     ui->practiceProblemLabel->setText(prompt);
 }
 
-void MainWindow::moduleComplete(Module module)
-{
+void MainWindow::moduleComplete(Module module) {
+    QString moduleCompletedStyleSheet = "QPushButton {background-color : green; border: 2px solid "
+                                        "black; border-radius: 10px; padding: 5px;}"
+                                        "QPushButton::hover {background-color : #06A6A0;}";
+
     switch (module) {
     case DECTOBIN:
-        ui->dbButton->setStyleSheet("QPushButton {background-color : green; border: 2px solid "
-                                    "black; border-radius: 10px; padding: 5px;}"
-                                    "QPushButton::hover {background-color : #06A6A0;}");
+        ui->dbButton->setStyleSheet(moduleCompletedStyleSheet);
         ui->moduleCompleteLabel->setParent(ui->decToBinProblems);
         break;
     case BINTODEC:
-        ui->bdButton->setStyleSheet("QPushButton {background-color : green; border: 2px solid "
-                                    "black; border-radius: 10px; padding: 5px;}"
-                                    "QPushButton::hover {background-color : #06A6A0;}");
+        ui->bdButton->setStyleSheet(moduleCompletedStyleSheet);
         ui->moduleCompleteLabel->setParent(ui->binToDecProblems);
         break;
     case DECTOHEX:
-        ui->dhButton->setStyleSheet("QPushButton {background-color : green; border: 2px solid "
-                                    "black; border-radius: 10px; padding: 5px;}"
-                                    "QPushButton::hover {background-color : #06A6A0;}");
+        ui->dhButton->setStyleSheet(moduleCompletedStyleSheet);
         ui->moduleCompleteLabel->setParent(ui->decToHexProblems);
         break;
     case HEXTODEC:
-        ui->hdButton->setStyleSheet("QPushButton {background-color : green; border: 2px solid "
-                                    "black; border-radius: 10px; padding: 5px;}"
-                                    "QPushButton::hover {background-color : #06A6A0;}");
+        ui->hdButton->setStyleSheet(moduleCompletedStyleSheet);
         ui->moduleCompleteLabel->setParent(ui->hexToDecProblems);
         break;
     case BINTOHEX:
-        ui->bhButton->setStyleSheet("QPushButton {background-color : green; border: 2px solid "
-                                    "black; border-radius: 10px; padding: 5px;}"
-                                    "QPushButton::hover {background-color : #06A6A0;}");
+        ui->bhButton->setStyleSheet(moduleCompletedStyleSheet);
         ui->moduleCompleteLabel->setParent(ui->binToHexProblems);
         break;
     case HEXTOBIN:
-        ui->hbButton->setStyleSheet("QPushButton {background-color : green; border: 2px solid "
-                                    "black; border-radius: 10px; padding: 5px;}"
-                                    "QPushButton::hover {background-color : #06A6A0;}");
+        ui->hbButton->setStyleSheet(moduleCompletedStyleSheet);
         ui->moduleCompleteLabel->setParent(ui->hexToBinProblems);
         break;
     case NONE:
